@@ -48,29 +48,29 @@ export const ComicStartTransition: React.FC<ComicStartTransitionProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-50 bg-[#04070d]/92 backdrop-blur-md flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 bg-[#050507]/88 backdrop-blur-md flex items-center justify-center p-6"
     >
-      <div className="max-w-md w-full border border-white/16 bg-[#0a1729]/90 p-7 space-y-5 shadow-[0_24px_64px_rgba(4,7,13,0.8)]">
-        <div className="flex items-center justify-between haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#8fc3e6]">
+      <div className="spidey-glass max-w-md w-full p-7 space-y-5 bg-[#0a0a0e]/85">
+        <div className="flex items-center justify-between spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f]">
           <span>Multiverse Handshake</span>
           <span>0{step} / 03</span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-light tracking-tight text-white">
+        <h3 className="font-comic text-3xl sm:text-4xl tracking-wider text-[#f2efe6]">
           {gameTitle}
         </h3>
 
-        <div className="w-full h-1 bg-white/10 overflow-hidden">
+        <div className="w-full h-1 bg-[#f2efe6]/12 overflow-hidden">
           <div
             className="h-full transition-all duration-200"
             style={{
               width: step === 1 ? '35%' : step === 2 ? '72%' : '100%',
-              background: 'linear-gradient(90deg, #8fc3e6 0%, #ffb02e 100%)'
+              background: 'linear-gradient(90deg, #991b1b 0%, #ff3b2f 75%, #f2efe6 100%)'
             }}
           />
         </div>
 
-        <p className="haplo-mono text-xs text-white/60">
+        <p className="spidey-mono text-xs text-[#f2efe6]/65">
           {step === 1 && 'Locking web frequency…'}
           {step === 2 && 'Calibrating Spider-Sense telemetry…'}
           {step === 3 && 'Entering active sector.'}

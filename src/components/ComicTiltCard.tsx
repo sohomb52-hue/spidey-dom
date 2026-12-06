@@ -52,7 +52,7 @@ export const ComicTiltCard: React.FC<ComicTiltCardProps> = ({
   const glareBackground = useTransform(
     [glareX, glareY],
     ([gx, gy]) =>
-      `radial-gradient(circle at ${gx} ${gy}, rgba(143, 195, 230, 0.16) 0%, rgba(255, 176, 46, 0.04) 40%, rgba(6, 11, 20, 0) 70%)`
+      `radial-gradient(circle at ${gx} ${gy}, rgba(255, 59, 47, 0.16) 0%, rgba(242, 239, 230, 0.05) 40%, rgba(5, 5, 7, 0) 70%)`
   );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {

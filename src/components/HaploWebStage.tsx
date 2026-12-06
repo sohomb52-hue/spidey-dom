@@ -62,7 +62,7 @@ export const HaploWebStage: React.FC<HaploWebStageProps> = ({ suspended = false 
   return (
     <div
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
-      style={{ background: 'var(--haplo-stage-grad)' }}
+      style={{ background: 'var(--spidey-stage-grad)' }}
       aria-hidden="true"
     >
       <div ref={mountRef} className="w-full h-full" />

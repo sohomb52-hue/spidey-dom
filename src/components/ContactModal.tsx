@@ -89,17 +89,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       onClick={(e) => {
         if (e.target === e.currentTarget) handleReset();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
     >
-      <div className="relative bg-[#0a1729] border border-white/16 max-w-xl w-full p-6 sm:p-8 shadow-[0_24px_64px_rgba(4,7,13,0.8)] max-h-[90dvh] overflow-y-auto space-y-5">
-        <div className="flex items-start justify-between border-b border-white/12 pb-4">
+      <div className="relative spidey-glass bg-[#0a0a0e]/85 max-w-xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto space-y-5">
+        <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div>
-            <span className="haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#ffb02e] block">
+            <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
               Daily Bugle Wire · Dispatch Desk
             </span>
             <h2
               id="contact-modal-title"
-              className="text-2xl font-light tracking-tight text-white mt-1"
+              className="font-comic text-3xl tracking-wide text-[#f2efe6] mt-1"
             >
               Contact the Editorial Desk
             </h2>
@@ -110,7 +110,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               playSound('click');
               handleReset();
             }}
-            className="min-w-[40px] min-h-[40px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] border border-[#dc2626]/45 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close contact modal"
           >
             <X className="w-4 h-4" />
@@ -119,37 +119,37 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
         {isSubmitted ? (
           <div className="text-center py-6 space-y-5">
-            <div className="w-14 h-14 border border-[#8fc3e6]/50 bg-[#8fc3e6]/10 text-[#8fc3e6] mx-auto flex items-center justify-center rounded-full">
+            <div className="w-14 h-14 border border-[#ff3b2f] bg-[#dc2626]/20 text-[#ff3b2f] mx-auto flex items-center justify-center rounded-full">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <div className="border border-white/12 bg-[#060b14]/65 p-4 max-w-md mx-auto">
-              <span className="haplo-mono text-[10px] uppercase tracking-wider text-[#ffb02e] block">
+            <div className="border border-[#dc2626]/30 bg-[#050507]/65 p-4 max-w-md mx-auto">
+              <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#ff3b2f] block">
                 J. Jonah Jameson · News Wire
               </span>
-              <p className="text-sm text-white/90 mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#f2efe6]/90 mt-1.5 leading-relaxed">
                 &ldquo;Telegram received, {name}. Parker, verify this scoop immediately.&rdquo;
               </p>
             </div>
-            <p className="text-xs text-white/55">
+            <p className="text-xs text-[#f2efe6]/60">
               Filed under {category}. Thank you for your report.
             </p>
             <button
               type="button"
               onClick={handleReset}
-              className="min-h-[42px] px-6 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] transition-colors cursor-pointer"
+              className="min-h-[42px] px-6 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-xs font-semibold text-[#f2efe6] transition-colors cursor-pointer"
             >
               Done
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <p className="text-xs text-white/65 leading-relaxed">
+            <p className="text-xs text-[#f2efe6]/70 leading-relaxed">
               Submit a canon correction, supervillain sighting, or arcade suggestion directly to the Daily Bugle bureau.
             </p>
 
             <div>
-              <label htmlFor="contact-name" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
-                Alias / Name <span className="text-[#ffb02e]">*</span>
+              <label htmlFor="contact-name" className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#f2efe6]/70 block mb-1.5">
+                Alias / Name <span className="text-[#ff3b2f]">*</span>
               </label>
               <input
                 ref={nameRef}
@@ -163,10 +163,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 onBlur={() => setErrors((prev) => ({ ...prev, name: validateField('name', name) }))}
                 aria-invalid={Boolean(errors.name)}
                 placeholder="Peter Parker or Gwen Stacy"
-                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white placeholder:text-white/30 outline-none"
+                className="w-full min-h-[42px] bg-[#050507]/70 border border-[#f2efe6]/18 focus:border-[#ff3b2f] px-3.5 text-sm text-[#f2efe6] placeholder:text-[#f2efe6]/30 outline-none"
               />
               {errors.name && (
-                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                <p className="text-xs text-[#ff3b2f] mt-1 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>{errors.name}</span>
                 </p>
@@ -174,7 +174,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+              <label htmlFor="contact-email" className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#f2efe6]/70 block mb-1.5">
                 Email Address (Optional)
               </label>
               <input
@@ -189,10 +189,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 onBlur={() => setErrors((prev) => ({ ...prev, email: validateField('email', email) }))}
                 aria-invalid={Boolean(errors.email)}
                 placeholder="hero@dailybugle.nyc"
-                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white placeholder:text-white/30 outline-none"
+                className="w-full min-h-[42px] bg-[#050507]/70 border border-[#f2efe6]/18 focus:border-[#ff3b2f] px-3.5 text-sm text-[#f2efe6] placeholder:text-[#f2efe6]/30 outline-none"
               />
               {errors.email && (
-                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                <p className="text-xs text-[#ff3b2f] mt-1 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>{errors.email}</span>
                 </p>
@@ -200,14 +200,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div>
-              <label htmlFor="contact-category" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+              <label htmlFor="contact-category" className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#f2efe6]/70 block mb-1.5">
                 Category
               </label>
               <select
                 id="contact-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white outline-none"
+                className="w-full min-h-[42px] bg-[#050507]/90 border border-[#f2efe6]/18 focus:border-[#ff3b2f] px-3.5 text-sm text-[#f2efe6] outline-none"
               >
                 <option value="Scoop / Sighting">Supervillain Sighting / Scoop</option>
                 <option value="Trivia Correction">Canon Fact Verification</option>
@@ -217,8 +217,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
-                Message <span className="text-[#ffb02e]">*</span>
+              <label htmlFor="contact-message" className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#f2efe6]/70 block mb-1.5">
+                Message <span className="text-[#ff3b2f]">*</span>
               </label>
               <textarea
                 ref={msgRef}
@@ -232,23 +232,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 onBlur={() => setErrors((prev) => ({ ...prev, message: validateField('message', message) }))}
                 aria-invalid={Boolean(errors.message)}
                 placeholder="Type your eyewitness dispatch or canon inquiry..."
-                className="w-full bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] p-3.5 text-sm text-white placeholder:text-white/30 outline-none"
+                className="w-full bg-[#050507]/70 border border-[#f2efe6]/18 focus:border-[#ff3b2f] p-3.5 text-sm text-[#f2efe6] placeholder:text-[#f2efe6]/30 outline-none"
               />
               {errors.message && (
-                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                <p className="text-xs text-[#ff3b2f] mt-1 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   <span>{errors.message}</span>
                 </p>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/12">
-              <span className="haplo-mono text-[10px] text-white/45 uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#dc2626]/25">
+              <span className="spidey-mono text-[10px] text-[#f2efe6]/45 uppercase">
                 Encrypted Bugle Wire
               </span>
               <button
                 type="submit"
-                className="min-h-[42px] px-5 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[42px] px-5 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-xs font-semibold text-[#f2efe6] flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Send Dispatch</span>

@@ -35,22 +35,22 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
       className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] pointer-events-auto"
     >
       <div
-        className={`border bg-[#0a1729]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_20px_50px_rgba(4,7,13,0.75)] flex items-center justify-between gap-3 transition-all ${
+        className={`spidey-glass bg-[#0a0a0e]/90 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all ${
           isSuccess
-            ? 'border-[#8fc3e6]/60 text-white'
+            ? 'border-[#f2efe6]/45 text-[#f2efe6]'
             : isError
-            ? 'border-[#ef4444]/65 text-white'
-            : 'border-[#ffb02e]/55 text-white'
+            ? 'border-[#ff3b2f] text-[#f2efe6]'
+            : 'border-[#dc2626]/65 text-[#f2efe6]'
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
           <div
             className={`w-8 h-8 border flex items-center justify-center flex-shrink-0 ${
               isSuccess
-                ? 'border-[#8fc3e6]/50 bg-[#8fc3e6]/15 text-[#8fc3e6]'
+                ? 'border-[#f2efe6]/45 bg-[#f2efe6]/10 text-[#f2efe6]'
                 : isError
-                ? 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
-                : 'border-[#ffb02e]/50 bg-[#ffb02e]/15 text-[#ffb02e]'
+                ? 'border-[#ff3b2f] bg-[#dc2626]/20 text-[#ff3b2f]'
+                : 'border-[#dc2626]/55 bg-[#dc2626]/15 text-[#ff3b2f]'
             }`}
           >
             {isSuccess ? (
@@ -63,11 +63,11 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
           </div>
 
           <div className="min-w-0">
-            <span className="text-xs sm:text-sm font-medium tracking-tight block leading-tight text-white truncate">
+            <span className="text-xs sm:text-sm font-medium tracking-tight block leading-tight text-[#f2efe6] truncate">
               {toast.title}
             </span>
             {toast.message && (
-              <span className="text-xs text-white/70 block leading-snug mt-0.5 truncate">
+              <span className="text-xs text-[#f2efe6]/70 block leading-snug mt-0.5 truncate">
                 {toast.message}
               </span>
             )}
@@ -80,7 +80,7 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
             playSound('click');
             onDismiss();
           }}
-          className="min-w-[34px] min-h-[34px] flex items-center justify-center border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] transition-colors cursor-pointer flex-shrink-0"
+          className="min-w-[34px] min-h-[34px] flex items-center justify-center border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/70 hover:text-[#ff3b2f] transition-colors cursor-pointer flex-shrink-0"
           aria-label="Dismiss notification"
         >
           <X className="w-4 h-4" />

@@ -1,30 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --haplo-bg: #060b14;
-  --haplo-bg2: #0d1f38;
-  --haplo-surface: rgba(10, 23, 41, 0.78);
-  --haplo-surface-elevated: rgba(13, 31, 56, 0.9);
-  --haplo-ink: #ffffff;
-  --haplo-ink-2: rgba(255, 255, 255, 0.72);
-  --haplo-ink-3: rgba(255, 255, 255, 0.45);
-  --haplo-hairline: rgba(255, 255, 255, 0.14);
-  --haplo-cyan: #8fc3e6;
-  --haplo-orange: #ffb02e;
-  --haplo-crimson: #ef4444;
-  --haplo-stage-grad: radial-gradient(120% 90% at 55% 45%, #10284a 0%, #0a1a31 35%, #060d19 70%, #04070d 100%);
-  --haplo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --spidey-bg: #050507;
+  --spidey-bg-deep: #020203;
+  --spidey-surface: rgba(10, 10, 14, 0.48);
+  --spidey-surface-elevated: rgba(20, 8, 10, 0.64);
+  --spidey-surface-solid: rgba(8, 8, 11, 0.9);
+  --spidey-bone: #f2efe6;
+  --spidey-bone-muted: rgba(242, 239, 230, 0.72);
+  --spidey-bone-dim: rgba(242, 239, 230, 0.46);
+  --spidey-crimson: #dc2626;
+  --spidey-scarlet: #ff3b2f;
+  --spidey-hairline: rgba(220, 38, 38, 0.34);
+  --spidey-hairline-subtle: rgba(242, 239, 230, 0.14);
+  --spidey-stage-grad: radial-gradient(115% 88% at 50% 44%, #1f0608 0%, #100305 38%, #050507 72%, #020203 100%);
+  --spidey-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Legacy mappings kept neutral for incremental utility safety */
-  --spidey-bg: #060b14;
-  --spidey-surface: rgba(10, 23, 41, 0.78);
-  --spidey-surface-elevated: rgba(13, 31, 56, 0.9);
-  --spidey-fg: #ffffff;
-  --spidey-muted: rgba(255, 255, 255, 0.72);
-  --spidey-hairline: rgba(255, 255, 255, 0.14);
-  --spidey-accent: #8fc3e6;
-  --spidey-crimson: #ef4444;
-  --spidey-ink: #060b14;
+  /* Token aliases mapped cleanly to Spider-Man Obsidian & Crimson */
+  --haplo-bg: var(--spidey-bg);
+  --haplo-bg2: #140507;
+  --haplo-surface: var(--spidey-surface);
+  --haplo-surface-elevated: var(--spidey-surface-elevated);
+  --haplo-ink: var(--spidey-bone);
+  --haplo-ink-2: var(--spidey-bone-muted);
+  --haplo-ink-3: var(--spidey-bone-dim);
+  --haplo-hairline: var(--spidey-hairline);
+  --haplo-cyan: var(--spidey-scarlet);
+  --haplo-orange: var(--spidey-crimson);
+  --haplo-crimson: var(--spidey-scarlet);
+  --haplo-stage-grad: var(--spidey-stage-grad);
+  --haplo-ease: var(--spidey-ease);
 }
 
 @layer base {
@@ -32,8 +37,8 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
-    background-color: var(--haplo-bg);
-    color: var(--haplo-ink);
+    background-color: var(--spidey-bg);
+    color: var(--spidey-bone);
   }
   body {
     margin: 0;
@@ -44,42 +49,85 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
-    background-color: var(--haplo-bg);
-    color: var(--haplo-ink);
-    font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--spidey-bg);
+    color: var(--spidey-bone);
+    font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 400;
   }
   body.modal-open {
     overflow: hidden !important;
     touch-action: none;
   }
-  h1, h2, h3, h4, h5, h6, button, .font-comic {
-    font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  h1, h2, h3, .font-comic, .spidey-display {
+    font-family: 'Bangers', Impact, 'Arial Black', sans-serif;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+  }
+  h4, h5, h6, button {
+    font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
   }
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid var(--haplo-cyan);
+    outline: 2px solid var(--spidey-scarlet);
     outline-offset: 2px;
   }
 }
 
-/* Typography & Utility Classes */
+/* Typography Utilities */
 .haplo-display,
-.gallop-display {
-  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
-  letter-spacing: -0.025em;
+.gallop-display,
+.spidey-display {
+  font-family: 'Bangers', Impact, 'Arial Black', sans-serif;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }
 
 .haplo-mono,
-.gallop-mono {
+.gallop-mono,
+.spidey-mono {
   font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Haplo Masked Line Reveal */
+/* Frosted Transparent Obsidian Text Boxes with Crimson Hairlines */
+.spidey-glass {
+  background: var(--spidey-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--spidey-hairline);
+  transition: border-color 200ms var(--spidey-ease), background-color 200ms var(--spidey-ease), transform 200ms var(--spidey-ease);
+}
+
+.spidey-glass:hover {
+  border-color: rgba(255, 59, 47, 0.7);
+  background: var(--spidey-surface-elevated);
+}
+
+.spidey-glass-subtle {
+  background: rgba(8, 8, 12, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--spidey-hairline-subtle);
+}
+
+/* Preserve utility class name for any internal panels */
+.haplo-card {
+  background: var(--spidey-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--spidey-hairline);
+  transition: border-color 200ms var(--spidey-ease), background-color 200ms var(--spidey-ease), transform 200ms var(--spidey-ease);
+}
+
+.haplo-card:hover {
+  border-color: rgba(255, 59, 47, 0.7);
+  background: var(--spidey-surface-elevated);
+}
+
+/* Masked Line Reveal */
 .haplo-ln {
   display: block;
   overflow: hidden;
@@ -91,8 +139,8 @@
   transform: translate3d(0, 110%, 0);
   opacity: 0;
   transition:
-    transform 0.9s var(--haplo-ease),
-    opacity 0.65s var(--haplo-ease);
+    transform 0.9s var(--spidey-ease),
+    opacity 0.65s var(--spidey-ease);
 }
 
 .haplo-beat-visible .haplo-ln > span {
@@ -108,32 +156,20 @@
   transition-delay: 0.16s;
 }
 
-/* Haplo Vignette Overlay for Pinned 3D Stage */
+/* Stage Vignette Overlay over Pinned 3D Crimson Wireframe */
 .haplo-stage-vignette {
   background:
-    radial-gradient(60% 60% at 50% 50%, transparent 48%, rgba(4, 7, 13, 0.68) 100%),
-    linear-gradient(180deg, rgba(4, 7, 13, 0.56) 0%, transparent 18%, transparent 82%, rgba(4, 7, 13, 0.72) 100%);
+    radial-gradient(65% 65% at 50% 50%, transparent 45%, rgba(2, 2, 4, 0.72) 100%),
+    linear-gradient(180deg, rgba(2, 2, 4, 0.58) 0%, transparent 18%, transparent 82%, rgba(2, 2, 4, 0.78) 100%);
   pointer-events: none;
 }
 
-/* Haplo Hairline Surface Cards */
-.haplo-card {
-  background: var(--haplo-surface);
-  border: 1px solid var(--haplo-hairline);
-  transition: border-color 220ms var(--haplo-ease), background-color 220ms var(--haplo-ease), transform 220ms var(--haplo-ease);
-}
-
-.haplo-card:hover {
-  border-color: rgba(143, 195, 230, 0.42);
-  background: var(--haplo-surface-elevated);
-}
-
-/* Haplo Fullscreen Menu Overlay Clip-Path */
+/* Fullscreen Menu Overlay Clip-Path */
 .haplo-menu-overlay {
   clip-path: inset(0 0 100% 0);
   opacity: 0;
   pointer-events: none;
-  transition: clip-path 0.68s var(--haplo-ease), opacity 0.35s ease;
+  transition: clip-path 0.6s var(--spidey-ease), opacity 0.3s ease;
 }
 
 .haplo-menu-overlay.open {
@@ -150,67 +186,71 @@
   touch-action: pan-x;
 }
 
-/* Custom Slim Abyssal Scrollbar */
+/* Custom Slim Obsidian & Crimson Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #04070d;
+  background: #040406;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(143, 195, 230, 0.35);
+  background: rgba(220, 38, 38, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8fc3e6;
+  background: #ff3b2f;
 }
 
-/* Custom Hairline Range Slider */
+/* Custom Crimson Hairline Range Slider */
 .haplo-range,
-.gallop-range {
+.gallop-range,
+.spidey-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 2px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(242, 239, 230, 0.18);
   outline: none;
   cursor: pointer;
 }
 
 .haplo-range::-webkit-slider-thumb,
-.gallop-range::-webkit-slider-thumb {
+.gallop-range::-webkit-slider-thumb,
+.spidey-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #8fc3e6;
-  border: 2px solid #060b14;
-  box-shadow: 0 0 10px rgba(143, 195, 230, 0.5);
+  background: #ff3b2f;
+  border: 2px solid #050507;
+  box-shadow: 0 0 10px rgba(255, 59, 47, 0.65);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .haplo-range::-webkit-slider-thumb:hover,
-.gallop-range::-webkit-slider-thumb:hover {
+.gallop-range::-webkit-slider-thumb:hover,
+.spidey-range::-webkit-slider-thumb:hover {
   transform: scale(1.2);
-  background: #ffb02e;
+  background: #f2efe6;
 }
 
 .haplo-range::-moz-range-thumb,
-.gallop-range::-moz-range-thumb {
+.gallop-range::-moz-range-thumb,
+.spidey-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #8fc3e6;
-  border: 2px solid #060b14;
+  background: #ff3b2f;
+  border: 2px solid #050507;
   cursor: pointer;
 }
 
-/* Clean Hairline / Translucent Shadow Equivalents (so no comic hard shadows bleed through) */
+/* Subtle Translucent Elevation Shadows */
 .ink-shadow-xs,
 .ink-shadow-sm,
 .ink-shadow-md,
@@ -221,11 +261,11 @@
 .ink-shadow-red-lg,
 .ink-shadow-red-multi,
 .depth-shadow-comic {
-  box-shadow: 0 12px 32px rgba(4, 7, 13, 0.45);
+  box-shadow: 0 12px 32px rgba(2, 2, 4, 0.58);
 }
 
 .ink-btn {
-  transition: transform 180ms var(--haplo-ease), border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  transition: transform 180ms var(--spidey-ease), border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .ink-btn:hover {
@@ -236,20 +276,20 @@
   transform: translateY(0px);
 }
 
-/* Subtle Haplo-tuned Web Timeline Strands */
+/* Crimson Web Timeline Strands */
 @keyframes web-strand-dash {
   0% { stroke-dashoffset: 40; }
   100% { stroke-dashoffset: 0; }
 }
 
 @keyframes web-glow-pulse {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(143, 195, 230, 0.45)); }
-  50% { filter: drop-shadow(0 0 8px rgba(143, 195, 230, 0.9)); }
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(220, 38, 38, 0.5)); }
+  50% { filter: drop-shadow(0 0 8px rgba(255, 59, 47, 0.95)); }
 }
 
 @keyframes dimensional-web-pulse {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(143, 195, 230, 0.5)); }
-  50% { filter: drop-shadow(0 0 10px rgba(255, 176, 46, 0.9)); }
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(220, 38, 38, 0.55)); }
+  50% { filter: drop-shadow(0 0 10px rgba(242, 239, 230, 0.75)); }
 }
 
 .animate-web-strand {
@@ -279,7 +319,7 @@
 
 .animate-panel-enter,
 .animate-web-pull {
-  animation: panel-slide-in 0.36s var(--haplo-ease) forwards;
+  animation: panel-slide-in 0.36s var(--spidey-ease) forwards;
 }
 
 @keyframes screen-shake-comic {

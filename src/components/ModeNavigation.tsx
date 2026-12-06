@@ -21,7 +21,7 @@ export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onS
   return (
     <nav
       aria-label="Game Mode Tabs"
-      className="flex flex-wrap items-center gap-1.5 border-b border-white/12 pb-3"
+      className="flex flex-wrap items-center gap-1.5 border-b border-[#dc2626]/25 pb-3"
     >
       {tabs.map((tab) => {
         const isActive = currentMode === tab.id;
@@ -30,15 +30,15 @@ export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onS
             key={tab.id}
             type="button"
             onClick={() => onSelectMode(tab.id)}
-            className={`min-h-[38px] px-3 py-1.5 text-xs tracking-wide border transition-colors flex items-center gap-2 cursor-pointer ${
+            className={`min-h-[38px] px-3 py-1.5 text-xs tracking-wide border backdrop-blur-md transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               tab.isVault && tab.id === 'badges' ? 'lg:ml-auto' : ''
             } ${
               isActive
-                ? 'border-[#8fc3e6] bg-[#0d1f38] text-[#8fc3e6]'
-                : 'border-white/12 bg-[#0a1729]/60 text-white/70 hover:border-white/30 hover:text-white'
+                ? 'border-[#ff3b2f] bg-[#dc2626]/25 text-[#f2efe6]'
+                : 'border-[#f2efe6]/14 bg-[#0a0a0d]/45 text-[#f2efe6]/70 hover:border-[#dc2626]/65 hover:text-[#f2efe6]'
             }`}
           >
-            <span className={`haplo-mono text-[10px] ${isActive ? 'text-[#ffb02e]' : 'text-white/35'}`}>
+            <span className={`spidey-mono text-[10px] ${isActive ? 'text-[#ff3b2f]' : 'text-[#f2efe6]/40'}`}>
               {tab.num}
             </span>
             <span>{tab.label}</span>

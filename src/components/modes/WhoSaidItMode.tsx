@@ -72,28 +72,28 @@ export const WhoSaidItMode: React.FC<WhoSaidItModeProps> = ({
 
       <div
         key={question.id}
-        className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter"
+        className="spidey-glass p-6 sm:p-8 animate-panel-enter"
       >
-        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-6 gap-2">
+        <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-6 gap-2">
           <div>
-            <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+            <span className="spidey-mono text-[10px] text-[#ff3b2f]">
               QUOTE CHALLENGE · #{currentIndex + 1} OF {totalQuestions}
             </span>
-            <h3 className="text-xl sm:text-2xl font-light text-white mt-1">
+            <h3 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] mt-1">
               Who Spoke These Words in Canon?
             </h3>
           </div>
-          <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2.5 py-1">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/60 px-2.5 py-1">
             {question.issueRef}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mb-6 items-center">
-          <div className="md:col-span-4 border border-white/14 bg-[#060b14]/90 p-4 flex flex-col items-center">
-            <span className="haplo-mono text-[9px] text-white/50 mb-2">
+          <div className="md:col-span-4 border border-[#dc2626]/30 bg-[#050507]/65 p-4 flex flex-col items-center">
+            <span className="spidey-mono text-[9px] text-[#f2efe6]/55 mb-2">
               SPEAKER VISUAL ARCHIVE
             </span>
-            <div className="w-full h-44 border border-white/14 overflow-hidden bg-[#060b14]">
+            <div className="w-full h-44 border border-[#dc2626]/30 overflow-hidden bg-[#050507]">
               <img
                 src={question.characterImage}
                 alt="Mystery Speaker Artwork"
@@ -103,7 +103,7 @@ export const WhoSaidItMode: React.FC<WhoSaidItModeProps> = ({
               />
             </div>
 
-            <div className="mt-3 pt-3 border-t border-white/10 w-full flex justify-center">
+            <div className="mt-3 pt-3 border-t border-[#dc2626]/20 w-full flex justify-center">
               <LikeButton
                 id={`who-said-it-img-${question.id}`}
                 initialLikes={720 + question.id * 85}
@@ -113,20 +113,20 @@ export const WhoSaidItMode: React.FC<WhoSaidItModeProps> = ({
             </div>
           </div>
 
-          <div className="md:col-span-8 border border-[#8fc3e6]/30 bg-[#060b14]/85 p-6 sm:p-7">
-            <Quote className="w-6 h-6 text-[#8fc3e6]/50 mb-3" />
-            <h4 className="text-xl sm:text-2xl font-light text-white leading-relaxed">
+          <div className="md:col-span-8 border border-[#dc2626]/40 bg-[#050507]/65 p-6 sm:p-7">
+            <Quote className="w-6 h-6 text-[#ff3b2f]/65 mb-3" />
+            <h4 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] leading-relaxed">
               “{question.quote}”
             </h4>
-            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between haplo-mono text-[9px] text-white/45">
+            <div className="mt-4 pt-3 border-t border-[#dc2626]/20 flex items-center justify-between spidey-mono text-[9px] text-[#f2efe6]/50">
               <span>TRANSCRIPT ARCHIVE</span>
-              <span className="text-[#8fc3e6]">CANON DIALOGUE</span>
+              <span className="text-[#ff3b2f]">CANON DIALOGUE</span>
             </div>
           </div>
         </div>
 
-        <div className="border border-white/12 bg-[#060b14]/75 p-4 sm:p-5">
-          <span className="haplo-mono text-[10px] text-white/55 block mb-3">
+        <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-4 sm:p-5">
+          <span className="spidey-mono text-[10px] text-[#f2efe6]/60 block mb-3">
             SELECT CANONICAL SPEAKER
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -141,15 +141,15 @@ export const WhoSaidItMode: React.FC<WhoSaidItModeProps> = ({
                   className={`min-h-[52px] border p-3.5 text-left flex items-center gap-3 cursor-pointer transition-colors ${
                     isSelected
                       ? isCorrect
-                        ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
-                        : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
-                      : 'border-white/18 hover:border-[#8fc3e6] bg-[#0a1729] hover:bg-[#0d1f38] text-white'
+                        ? 'border-[#f2efe6] bg-[#f2efe6]/18 text-[#f2efe6]'
+                        : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
+                      : 'border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#0a0a0d]/70 hover:bg-[#dc2626]/15 text-[#f2efe6]'
                   }`}
                 >
-                  <span className="w-7 h-7 flex items-center justify-center haplo-mono text-xs flex-shrink-0 border border-white/20 text-[#8fc3e6]">
+                  <span className="w-7 h-7 flex items-center justify-center spidey-mono text-xs flex-shrink-0 border border-[#dc2626]/45 text-[#ff3b2f]">
                     {String.fromCharCode(65 + idx)}
                   </span>
-                  <span className="text-sm sm:text-base font-light leading-snug">{opt}</span>
+                  <span className="text-sm sm:text-base font-normal leading-snug">{opt}</span>
                 </button>
               );
             })}

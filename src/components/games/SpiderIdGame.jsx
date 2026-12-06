@@ -337,22 +337,22 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
   return (
     <section className="space-y-6" id="spider-id-game">
       {/* Header Banner */}
-      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md text-white p-5 sm:p-7">
+      <div className="spidey-glass text-[#f2efe6] p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 3D OBSERVATORY #02
               </span>
-              <span className="text-white/25" aria-hidden="true">/</span>
-              <span className="haplo-mono text-[10px] text-[#ffb02e]">
+              <span className="text-[#f2efe6]/25" aria-hidden="true">/</span>
+              <span className="spidey-mono text-[10px] text-[#f2efe6]/75">
                 MULTIVERSE IDENTI-MATCH
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
+            <h2 className="font-comic text-3xl sm:text-5xl text-[#f2efe6] tracking-wide">
               Identify the 3D Spider-Man Variant
             </h2>
-            <p className="text-xs sm:text-sm font-light text-white/65 max-w-xl mt-1.5 leading-relaxed">
+            <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 max-w-xl mt-1.5 leading-relaxed">
               Orbit the 3D holographic silhouette, inspect costume traits and lore clues, and unmask Spider-Heroes across the multiverse.
             </p>
           </div>
@@ -364,7 +364,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                 playSound('click');
                 setViewMode(viewMode === 'challenge' ? 'spidindex' : 'challenge');
               }}
-              className="min-h-[44px] border border-[#ffb02e]/50 hover:border-[#ffb02e] bg-[#060b14]/80 text-[#ffb02e] px-4 py-2 haplo-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] border border-[#dc2626]/55 hover:border-[#ff3b2f] bg-[#050507]/70 text-[#ff3b2f] px-4 py-2 spidey-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
             >
               <BookOpen className="w-4 h-4" />
               <span>{viewMode === 'challenge' ? 'SPIDER-DEX ARCHIVE' : 'PLAY IDENTI-MATCH'}</span>
@@ -373,7 +373,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
             <button
               type="button"
               onClick={onBackToArcade}
-              className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#060b14]/80 text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
+              className="min-h-[44px] border border-[#dc2626]/35 hover:border-[#ff3b2f] bg-[#050507]/70 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer transition-colors"
             >
               ← ALL GAMES
             </button>
@@ -382,27 +382,27 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
       </div>
 
       {viewMode === 'challenge' ? (
-        <div className="border border-white/14 bg-[#0a1729]/80 backdrop-blur-md p-5 sm:p-7">
+        <div className="spidey-glass p-5 sm:p-7">
           {/* Status Tracker */}
-          <div className="flex flex-wrap items-center justify-between border-b border-white/12 pb-4 mb-6 gap-2">
+          <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-6 gap-2">
             <div className="flex items-center gap-3">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 SUSPECT #{currentIndex + 1} OF {spiderCharactersList.length}
               </span>
-              <span className="border border-[#ffb02e]/40 text-[#ffb02e] haplo-mono text-[10px] px-2 py-0.5">
+              <span className="border border-[#dc2626]/45 text-[#f2efe6] spidey-mono text-[10px] px-2 py-0.5">
                 {currentHero.earthTag}
               </span>
             </div>
 
-            <div className="flex items-center gap-5 haplo-mono text-[10px] text-white/75 tabular-nums">
+            <div className="flex items-center gap-5 spidey-mono text-[10px] text-[#f2efe6]/75 tabular-nums">
               <span>
-                IDENTIFIED <strong className="text-[#8fc3e6] ml-1">{unlockedIds.length}/{spiderCharactersList.length}</strong>
+                IDENTIFIED <strong className="text-[#ff3b2f] ml-1">{unlockedIds.length}/{spiderCharactersList.length}</strong>
               </span>
               <span>
-                SCORE <strong className="text-white ml-1">{score}</strong>
+                SCORE <strong className="text-[#f2efe6] ml-1">{score}</strong>
               </span>
               <span>
-                STREAK <strong className="text-[#ffb02e] ml-1">{streak}x</strong>
+                STREAK <strong className="text-[#ff3b2f] ml-1">{streak}x</strong>
               </span>
             </div>
           </div>
@@ -410,20 +410,20 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left 5 Cols: Three.js 3D Multiverse Turntable + Dossier Specs Toggle */}
             <div className="lg:col-span-5 flex flex-col items-center space-y-3">
-              <div className="w-full max-w-md border border-white/14 bg-[#060b14] overflow-hidden">
+              <div className="w-full max-w-md border border-[#dc2626]/35 bg-[#050507] overflow-hidden">
                 {/* Turntable Header */}
-                <div className="flex justify-between items-center px-3.5 py-2.5 bg-[#0a1729] border-b border-white/12 text-white">
-                  <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                <div className="flex justify-between items-center px-3.5 py-2.5 bg-[#0a0a0d] border-b border-[#dc2626]/25 text-[#f2efe6]">
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                     {isAnswered ? currentHero.earth : 'STEALTH SILHOUETTE'}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setAutoSpin((s) => !s)}
-                      className={`haplo-mono text-[9px] px-2.5 py-1 border cursor-pointer transition-colors ${
+                      className={`spidey-mono text-[9px] px-2.5 py-1 border cursor-pointer transition-colors ${
                         autoSpin
-                          ? 'border-[#ffb02e] text-[#ffb02e]'
-                          : 'border-white/20 text-white/60'
+                          ? 'border-[#ff3b2f] text-[#ff3b2f]'
+                          : 'border-[#f2efe6]/20 text-[#f2efe6]/60'
                       }`}
                     >
                       {autoSpin ? 'AUTO-SPIN ON' : 'AUTO-SPIN OFF'}
@@ -431,16 +431,16 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => setShowDossierSpecs((v) => !v)}
-                      className="border border-white/20 hover:border-[#8fc3e6] text-white haplo-mono text-[9px] px-2.5 py-1 flex items-center gap-1 cursor-pointer transition-colors"
+                      className="border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6] spidey-mono text-[9px] px-2.5 py-1 flex items-center gap-1 cursor-pointer transition-colors"
                     >
-                      <RotateCw className="w-3 h-3 text-[#8fc3e6]" />
+                      <RotateCw className="w-3 h-3 text-[#ff3b2f]" />
                       <span>{showDossierSpecs ? '3D MODEL' : 'DOSSIER'}</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Main 3D Stage or Classified Dossier View */}
-                <div className="relative w-full h-80 sm:h-96 bg-[#060b14]">
+                <div className="relative w-full h-80 sm:h-96 bg-[#050507]">
                   <div
                     ref={stageMountRef}
                     onPointerDown={handlePointerDown}
@@ -456,13 +456,13 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
 
                   {!showDossierSpecs && (
                     <>
-                      <div className="absolute top-2.5 left-2.5 pointer-events-none bg-[#060b14]/90 text-white/75 haplo-mono text-[9px] px-2.5 py-1 border border-white/18 flex items-center gap-1.5">
-                        <Compass className="w-3 h-3 text-[#ffb02e]" />
+                      <div className="absolute top-2.5 left-2.5 pointer-events-none bg-[#050507]/85 text-[#f2efe6]/80 spidey-mono text-[9px] px-2.5 py-1 border border-[#dc2626]/35 flex items-center gap-1.5">
+                        <Compass className="w-3 h-3 text-[#ff3b2f]" />
                         <span>DRAG TO ROTATE 360°</span>
                       </div>
 
                       {!isAnswered && (
-                        <div className="absolute top-2.5 right-2.5 pointer-events-none bg-[#060b14]/90 text-[#8fc3e6] haplo-mono text-[9px] px-2.5 py-1 border border-[#8fc3e6]/40 flex items-center gap-1">
+                        <div className="absolute top-2.5 right-2.5 pointer-events-none bg-[#050507]/85 text-[#ff3b2f] spidey-mono text-[9px] px-2.5 py-1 border border-[#dc2626]/45 flex items-center gap-1">
                           <Eye className="w-3 h-3" />
                           <span>PROFILE SCAN</span>
                         </div>
@@ -476,7 +476,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                             setAutoSpin(false);
                             turntablesRef.current.targetYaw = 0;
                           }}
-                          className="bg-[#0a1729]/90 hover:border-[#8fc3e6] text-white haplo-mono text-[9px] px-2.5 py-1 border border-white/25 cursor-pointer"
+                          className="bg-[#050507]/85 hover:border-[#ff3b2f] text-[#f2efe6] spidey-mono text-[9px] px-2.5 py-1 border border-[#dc2626]/40 cursor-pointer"
                         >
                           FRONT
                         </button>
@@ -486,7 +486,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                             setAutoSpin(false);
                             turntablesRef.current.targetYaw = Math.PI / 2;
                           }}
-                          className="bg-[#0a1729]/90 hover:border-[#8fc3e6] text-white haplo-mono text-[9px] px-2.5 py-1 border border-white/25 cursor-pointer"
+                          className="bg-[#050507]/85 hover:border-[#ff3b2f] text-[#f2efe6] spidey-mono text-[9px] px-2.5 py-1 border border-[#dc2626]/40 cursor-pointer"
                         >
                           SIDE
                         </button>
@@ -496,7 +496,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                             setAutoSpin(false);
                             turntablesRef.current.targetYaw = Math.PI;
                           }}
-                          className="bg-[#0a1729]/90 hover:border-[#8fc3e6] text-white haplo-mono text-[9px] px-2.5 py-1 border border-white/25 cursor-pointer"
+                          className="bg-[#050507]/85 hover:border-[#ff3b2f] text-[#f2efe6] spidey-mono text-[9px] px-2.5 py-1 border border-[#dc2626]/40 cursor-pointer"
                         >
                           BACK
                         </button>
@@ -505,36 +505,36 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                   )}
 
                   {showDossierSpecs && (
-                    <div className="absolute inset-0 bg-[#0a1729] p-5 text-white flex flex-col justify-between overflow-y-auto">
+                    <div className="absolute inset-0 bg-[#0a0a0d] p-5 text-[#f2efe6] flex flex-col justify-between overflow-y-auto">
                       <div>
-                        <div className="flex justify-between items-center mb-3 border-b border-white/12 pb-2">
-                          <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                        <div className="flex justify-between items-center mb-3 border-b border-[#dc2626]/25 pb-2">
+                          <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                             MULTIVERSE DOSSIER
                           </span>
-                          <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                          <span className="spidey-mono text-[10px] text-[#f2efe6]/80">
                             {isAnswered ? currentHero.earth : 'CLASSIFIED'}
                           </span>
                         </div>
 
-                        <h4 className="text-xl font-light text-white">
+                        <h4 className="font-comic text-2xl tracking-wide text-[#f2efe6]">
                           {isAnswered ? currentHero.realName : 'Identity Classified'}
                         </h4>
-                        <p className="text-xs font-light text-white/75 mt-2 leading-relaxed">
-                          <span className="haplo-mono text-[9px] text-[#8fc3e6] mr-1.5">SUIT:</span>
+                        <p className="text-xs font-normal text-[#f2efe6]/80 mt-2 leading-relaxed">
+                          <span className="spidey-mono text-[9px] text-[#ff3b2f] mr-1.5">SUIT:</span>
                           {currentHero.suitDescription}
                         </p>
-                        <p className="text-xs font-light text-white/75 mt-2 leading-relaxed">
-                          <span className="haplo-mono text-[9px] text-[#ffb02e] mr-1.5">SIGNATURE:</span>
+                        <p className="text-xs font-normal text-[#f2efe6]/80 mt-2 leading-relaxed">
+                          <span className="spidey-mono text-[9px] text-[#ff3b2f] mr-1.5">SIGNATURE:</span>
                           {currentHero.signaturePower}
                         </p>
-                        <p className="text-xs font-light text-white/75 mt-2 leading-relaxed">
-                          <span className="haplo-mono text-[9px] text-white/50 mr-1.5">DEBUT:</span>
+                        <p className="text-xs font-normal text-[#f2efe6]/80 mt-2 leading-relaxed">
+                          <span className="spidey-mono text-[9px] text-[#f2efe6]/55 mr-1.5">DEBUT:</span>
                           {currentHero.firstAppearance}
                         </p>
                       </div>
 
-                      <div className="bg-[#060b14] border border-white/12 p-3 mt-3">
-                        <p className="text-xs font-light italic text-white/80">
+                      <div className="bg-[#050507] border border-[#dc2626]/25 p-3 mt-3">
+                        <p className="text-xs font-normal italic text-[#f2efe6]/85">
                           “{currentHero.quote}”
                         </p>
                       </div>
@@ -543,14 +543,14 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                 </div>
 
                 {/* Bottom Identity Footer */}
-                <div className="text-center bg-[#0a1729] p-2.5 border-t border-white/12">
-                  <p className="haplo-mono text-[10px] text-[#ffb02e]">
+                <div className="text-center bg-[#0a0a0d] p-2.5 border-t border-[#dc2626]/25">
+                  <p className="spidey-mono text-[10px] text-[#ff3b2f]">
                     {isAnswered ? currentHero.alias : 'IDENTITY CLASSIFIED · INSPECT 3D SUIT'}
                   </p>
                 </div>
               </div>
 
-              <div className="w-full max-w-md flex justify-center bg-[#060b14]/80 p-2.5 border border-white/14">
+              <div className="w-full max-w-md flex justify-center bg-[#050507]/65 p-2.5 border border-[#dc2626]/30">
                 <LikeButton
                   id={`spider-hero-${currentHero.id}`}
                   initialLikes={1500 + currentIndex * 140}
@@ -562,17 +562,17 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
 
             {/* Right 7 Cols: Clues & Identity Options */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="bg-[#060b14]/85 border border-white/14 p-5">
+              <div className="bg-[#050507]/60 border border-[#dc2626]/30 p-5">
                 <div className="flex justify-between items-center mb-3">
-                  <span className="haplo-mono text-[10px] text-[#8fc3e6] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#ffb02e]" />
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
                     IDENTITY CLUES REVEALED ({revealedClues}/3)
                   </span>
                   {revealedClues < 3 && !isAnswered && (
                     <button
                       type="button"
                       onClick={handleRevealNextClue}
-                      className="border border-[#ffb02e]/50 hover:border-[#ffb02e] text-[#ffb02e] haplo-mono text-[10px] px-3 py-1 cursor-pointer transition-colors"
+                      className="border border-[#dc2626]/55 hover:border-[#ff3b2f] text-[#ff3b2f] spidey-mono text-[10px] px-3 py-1 cursor-pointer transition-colors"
                     >
                       + REVEAL CLUE [C]
                     </button>
@@ -583,12 +583,12 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                   {currentHero.clues.slice(0, revealedClues).map((clue, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#0a1729] border border-white/12 p-3.5 flex items-start gap-3"
+                      className="bg-[#0a0a0d]/80 border border-[#dc2626]/25 p-3.5 flex items-start gap-3"
                     >
-                      <span className="border border-[#8fc3e6]/45 text-[#8fc3e6] haplo-mono text-[10px] w-6 h-6 flex items-center justify-center flex-shrink-0">
+                      <span className="border border-[#dc2626]/50 text-[#ff3b2f] spidey-mono text-[10px] w-6 h-6 flex items-center justify-center flex-shrink-0">
                         {idx + 1}
                       </span>
-                      <p className="text-xs sm:text-sm font-light text-white/85 leading-relaxed">
+                      <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/85 leading-relaxed">
                         “{clue}”
                       </p>
                     </div>
@@ -596,20 +596,20 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                 </div>
               </div>
 
-              <div className="bg-[#060b14]/85 border border-white/14 p-5">
-                <span className="haplo-mono text-[10px] text-white/55 block mb-3">
+              <div className="bg-[#050507]/60 border border-[#dc2626]/30 p-5">
+                <span className="spidey-mono text-[10px] text-[#f2efe6]/60 block mb-3">
                   SELECT MATCHING SPIDER-MAN VARIANT (KEYS 1–4)
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {shuffledOptions.map((option, idx) => {
-                    let btnStyle = 'border-white/18 hover:border-[#8fc3e6] bg-[#0a1729] text-white';
+                    let btnStyle = 'border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#0a0a0d]/75 text-[#f2efe6]';
                     const isTarget = option === correctOption;
                     if (isAnswered) {
                       if (isTarget) {
-                        btnStyle = 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white';
+                        btnStyle = 'border-[#f2efe6] bg-[#f2efe6]/18 text-[#f2efe6]';
                       } else if (selectedOption === option) {
-                        btnStyle = 'border-[#ef4444] bg-[#ef4444]/20 text-white';
+                        btnStyle = 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]';
                       }
                     }
 
@@ -619,18 +619,18 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                         type="button"
                         disabled={isAnswered}
                         onClick={() => handleGuess(option)}
-                        className={`border p-3.5 min-h-[48px] text-left text-xs sm:text-sm font-normal transition-colors flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default ${btnStyle}`}
+                        className={`border p-3.5 min-h-[48px] text-left text-xs sm:text-sm font-medium transition-colors flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default ${btnStyle}`}
                       >
                         <span className="flex items-center gap-2.5">
-                          <span className="haplo-mono text-[10px] text-[#8fc3e6]">[{idx + 1}]</span>
+                          <span className="spidey-mono text-[10px] text-[#ff3b2f]">[{idx + 1}]</span>
                           <span>{option}</span>
                         </span>
                         {isAnswered && (
                           <span>
                             {isTarget ? (
-                              <CheckCircle2 className="w-4 h-4 text-[#8fc3e6]" />
+                              <CheckCircle2 className="w-4 h-4 text-[#f2efe6]" />
                             ) : selectedOption === option ? (
-                              <XCircle className="w-4 h-4 text-[#ef4444]" />
+                              <XCircle className="w-4 h-4 text-[#ff3b2f]" />
                             ) : null}
                           </span>
                         )}
@@ -641,19 +641,19 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
               </div>
 
               {isAnswered && (
-                <div className="border border-[#8fc3e6]/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#060b14]/90 text-white">
+                <div className="border border-[#dc2626]/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#050507]/75 text-[#f2efe6]">
                   <div>
                     <span
-                      className={`haplo-mono text-[10px] ${
-                        isCorrect ? 'text-[#8fc3e6]' : 'text-[#ef4444]'
+                      className={`spidey-mono text-[10px] ${
+                        isCorrect ? 'text-[#f2efe6]' : 'text-[#ff3b2f]'
                       }`}
                     >
                       {isCorrect ? '✓ IDENTITY CONFIRMED' : '✕ INCORRECT MATCH'}
                     </span>
-                    <h4 className="text-lg sm:text-xl font-normal text-white mt-1">
+                    <h4 className="font-comic text-2xl tracking-wide text-[#f2efe6] mt-1">
                       {currentHero.alias} ({currentHero.earth})
                     </h4>
-                    <p className="text-xs font-light text-white/65 mt-1 leading-relaxed">
+                    <p className="text-xs font-normal text-[#f2efe6]/70 mt-1 leading-relaxed">
                       {currentHero.loreSnippet}
                     </p>
                   </div>
@@ -661,7 +661,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                   <button
                     type="button"
                     onClick={handleNextHero}
-                    className="min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2.5 haplo-mono text-[10px] whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors"
+                    className="min-h-[44px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-5 py-2.5 spidey-mono text-[10px] whitespace-nowrap flex-shrink-0 cursor-pointer transition-colors"
                   >
                     NEXT HERO →
                   </button>
@@ -671,17 +671,17 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
           </div>
         </div>
       ) : (
-        <div className="border border-white/14 bg-[#0a1729]/80 backdrop-blur-md p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between border-b border-white/12 pb-4 mb-6 gap-2">
+        <div className="spidey-glass p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-6 gap-2">
             <div>
-              <span className="haplo-mono text-[10px] text-[#8fc3e6] block mb-1">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-1">
                 MULTIVERSE DOSSIER ARCHIVES
               </span>
-              <h3 className="text-2xl font-light text-white">
+              <h3 className="font-comic text-3xl tracking-wide text-[#f2efe6]">
                 All Identified Spider-Man Variants
               </h3>
             </div>
-            <span className="border border-white/20 bg-[#060b14] px-3 py-1.5 haplo-mono text-[10px] text-[#ffb02e]">
+            <span className="border border-[#dc2626]/40 bg-[#050507]/70 px-3 py-1.5 spidey-mono text-[10px] text-[#ff3b2f]">
               COLLECTED {unlockedIds.length}/{spiderCharactersList.length}
             </span>
           </div>
@@ -691,18 +691,18 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
               const isUnlocked = unlockedIds.includes(hero.id);
               return (
                 <ComicTiltCard key={hero.id} maxTilt={8} scaleOnHover={1.015}>
-                  <div className="h-full border border-white/14 hover:border-[#8fc3e6]/60 bg-[#060b14]/85 p-5 flex flex-col justify-between transition-colors">
+                  <div className="h-full border border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#050507]/65 p-5 flex flex-col justify-between transition-colors">
                     <div>
                       <div className="flex justify-between items-center mb-3">
-                        <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                        <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                           {hero.earth}
                         </span>
-                        <span className="haplo-mono text-[10px] text-white/50">
+                        <span className="spidey-mono text-[10px] text-[#f2efe6]/55">
                           {isUnlocked ? 'VERIFIED' : hero.earthTag}
                         </span>
                       </div>
 
-                      <div className="border border-white/14 overflow-hidden mb-3 bg-[#060b14] relative h-48">
+                      <div className="border border-[#dc2626]/30 overflow-hidden mb-3 bg-[#050507] relative h-48">
                         <img
                           src={hero.image}
                           alt={hero.alias}
@@ -712,7 +712,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                         />
                       </div>
 
-                      <div className="mb-3 pb-2.5 border-b border-white/10 flex justify-between items-center">
+                      <div className="mb-3 pb-2.5 border-b border-[#dc2626]/20 flex justify-between items-center">
                         <button
                           type="button"
                           onClick={() => {
@@ -722,7 +722,7 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                             setRevealedClues(1);
                             setViewMode('challenge');
                           }}
-                          className="haplo-mono text-[10px] text-[#8fc3e6] hover:text-white cursor-pointer"
+                          className="spidey-mono text-[10px] text-[#ff3b2f] hover:text-[#f2efe6] cursor-pointer"
                         >
                           INSPECT IN 3D →
                         </button>
@@ -734,19 +734,19 @@ export const SpiderIdGame = ({ onBackToArcade, onAddScore }) => {
                         />
                       </div>
 
-                      <h4 className="text-lg font-normal text-white">
+                      <h4 className="font-comic text-2xl tracking-wide text-[#f2efe6]">
                         {hero.alias}
                       </h4>
-                      <p className="haplo-mono text-[10px] text-[#ffb02e] mt-0.5">
+                      <p className="spidey-mono text-[10px] text-[#ff3b2f] mt-0.5">
                         {hero.realName}
                       </p>
-                      <p className="text-xs font-light text-white/65 mt-2 leading-relaxed">
+                      <p className="text-xs font-normal text-[#f2efe6]/70 mt-2 leading-relaxed">
                         {hero.loreSnippet}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-white/10 mt-4 flex justify-between items-center haplo-mono text-[9px] text-white/50">
-                      <span className="text-[#8fc3e6]">{hero.firstAppearance}</span>
+                    <div className="pt-3 border-t border-[#dc2626]/20 mt-4 flex justify-between items-center spidey-mono text-[9px] text-[#f2efe6]/55">
+                      <span className="text-[#ff3b2f]">{hero.firstAppearance}</span>
                       <span>{hero.signaturePower.split(',')[0]}</span>
                     </div>
                   </div>

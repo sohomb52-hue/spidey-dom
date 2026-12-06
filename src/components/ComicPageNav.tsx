@@ -45,22 +45,22 @@ export const ComicPageNav: React.FC<ComicPageNavProps> = ({
   return (
     <nav
       aria-label="Challenge Module Navigation"
-      className="my-4 border border-white/12 bg-[#0a1729]/75 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      className="spidey-glass my-4 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
     >
       <button
         type="button"
         onClick={handlePrev}
-        className="min-h-[38px] px-3 border border-white/14 hover:border-[#8fc3e6] text-xs text-white/80 hover:text-[#8fc3e6] flex items-center gap-1.5 transition-colors cursor-pointer"
+        className="min-h-[38px] px-3 border border-[#f2efe6]/16 hover:border-[#ff3b2f] text-xs text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center gap-1.5 transition-colors cursor-pointer"
       >
         <ChevronLeft className="w-4 h-4" />
         <span>Previous</span>
       </button>
 
       <div className="text-center flex flex-col items-center">
-        <span className="haplo-mono text-[10px] tracking-[0.16em] text-[#ffb02e] uppercase">
+        <span className="spidey-mono text-[10px] tracking-[0.16em] text-[#ff3b2f] uppercase">
           Sector {activeMode.issue}
         </span>
-        <span className="text-xs sm:text-sm font-medium text-white">
+        <span className="font-comic text-base sm:text-lg tracking-wider text-[#f2efe6]">
           {activeMode.label}
         </span>
       </div>
@@ -68,7 +68,7 @@ export const ComicPageNav: React.FC<ComicPageNavProps> = ({
       <button
         type="button"
         onClick={handleNext}
-        className="min-h-[38px] px-3.5 border border-[#8fc3e6]/50 hover:border-[#8fc3e6] bg-[#0d1f38] text-xs text-[#8fc3e6] flex items-center gap-1.5 transition-colors cursor-pointer"
+        className="min-h-[38px] px-3.5 border border-[#dc2626] bg-[#dc2626]/20 hover:bg-[#dc2626] text-xs text-[#f2efe6] flex items-center gap-1.5 transition-colors cursor-pointer"
       >
         <span>Next</span>
         <ChevronRight className="w-4 h-4" />

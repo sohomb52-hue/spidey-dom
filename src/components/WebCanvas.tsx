@@ -62,9 +62,9 @@ export const WebCanvas: React.FC<{
         const currentY = w.sy + (w.ty - w.sy) * Math.min(w.progress, 1);
         const a = Math.max(w.alpha, 0);
 
-        // Soft Haplo cyan glow outer filament
+        // Crimson outer filament glow
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(143, 195, 230, ${a * 0.45})`;
+        ctx.strokeStyle = `rgba(255, 59, 47, ${a * 0.5})`;
         ctx.lineWidth = 4;
         ctx.moveTo(w.sx, w.sy);
         ctx.lineTo(currentX, currentY);
@@ -72,7 +72,7 @@ export const WebCanvas: React.FC<{
 
         // Crisp bone-white silk filament core
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${a * 0.9})`;
+        ctx.strokeStyle = `rgba(242, 239, 230, ${a * 0.92})`;
         ctx.lineWidth = 1.4;
         ctx.moveTo(w.sx, w.sy);
         ctx.lineTo(currentX, currentY);

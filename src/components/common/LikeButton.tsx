@@ -66,17 +66,17 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
           compact ? 'px-3 py-1.5 text-xs min-h-[34px]' : 'px-3.5 py-2 text-xs min-h-[40px]'
         } ${
           liked
-            ? 'border-[#ffb02e] bg-[#ffb02e]/12 text-[#ffb02e]'
-            : 'border-white/14 bg-[#0a1729]/70 text-white/72 hover:border-[#8fc3e6] hover:text-[#8fc3e6]'
+            ? 'border-[#ff3b2f] bg-[#dc2626]/22 text-[#ff3b2f]'
+            : 'border-[#dc2626]/30 bg-[#050507]/55 text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
         }`}
       >
         <Heart
           className={`w-3.5 h-3.5 transition-transform ${
-            liked ? 'fill-[#ffb02e] text-[#ffb02e] scale-110' : 'text-current fill-none'
+            liked ? 'fill-[#ff3b2f] text-[#ff3b2f] scale-110' : 'text-current fill-none'
           }`}
         />
         <span className="font-medium tracking-wide">{liked ? 'Liked' : label}</span>
-        <span className="haplo-mono text-[11px] opacity-80">
+        <span className="spidey-mono text-[11px] opacity-85">
           {likesCount.toLocaleString()}
         </span>
       </button>

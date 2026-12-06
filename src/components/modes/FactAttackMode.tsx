@@ -125,13 +125,13 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="border border-[#ffb02e]/50 bg-[#0a1729]/90 px-4 py-2.5 flex items-center justify-between"
+          className="spidey-glass border-[#ff3b2f]/60 px-4 py-2.5 flex items-center justify-between"
         >
-          <span className="haplo-mono text-[10px] text-[#ffb02e] inline-flex items-center gap-2">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f] inline-flex items-center gap-2">
             <Radio className="w-4 h-4 animate-pulse" />
             SPIDER-SENSE SIGNAL DETECTED — ANALYZING CANON STATEMENT
           </span>
-          <span className="haplo-mono text-[10px] text-[#8fc3e6] hidden sm:inline">
+          <span className="spidey-mono text-[10px] text-[#f2efe6]/75 hidden sm:inline">
             INTUITION BOOST
           </span>
         </div>
@@ -141,48 +141,48 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
         {/* Main Statement Panel */}
         <article
           key={`${question.id}-${narrativeState}`}
-          className={`lg:col-span-8 border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between min-h-[430px] animate-panel-enter ${
+          className={`lg:col-span-8 spidey-glass p-6 sm:p-8 flex flex-col justify-between min-h-[430px] animate-panel-enter ${
             shaking ? 'shake-comic' : ''
           }`}
         >
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#dc2626]/25">
               <div className="flex items-center gap-2.5">
-                <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                   FACT #{String(currentIndex + 1).padStart(2, '0')} OF {totalQuestions}
                 </span>
-                <span className="text-white/25" aria-hidden="true">/</span>
-                <span className="haplo-mono text-[10px] text-white/55">
+                <span className="text-[#f2efe6]/25" aria-hidden="true">/</span>
+                <span className="spidey-mono text-[10px] text-[#f2efe6]/60">
                   {question.issueRef}
                 </span>
               </div>
-              <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2.5 py-0.5">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/55 px-2.5 py-0.5">
                 {question.difficulty}
               </span>
             </div>
 
             {narrativeState !== 'reveal' ? (
               <div className="pt-6">
-                <span className="haplo-mono text-[10px] text-white/45 block mb-3">
+                <span className="spidey-mono text-[10px] text-[#f2efe6]/55 block mb-3">
                   VERIFICATION PROMPT — CANON FACT OR MYTH?
                 </span>
-                <div className="border border-white/14 bg-[#060b14]/85 p-5 sm:p-7">
-                  <h3 className="text-xl sm:text-2xl lg:text-[1.75rem] font-light text-white leading-[1.35]">
+                <div className="border border-[#dc2626]/30 bg-[#050507]/60 p-5 sm:p-7">
+                  <h3 className="font-comic text-2xl sm:text-3xl lg:text-[2.1rem] tracking-wide text-[#f2efe6] leading-[1.2]">
                     “{question.statement}”
                   </h3>
                 </div>
 
                 {showHint && (
-                  <div className="mt-4 border border-[#ffb02e]/40 bg-[#0d1f38]/80 p-4 flex items-start gap-3">
-                    <Lightbulb className="w-4 h-4 text-[#ffb02e] flex-shrink-0 mt-0.5" />
-                    <p className="text-xs sm:text-sm font-light text-white/85 leading-relaxed">
-                      <span className="haplo-mono text-[10px] text-[#ffb02e] mr-2">SPIDEY HINT:</span>
+                  <div className="mt-4 border border-[#ff3b2f]/45 bg-[#140507]/65 p-4 flex items-start gap-3">
+                    <Lightbulb className="w-4 h-4 text-[#ff3b2f] flex-shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/85 leading-relaxed">
+                      <span className="spidey-mono text-[10px] text-[#ff3b2f] mr-2">SPIDEY HINT:</span>
                       {question.spideyHint}
                     </p>
                   </div>
                 )}
 
-                <p className="text-xs font-light text-white/55 mt-4">
+                <p className="text-xs font-normal text-[#f2efe6]/60 mt-4">
                   Evaluate the statement against Earth-616 continuity and lock in your verdict below.
                 </p>
               </div>
@@ -190,27 +190,27 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
               <div className="pt-6 animate-panel-enter space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`haplo-mono text-[10px] px-3 py-1 border ${
+                    className={`spidey-mono text-[10px] px-3 py-1 border ${
                       activeChoice?.isCorrect
-                        ? 'border-[#8fc3e6] text-[#8fc3e6] bg-[#8fc3e6]/10'
-                        : 'border-[#ef4444] text-[#ef4444] bg-[#ef4444]/10'
+                        ? 'border-[#f2efe6]/70 text-[#f2efe6] bg-[#f2efe6]/12'
+                        : 'border-[#ff3b2f] text-[#ff3b2f] bg-[#dc2626]/20'
                     }`}
                   >
                     {activeChoice?.isCorrect ? '✓ CANON ACCURACY VERIFIED' : '✕ ILLUSION EXPOSED'}
                   </span>
-                  <span className="haplo-mono text-[10px] text-white/50">
+                  <span className="spidey-mono text-[10px] text-[#f2efe6]/60">
                     VERDICT: {question.isTrue ? 'CANON TRUE' : 'CANON FICTION'}
                   </span>
                 </div>
 
-                <div className="border border-[#8fc3e6]/30 bg-[#060b14]/90 p-5">
-                  <span className="haplo-mono text-[10px] text-[#8fc3e6] block mb-1.5">
+                <div className="border border-[#dc2626]/35 bg-[#050507]/65 p-5">
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-1.5">
                     ARCHIVAL ENTRY
                   </span>
-                  <h3 className="text-lg sm:text-xl font-normal text-white">
+                  <h3 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6]">
                     {question.storyTitle}
                   </h3>
-                  <p className="text-sm font-light text-white/75 leading-relaxed mt-3">
+                  <p className="text-sm font-normal text-[#f2efe6]/75 leading-relaxed mt-3">
                     {question.storyBody}
                   </p>
                 </div>
@@ -219,7 +219,7 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
           </div>
 
           {narrativeState !== 'reveal' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 mt-6 border-t border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 mt-6 border-t border-[#dc2626]/25">
               <button
                 type="button"
                 onClick={(e) => handleChoice(true, e)}
@@ -227,15 +227,15 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
                 className={`min-h-[56px] border py-3.5 px-5 flex items-center justify-center gap-3 cursor-pointer transition-colors ${
                   activeChoice?.choice === true
                     ? activeChoice.isCorrect
-                      ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
-                      : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
-                    : 'border-white/20 hover:border-[#8fc3e6] bg-[#060b14]/80 hover:bg-[#8fc3e6]/10 text-white'
+                      ? 'border-[#f2efe6] bg-[#f2efe6]/20 text-[#f2efe6]'
+                      : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
+                    : 'border-[#f2efe6]/20 hover:border-[#f2efe6] bg-[#050507]/65 hover:bg-[#f2efe6]/10 text-[#f2efe6]'
                 }`}
               >
-                <CheckCircle2 className="w-5 h-5 text-[#8fc3e6]" />
+                <CheckCircle2 className="w-5 h-5 text-[#f2efe6]" />
                 <div className="text-left">
-                  <span className="haplo-mono text-[9px] text-white/50 block">CANON RECORD</span>
-                  <span className="text-sm font-medium tracking-wide">TRUE</span>
+                  <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">CANON RECORD</span>
+                  <span className="font-comic text-xl tracking-wider leading-none">TRUE</span>
                 </div>
               </button>
 
@@ -246,26 +246,26 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
                 className={`min-h-[56px] border py-3.5 px-5 flex items-center justify-center gap-3 cursor-pointer transition-colors ${
                   activeChoice?.choice === false
                     ? activeChoice.isCorrect
-                      ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
-                      : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
-                    : 'border-white/20 hover:border-[#ffb02e] bg-[#060b14]/80 hover:bg-[#ffb02e]/10 text-white'
+                      ? 'border-[#f2efe6] bg-[#f2efe6]/20 text-[#f2efe6]'
+                      : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
+                    : 'border-[#dc2626]/45 hover:border-[#ff3b2f] bg-[#050507]/65 hover:bg-[#dc2626]/20 text-[#f2efe6]'
                 }`}
               >
-                <XCircle className="w-5 h-5 text-[#ffb02e]" />
+                <XCircle className="w-5 h-5 text-[#ff3b2f]" />
                 <div className="text-left">
-                  <span className="haplo-mono text-[9px] text-white/50 block">FABRICATION</span>
-                  <span className="text-sm font-medium tracking-wide">FALSE</span>
+                  <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">FABRICATION</span>
+                  <span className="font-comic text-xl tracking-wider leading-none">FALSE</span>
                 </div>
               </button>
             </div>
           ) : (
-            <div className="pt-5 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-5 mt-6 border-t border-[#dc2626]/25 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                   REWARD: {activeChoice?.isCorrect ? `+${200 * Math.max(combo, 1)} PTS` : '0 PTS'}
                 </span>
                 {combo > 1 && activeChoice?.isCorrect && (
-                  <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                  <span className="spidey-mono text-[10px] text-[#f2efe6]">
                     COMBO ×{combo}
                   </span>
                 )}
@@ -274,7 +274,7 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
               <button
                 type="button"
                 onClick={handleAdvanceNext}
-                className="min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] haplo-mono text-[10px] px-5 py-2.5 inline-flex items-center gap-2 cursor-pointer transition-colors ml-auto"
+                className="min-h-[44px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] spidey-mono text-[10px] px-5 py-2.5 inline-flex items-center gap-2 cursor-pointer transition-colors ml-auto"
               >
                 <span>NEXT ENTRY</span>
                 <ArrowRight className="w-4 h-4" />
@@ -286,20 +286,20 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
         {/* Commentary & Telemetry Sidebar */}
         <aside
           aria-label="Spidey's Commentary"
-          className="lg:col-span-4 border border-white/14 bg-[#0a1729]/75 backdrop-blur-md p-6 flex flex-col justify-between"
+          className="lg:col-span-4 spidey-glass p-6 flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#dc2626]/25 mb-4">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 SPIDER-SENSE RADAR
               </span>
-              <span className="haplo-mono text-[9px] text-white/50">
+              <span className="spidey-mono text-[9px] text-[#f2efe6]/55">
                 LIVE FEED
               </span>
             </div>
 
-            <div className="border border-white/12 bg-[#060b14]/85 p-4 mb-4">
-              <p className="text-xs sm:text-sm font-light text-white/85 leading-relaxed">
+            <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4 mb-4">
+              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/85 leading-relaxed">
                 {narrativeState === 'reveal'
                   ? activeChoice?.isCorrect
                     ? 'Clean intercept. Your continuity calibration held under pressure.'
@@ -310,7 +310,7 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
               </p>
             </div>
 
-            <div className="border border-white/12 bg-[#060b14]/70 flex flex-col items-center justify-center p-4">
+            <div className="border border-[#dc2626]/25 bg-[#050507]/55 flex flex-col items-center justify-center p-4">
               <SpideyWithMic
                 className="w-32 h-32"
                 text={
@@ -323,7 +323,7 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
                     : '"ON STANDBY"'
                 }
               />
-              <div className="mt-3 pt-3 border-t border-white/10 w-full flex justify-center">
+              <div className="mt-3 pt-3 border-t border-[#dc2626]/20 w-full flex justify-center">
                 <LikeButton
                   id={`spidey-guide-${question.id}`}
                   initialLikes={1240}
@@ -337,7 +337,7 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
               <button
                 type="button"
                 onClick={() => setShowHint(!showHint)}
-                className="w-full min-h-[44px] mt-4 border border-white/20 hover:border-[#ffb02e] bg-[#060b14]/75 py-2.5 px-4 haplo-mono text-[10px] text-[#ffb02e] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full min-h-[44px] mt-4 border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/65 py-2.5 px-4 spidey-mono text-[10px] text-[#ff3b2f] flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <HelpCircle className="w-4 h-4" />
                 <span>{showHint ? 'HIDE TACTICAL HINT' : 'REQUEST TACTICAL HINT'}</span>
@@ -345,11 +345,11 @@ export const FactAttackMode: React.FC<FactAttackModeProps> = ({
             )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex justify-between items-center haplo-mono text-[10px] text-white/55 mt-4">
+          <div className="pt-4 border-t border-[#dc2626]/25 flex justify-between items-center spidey-mono text-[10px] text-[#f2efe6]/60 mt-4">
             <span>
-              MULTIPLIER <strong className="text-[#ffb02e] ml-1">×{combo}.0</strong>
+              MULTIPLIER <strong className="text-[#ff3b2f] ml-1">×{combo}.0</strong>
             </span>
-            <span className="text-[#8fc3e6]">
+            <span className="text-[#f2efe6]">
               {narrativeState === 'reveal' ? 'READY' : 'ACTIVE'}
             </span>
           </div>

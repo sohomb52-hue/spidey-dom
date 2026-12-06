@@ -104,39 +104,39 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
 
       <div
         key={question.id}
-        className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter"
+        className="spidey-glass p-6 sm:p-8 animate-panel-enter"
       >
-        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-5 gap-2">
+        <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-5 gap-2">
           <div className="flex items-center gap-2.5">
-            <Zap className="text-[#ffb02e] w-5 h-5" />
-            <h3 className="text-xl sm:text-2xl font-light text-white">
+            <Zap className="text-[#ff3b2f] w-5 h-5" />
+            <h3 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6]">
               Spider-Sense Timed Challenge #{currentIndex + 1}
             </h3>
           </div>
-          <div className="border border-[#ffb02e]/45 bg-[#060b14] px-3 py-1 haplo-mono text-base text-[#ffb02e] tabular-nums">
+          <div className="border border-[#dc2626]/55 bg-[#050507]/75 px-3 py-1 spidey-mono text-base text-[#ff3b2f] tabular-nums">
             {timeLeft.toFixed(1)}s
           </div>
         </div>
 
         {/* Hairline Timer Meter */}
-        <div className="w-full bg-[#060b14] border border-white/14 h-2.5 mb-6 overflow-hidden">
+        <div className="w-full bg-[#050507]/75 border border-[#dc2626]/30 h-2.5 mb-6 overflow-hidden">
           <div
             className="h-full transition-all duration-100"
             style={{
               width: `${percent}%`,
               background:
                 percent > 35
-                  ? 'linear-gradient(90deg, #8fc3e6, #ffb02e)'
-                  : '#ef4444'
+                  ? 'linear-gradient(90deg, #dc2626, #ff3b2f, #f2efe6)'
+                  : '#ff3b2f'
             }}
           />
         </div>
 
-        <div className="border border-white/14 bg-[#060b14]/85 p-6 text-center mb-6">
-          <span className="haplo-mono text-[10px] text-[#8fc3e6] block mb-2">
+        <div className="border border-[#dc2626]/30 bg-[#050507]/60 p-6 text-center mb-6">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-2">
             RAPID-FIRE REFLEX TEST
           </span>
-          <h4 className="text-xl sm:text-2xl font-light text-white leading-snug">
+          <h4 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] leading-snug">
             {question.prompt}
           </h4>
         </div>
@@ -150,12 +150,12 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
                 key={idx}
                 type="button"
                 onClick={(e) => handleChoose(idx, e)}
-                className={`min-h-[56px] border py-4 px-4 text-sm sm:text-base font-normal text-center cursor-pointer transition-colors ${
+                className={`min-h-[56px] border py-4 px-4 text-sm sm:text-base font-medium text-center cursor-pointer transition-colors ${
                   isSelected
                     ? isCorrect
-                      ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
-                      : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
-                    : 'border-white/18 hover:border-[#8fc3e6] bg-[#060b14]/80 hover:bg-[#0d1f38] text-white'
+                      ? 'border-[#f2efe6] bg-[#f2efe6]/18 text-[#f2efe6]'
+                      : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
+                    : 'border-[#dc2626]/35 hover:border-[#ff3b2f] bg-[#050507]/65 hover:bg-[#dc2626]/18 text-[#f2efe6]'
                 }`}
               >
                 {opt}

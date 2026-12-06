@@ -27,37 +27,37 @@ export const ComicImpactBurst: React.FC<ComicImpactProps> = ({
       aria-live="assertive"
     >
       {isSense ? (
-        <div className="bg-[#0a1729]/95 border border-[#ffb02e] px-7 py-5 shadow-[0_20px_56px_rgba(4,7,13,0.85)] flex items-center gap-4">
-          <Radio className="w-6 h-6 text-[#ffb02e]" />
+        <div className="spidey-glass bg-[#0a0a0e]/90 border-[#ff3b2f] px-7 py-5 flex items-center gap-4">
+          <Radio className="w-6 h-6 text-[#ff3b2f]" />
           <div>
-            <span className="haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#8fc3e6] block">
+            <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
               Spider-Sense Alert
             </span>
-            <span className="text-xl font-light text-white tracking-tight">
+            <span className="font-comic text-2xl text-[#f2efe6] tracking-wider">
               Incoming Multiverse Signal
             </span>
           </div>
         </div>
       ) : (
         <div
-          className={`bg-[#0a1729]/95 border px-8 py-6 text-center shadow-[0_20px_56px_rgba(4,7,13,0.85)] space-y-2 ${
-            isCorrect ? 'border-[#8fc3e6]' : 'border-[#ef4444]'
+          className={`spidey-glass bg-[#0a0a0e]/90 px-8 py-6 text-center space-y-2 ${
+            isCorrect ? 'border-[#f2efe6]/55' : 'border-[#ff3b2f]'
           }`}
         >
           <span
-            className={`text-3xl sm:text-4xl font-light tracking-tight block ${
-              isCorrect ? 'text-[#8fc3e6]' : 'text-[#ef4444]'
+            className={`font-comic text-4xl sm:text-5xl tracking-wider block ${
+              isCorrect ? 'text-[#f2efe6]' : 'text-[#ff3b2f]'
             }`}
           >
             {text || (isCorrect ? 'Verified.' : 'Incorrect.')}
           </span>
           {subtext && (
-            <span className="text-xs sm:text-sm text-white/75 block">
+            <span className="text-xs sm:text-sm text-[#f2efe6]/75 block">
               {subtext}
             </span>
           )}
           {points && points > 0 && (
-            <div className="haplo-mono text-sm text-[#ffb02e] pt-1">
+            <div className="spidey-mono text-sm text-[#ff3b2f] pt-1">
               +{points} pts{combo && combo > 1 ? ` · ×${combo} combo` : ''}
             </div>
           )}
@@ -80,15 +80,15 @@ export const ComicPanelWebCorner: React.FC<{
 
   return (
     <div
-      className={`absolute ${positionClasses} z-20 pointer-events-none select-none opacity-45`}
+      className={`absolute ${positionClasses} z-20 pointer-events-none select-none opacity-55`}
       aria-hidden="true"
     >
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
         {position === 'top-right' && (
-          <path d="M28 0 L0 0 M28 0 L28 28 M28 12 Q16 12 16 0" stroke="#8fc3e6" strokeWidth="1" />
+          <path d="M28 0 L0 0 M28 0 L28 28 M28 12 Q16 12 16 0" stroke="#dc2626" strokeWidth="1" />
         )}
         {position === 'top-left' && (
-          <path d="M0 0 L28 0 M0 0 L0 28 M0 12 Q12 12 12 0" stroke="#8fc3e6" strokeWidth="1" />
+          <path d="M0 0 L28 0 M0 0 L0 28 M0 12 Q12 12 12 0" stroke="#dc2626" strokeWidth="1" />
         )}
       </svg>
     </div>
@@ -102,7 +102,7 @@ export const ComicPanelForegroundPerch: React.FC<{
   if (!senseActive) return null;
   return (
     <div
-      className="absolute top-3 right-3 z-20 pointer-events-none select-none flex items-center gap-1.5 px-2 py-0.5 border border-[#ffb02e]/50 bg-[#060b14]/80 haplo-mono text-[10px] text-[#ffb02e] uppercase tracking-wider"
+      className="absolute top-3 right-3 z-20 pointer-events-none select-none flex items-center gap-1.5 px-2 py-0.5 border border-[#ff3b2f]/60 bg-[#050507]/80 spidey-mono text-[10px] text-[#ff3b2f] uppercase tracking-wider"
       aria-hidden="true"
     >
       <Radio className="w-3 h-3" />
@@ -119,7 +119,7 @@ export const ComicWebPullEffect: React.FC<{ active: boolean }> = ({ active }) =>
       className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center"
       aria-hidden="true"
     >
-      <div className="bg-[#0a1729]/90 border border-[#8fc3e6] px-5 py-2.5 haplo-mono text-xs uppercase tracking-[0.2em] text-[#8fc3e6]">
+      <div className="spidey-glass bg-[#0a0a0e]/85 border-[#ff3b2f] px-5 py-2.5 spidey-mono text-xs uppercase tracking-[0.2em] text-[#ff3b2f]">
         Sector Shift
       </div>
     </div>

@@ -356,7 +356,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
 
   return (
     <>
-      {/* Clean Bottom-Left Haplo AI Dock */}
+      {/* Frosted Bottom-Left AI Trigger */}
       <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-30">
         <button
           type="button"
@@ -365,20 +365,18 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
             if (isOpen) onClose();
             else onOpen();
           }}
-          className={`min-h-[38px] px-3.5 bg-[#0a1729]/90 hover:bg-[#0d1f38] border text-xs flex items-center gap-2 transition-colors cursor-pointer ${
-            tingleBurst
-              ? 'border-[#ffb02e] text-[#ffb02e]'
-              : 'border-[#8fc3e6]/45 hover:border-[#8fc3e6] text-white'
+          className={`spidey-glass min-h-[38px] px-3.5 text-xs flex items-center gap-2 cursor-pointer ${
+            tingleBurst ? 'border-[#ff3b2f] text-[#ff3b2f]' : 'text-[#f2efe6]'
           }`}
           title="Chat with Spidey — AI Companion"
           aria-label="Open Spidey AI Assistant"
         >
-          <MessageSquare className="w-3.5 h-3.5 text-[#8fc3e6]" />
+          <MessageSquare className="w-3.5 h-3.5 text-[#ff3b2f]" />
           <span className="font-medium">Ask Spidey</span>
         </button>
       </div>
 
-      {/* Haplo Abyssal-Navy AI Drawer */}
+      {/* Obsidian & Crimson Frosted AI Drawer */}
       {isOpen && (
         <div
           role="dialog"
@@ -387,34 +385,34 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-5 bg-[#04070d]/78 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-5 bg-[#050507]/78 backdrop-blur-md"
         >
           <div
-            className={`w-full bg-[#060b14] border border-white/16 shadow-[0_24px_70px_rgba(4,7,13,0.9)] flex flex-col transition-all duration-200 relative overflow-hidden ${
+            className={`w-full spidey-glass bg-[#08080c]/90 flex flex-col transition-all duration-200 relative overflow-hidden ${
               isMaximized
                 ? 'sm:max-w-4xl h-[94dvh] max-h-[94dvh]'
                 : 'sm:max-w-md md:max-w-lg h-[90dvh] sm:h-[640px] max-h-[90dvh]'
             }`}
           >
             {/* Header */}
-            <div className="bg-[#0a1729] px-4 py-3 border-b border-white/12 flex items-center justify-between flex-shrink-0">
+            <div className="bg-[#050507]/85 px-4 py-3 border-b border-[#dc2626]/30 flex items-center justify-between flex-shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={handleSpiderSenseTingle}
-                  className="w-9 h-9 border border-[#8fc3e6]/45 bg-[#060b14] flex items-center justify-center text-[#ffb02e] hover:border-[#ffb02e] transition-colors cursor-pointer shrink-0"
+                  className="w-9 h-9 border border-[#dc2626]/55 bg-[#dc2626]/15 flex items-center justify-center text-[#ff3b2f] hover:border-[#ff3b2f] transition-colors cursor-pointer shrink-0"
                   title="Pulse Spider-Sense"
                 >
                   <Zap className="w-4 h-4" />
                 </button>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-medium text-white truncate">Spidey AI</h3>
-                    <span className="haplo-mono text-[9px] uppercase tracking-widest text-[#8fc3e6]">
+                    <h3 className="font-comic text-xl tracking-wider text-[#f2efe6] truncate">Spidey AI</h3>
+                    <span className="spidey-mono text-[9px] uppercase tracking-widest text-[#ff3b2f]">
                       Fact Checker
                     </span>
                   </div>
-                  <p className="text-[11px] text-white/50 truncate">
+                  <p className="text-[11px] text-[#f2efe6]/55 truncate">
                     Live lore, citations &amp; strategy
                   </p>
                 </div>
@@ -424,7 +422,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setSfxMuted(!sfxMuted)}
-                  className="w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 border border-[#f2efe6]/14 hover:border-[#ff3b2f] text-[#f2efe6]/70 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
                   title={sfxMuted ? 'Unmute audio' : 'Mute audio'}
                 >
                   {sfxMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -435,7 +433,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     playSfx('click');
                     setMessages([INITIAL_WELCOME]);
                   }}
-                  className="w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 border border-[#f2efe6]/14 hover:border-[#ff3b2f] text-[#f2efe6]/70 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
                   title="Reset thread"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -446,7 +444,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     playSfx('click');
                     setIsMaximized(!isMaximized);
                   }}
-                  className="hidden sm:flex w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] items-center justify-center cursor-pointer"
+                  className="hidden sm:flex w-8 h-8 border border-[#f2efe6]/14 hover:border-[#ff3b2f] text-[#f2efe6]/70 hover:text-[#ff3b2f] items-center justify-center cursor-pointer"
                   title={isMaximized ? 'Restore size' : 'Expand'}
                 >
                   {isMaximized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -458,7 +456,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     onClose();
                   }}
                   aria-label="Close Spidey Chat"
-                  className="w-8 h-8 border border-white/16 hover:border-[#ffb02e] text-white/80 hover:text-[#ffb02e] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 border border-[#dc2626]/45 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -466,7 +464,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
             </div>
 
             {/* Quick Actions Strip */}
-            <div className="bg-[#060b14] border-b border-white/10 px-3 py-2 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
+            <div className="bg-[#050507]/70 border-b border-[#dc2626]/20 px-3 py-2 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
               {QUICK_ACTIONS.map((action, idx) => (
                 <button
                   key={idx}
@@ -481,16 +479,16 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     }
                   }}
                   disabled={isLoading}
-                  className="px-2.5 py-1 border border-white/14 hover:border-[#8fc3e6] bg-[#0a1729]/70 text-[11px] text-white/80 hover:text-[#8fc3e6] whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                  className="px-2.5 py-1 border border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#0a0a0d]/70 text-[11px] text-[#f2efe6]/85 hover:text-[#ff3b2f] whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   <span>{action.label}</span>
-                  <span className="haplo-mono text-[9px] text-[#ffb02e]">{action.badge}</span>
+                  <span className="spidey-mono text-[9px] text-[#ff3b2f]">{action.badge}</span>
                 </button>
               ))}
             </div>
 
             {/* Topic Category Tabs */}
-            <div className="bg-[#0a1729]/55 border-b border-white/10 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
+            <div className="bg-[#0a0a0d]/55 border-b border-[#dc2626]/20 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
               {(['all', 'prompts', 'games', 'canon', 'villains'] as TopicCategory[]).map((cat) => (
                 <button
                   key={cat}
@@ -499,10 +497,10 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     playSfx('click');
                     setActiveCategory(cat);
                   }}
-                  className={`haplo-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`spidey-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     activeCategory === cat
-                      ? 'border-[#8fc3e6] bg-[#0d1f38] text-[#8fc3e6]'
-                      : 'border-transparent text-white/50 hover:text-white'
+                      ? 'border-[#ff3b2f] bg-[#dc2626]/25 text-[#f2efe6]'
+                      : 'border-transparent text-[#f2efe6]/55 hover:text-[#f2efe6]'
                   }`}
                 >
                   {cat}
@@ -519,8 +517,8 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     msg.sender === 'user' ? 'items-end' : 'items-start'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1 haplo-mono text-[10px] text-white/40 uppercase">
-                    <span className={msg.sender === 'spidey' ? 'text-[#ffb02e]' : 'text-[#8fc3e6]'}>
+                  <div className="flex items-center gap-1.5 mb-1 spidey-mono text-[10px] text-[#f2efe6]/45 uppercase">
+                    <span className={msg.sender === 'spidey' ? 'text-[#ff3b2f]' : 'text-[#f2efe6]'}>
                       {msg.sender === 'user' ? 'You' : 'Spidey'}
                     </span>
                     <span>·</span>
@@ -530,25 +528,25 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                   <div
                     className={`max-w-[88%] px-3.5 py-2.5 border text-xs sm:text-[13px] leading-relaxed ${
                       msg.sender === 'user'
-                        ? 'border-[#8fc3e6]/45 bg-[#0d1f38] text-white'
+                        ? 'border-[#ff3b2f]/60 bg-[#dc2626]/20 text-[#f2efe6]'
                         : msg.isError
-                        ? 'border-[#ef4444]/60 bg-[#ef4444]/10 text-white'
-                        : 'border-white/12 bg-[#0a1729]/85 text-white/90'
+                        ? 'border-[#ff3b2f] bg-[#dc2626]/15 text-[#f2efe6]'
+                        : 'border-[#dc2626]/28 bg-[#050507]/70 text-[#f2efe6]/90'
                     }`}
                   >
                     {msg.isError ? (
                       <div className="space-y-2">
-                        <div className="flex items-center gap-1.5 text-xs text-[#ef4444] font-medium">
+                        <div className="flex items-center gap-1.5 text-xs text-[#ff3b2f] font-medium">
                           <AlertTriangle className="w-3.5 h-3.5" />
                           <span>Signal Interrupted</span>
                         </div>
-                        <p className="text-xs text-white/75">{msg.text}</p>
+                        <p className="text-xs text-[#f2efe6]/75">{msg.text}</p>
                         {msg.retryPrompt && (
                           <button
                             type="button"
                             onClick={() => handleSendMessage(msg.retryPrompt)}
                             disabled={isLoading}
-                            className="px-3 py-1 border border-[#8fc3e6] text-xs text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer"
+                            className="px-3 py-1 border border-[#ff3b2f] text-xs text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
                           >
                             <RefreshCw className="w-3 h-3" />
                             <span>Try Again</span>
@@ -564,9 +562,9 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     )}
 
                     {!msg.isError && (msg.searchQueries || msg.sources) && (
-                      <div className="mt-3 pt-2.5 border-t border-white/10 space-y-1.5">
+                      <div className="mt-3 pt-2.5 border-t border-[#dc2626]/20 space-y-1.5">
                         {msg.searchQueries && msg.searchQueries.length > 0 && (
-                          <div className="haplo-mono text-[10px] text-[#ffb02e]">
+                          <div className="spidey-mono text-[10px] text-[#ff3b2f]">
                             Query: {msg.searchQueries.join(', ')}
                           </div>
                         )}
@@ -578,7 +576,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                                 href={src.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="border border-white/15 hover:border-[#8fc3e6] px-2 py-0.5 text-[10px] text-[#8fc3e6] truncate max-w-[200px]"
+                                className="border border-[#dc2626]/35 hover:border-[#ff3b2f] px-2 py-0.5 text-[10px] text-[#f2efe6]/85 hover:text-[#ff3b2f] truncate max-w-[200px]"
                               >
                                 {src.title || src.url}
                               </a>
@@ -589,28 +587,28 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     )}
 
                     {msg.richCards && msg.richCards.length > 0 && !msg.isError && (
-                      <div className="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="mt-3 pt-2.5 border-t border-[#dc2626]/20 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {msg.richCards.map((card, cardIdx) => (
                           <div
                             key={cardIdx}
-                            className="border border-white/12 bg-[#060b14]/80 p-2.5 flex flex-col justify-between gap-2"
+                            className="border border-[#dc2626]/30 bg-[#050507]/75 p-2.5 flex flex-col justify-between gap-2"
                           >
                             <div className="flex items-start gap-2">
                               {card.image && (
                                 <img
                                   src={card.image}
                                   alt={card.title}
-                                  className="w-9 h-9 object-cover border border-white/14 shrink-0"
+                                  className="w-9 h-9 object-cover border border-[#dc2626]/30 shrink-0"
                                 />
                               )}
                               <div className="min-w-0">
-                                <span className="haplo-mono text-[9px] text-[#ffb02e] uppercase">
+                                <span className="spidey-mono text-[9px] text-[#ff3b2f] uppercase">
                                   {card.badge}
                                 </span>
-                                <h4 className="text-xs font-medium text-white truncate">
+                                <h4 className="text-xs font-medium text-[#f2efe6] truncate">
                                   {card.title}
                                 </h4>
-                                <p className="text-[10px] text-white/55 line-clamp-1">
+                                <p className="text-[10px] text-[#f2efe6]/55 line-clamp-1">
                                   {card.subtitle}
                                 </p>
                               </div>
@@ -622,7 +620,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                                 onNavigatePage(card.page);
                                 onClose();
                               }}
-                              className="w-full py-1 border border-[#8fc3e6]/45 hover:bg-[#8fc3e6] text-[10px] text-[#8fc3e6] hover:text-[#060b14] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                              className="w-full py-1 border border-[#dc2626]/65 hover:bg-[#dc2626] text-[10px] text-[#f2efe6] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                             >
                               <span>{card.buttonText}</span>
                               <ArrowRight className="w-2.5 h-2.5" />
@@ -633,15 +631,15 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     )}
 
                     {msg.sender === 'spidey' && !msg.isError && (
-                      <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between haplo-mono text-[10px]">
+                      <div className="mt-2.5 pt-2 border-t border-[#dc2626]/20 flex items-center justify-between spidey-mono text-[10px]">
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleAddReaction(msg.id, 'thwip')}
                             className={`px-2 py-0.5 border transition-colors cursor-pointer ${
                               msg.reaction === 'thwip'
-                                ? 'border-[#8fc3e6] text-[#8fc3e6] bg-[#8fc3e6]/12'
-                                : 'border-white/12 text-white/50 hover:text-white'
+                                ? 'border-[#ff3b2f] text-[#ff3b2f] bg-[#dc2626]/18'
+                                : 'border-[#f2efe6]/14 text-[#f2efe6]/55 hover:text-[#f2efe6]'
                             }`}
                           >
                             Thwip
@@ -651,8 +649,8 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                             onClick={() => handleAddReaction(msg.id, 'bam')}
                             className={`px-2 py-0.5 border transition-colors cursor-pointer ${
                               msg.reaction === 'bam'
-                                ? 'border-[#ffb02e] text-[#ffb02e] bg-[#ffb02e]/12'
-                                : 'border-white/12 text-white/50 hover:text-white'
+                                ? 'border-[#ff3b2f] text-[#ff3b2f] bg-[#dc2626]/18'
+                                : 'border-[#f2efe6]/14 text-[#f2efe6]/55 hover:text-[#f2efe6]'
                             }`}
                           >
                             Bam
@@ -662,12 +660,12 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopyText(msg.id, msg.text)}
-                          className="flex items-center gap-1 text-white/55 hover:text-[#8fc3e6] cursor-pointer"
+                          className="flex items-center gap-1 text-[#f2efe6]/55 hover:text-[#ff3b2f] cursor-pointer"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3 h-3 text-[#8fc3e6]" />
-                              <span className="text-[#8fc3e6]">Copied</span>
+                              <Check className="w-3 h-3 text-[#ff3b2f]" />
+                              <span className="text-[#ff3b2f]">Copied</span>
                             </>
                           ) : (
                             <>
@@ -683,7 +681,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
               ))}
 
               {isLoading && (
-                <div className="border border-white/12 bg-[#0a1729]/70 px-3.5 py-2.5 max-w-[75%] haplo-mono text-xs text-[#8fc3e6]">
+                <div className="border border-[#dc2626]/35 bg-[#050507]/75 px-3.5 py-2.5 max-w-[75%] spidey-mono text-xs text-[#ff3b2f]">
                   Tracing Spider-Sense signal…
                 </div>
               )}
@@ -692,14 +690,14 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
             </div>
 
             {/* Topic Chips */}
-            <div className="bg-[#0a1729]/55 border-t border-white/10 px-3 py-2 overflow-x-auto touch-scroll-x flex gap-1.5 flex-shrink-0">
+            <div className="bg-[#050507]/65 border-t border-[#dc2626]/20 px-3 py-2 overflow-x-auto touch-scroll-x flex gap-1.5 flex-shrink-0">
               {filteredChips.map((chip, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSendMessage(chip.query)}
                   disabled={isLoading}
-                  className="border border-white/14 hover:border-[#8fc3e6] bg-[#060b14]/75 px-2.5 py-1 text-[11px] text-white/75 hover:text-[#8fc3e6] whitespace-nowrap cursor-pointer disabled:opacity-50 shrink-0"
+                  className="border border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#0a0a0d]/70 px-2.5 py-1 text-[11px] text-[#f2efe6]/80 hover:text-[#ff3b2f] whitespace-nowrap cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   {chip.label}
                 </button>
@@ -707,7 +705,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
             </div>
 
             {/* Input Bar */}
-            <div className="p-3 bg-[#0a1729] border-t border-white/12 flex gap-2 items-center flex-shrink-0">
+            <div className="p-3 bg-[#050507]/90 border-t border-[#dc2626]/25 flex gap-2 items-center flex-shrink-0">
               <textarea
                 ref={textareaRef}
                 value={inputText}
@@ -716,13 +714,13 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                 rows={1}
                 placeholder="Ask Spidey anything about Spider-Verse lore or games..."
                 disabled={isLoading}
-                className="flex-1 bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/35 outline-none resize-none max-h-24"
+                className="flex-1 bg-[#0a0a0d] border border-[#f2efe6]/18 focus:border-[#ff3b2f] px-3 py-2 text-xs sm:text-sm text-[#f2efe6] placeholder:text-[#f2efe6]/35 outline-none resize-none max-h-24"
               />
               <button
                 type="button"
                 onClick={() => handleSendMessage()}
                 disabled={isLoading || !inputText.trim()}
-                className="min-h-[38px] px-4 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shrink-0"
+                className="min-h-[38px] px-4 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-xs font-semibold text-[#f2efe6] flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shrink-0"
                 aria-label="Send message"
               >
                 <Send className="w-3.5 h-3.5" />

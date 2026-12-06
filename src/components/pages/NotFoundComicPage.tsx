@@ -22,27 +22,27 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
       aria-label="404 Page Not Found"
       className="max-w-4xl mx-auto my-8 px-4 py-8"
     >
-      <div className="relative border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-10 overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between border-b border-white/12 pb-4 mb-8 gap-2">
+      <div className="relative spidey-glass p-6 sm:p-10 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-8 gap-2">
           <div className="flex items-center gap-3">
-            <span className="haplo-mono text-[10px] text-[#ef4444]">
+            <span className="spidey-mono text-[10px] text-[#ff3b2f]">
               SECTOR ANOMALY #404
             </span>
-            <span className="text-white/25 hidden sm:inline" aria-hidden="true">/</span>
-            <span className="haplo-mono text-[10px] text-white/55 hidden sm:inline">
+            <span className="text-[#f2efe6]/25 hidden sm:inline" aria-hidden="true">/</span>
+            <span className="spidey-mono text-[10px] text-[#f2efe6]/60 hidden sm:inline">
               OFF-CANON COORDINATE
             </span>
           </div>
-          <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2.5 py-1">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/60 px-2.5 py-1">
             STATUS: SEVERED STRAND
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-5 flex flex-col items-center justify-center text-center">
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 border border-white/18 bg-[#060b14] rounded-full flex items-center justify-center overflow-hidden">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 border border-[#dc2626]/45 bg-[#050507]/75 rounded-full flex items-center justify-center overflow-hidden">
               <svg
-                className="absolute inset-0 w-full h-full text-[#8fc3e6]/25"
+                className="absolute inset-0 w-full h-full text-[#dc2626]/35"
                 viewBox="0 0 100 100"
                 fill="none"
                 stroke="currentColor"
@@ -59,35 +59,35 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
               </svg>
 
               <div className="relative z-10 flex flex-col items-center">
-                <span className="haplo-mono text-xs text-[#8fc3e6] tracking-[0.2em]">
+                <span className="spidey-mono text-xs text-[#ff3b2f] tracking-[0.2em]">
                   ERR
                 </span>
-                <span className="text-5xl sm:text-6xl font-light text-white tracking-tight mt-1 tabular-nums">
+                <span className="font-comic text-6xl sm:text-7xl text-[#f2efe6] tracking-wider mt-1 tabular-nums">
                   404
                 </span>
               </div>
             </div>
 
-            <span className="mt-4 haplo-mono text-[10px] text-white/55">
+            <span className="mt-4 spidey-mono text-[10px] text-[#f2efe6]/55">
               MULTIVERSE STRAND UNLINKED
             </span>
           </div>
 
           <div className="md:col-span-7 space-y-5">
             <div>
-              <span className="haplo-mono text-[10px] text-[#ffb02e] block mb-2">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-2">
                 SPIDER-SENSE DIAGNOSTIC
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.08]">
+              <h1 className="font-comic text-4xl sm:text-5xl lg:text-6xl text-[#f2efe6] tracking-wide leading-[1.04]">
                 Thwip! This strand leads nowhere.
               </h1>
             </div>
 
-            <div className="border border-white/12 bg-[#060b14]/80 p-5">
-              <p className="text-sm font-normal text-white/90">
+            <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-5">
+              <p className="text-sm font-medium text-[#f2efe6]">
                 Looks like this route drifted into an unindexed sector.
               </p>
-              <p className="text-xs sm:text-sm font-light text-white/65 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 mt-2 leading-relaxed">
                 Your points, streak multipliers, and unlocked vault medals remain intact on Earth-616. Select a destination below to re-anchor.
               </p>
             </div>
@@ -99,7 +99,7 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
                   playSound('thwip');
                   onReturnHome();
                 }}
-                className="flex-1 min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] py-3 px-5 haplo-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="flex-1 min-h-[44px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Home className="w-4 h-4" />
                 <span>RETURN TO HOME</span>
@@ -111,9 +111,9 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
                   playSound('thwip');
                   onReturnToGame('arcade');
                 }}
-                className="flex-1 min-h-[44px] border border-white/25 hover:border-[#ffb02e] bg-[#060b14]/70 text-white py-3 px-5 haplo-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="flex-1 min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/65 text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Gamepad2 className="w-4 h-4 text-[#ffb02e]" />
+                <Gamepad2 className="w-4 h-4 text-[#ff3b2f]" />
                 <span>OPEN 3D ARCADE</span>
               </button>
             </div>

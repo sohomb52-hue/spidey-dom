@@ -1068,22 +1068,22 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
   return (
     <section className="space-y-6" id="spider-sense-danger-game">
       {/* Header Banner */}
-      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md text-white p-5 sm:p-7">
+      <div className="spidey-glass text-[#f2efe6] p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 3D REFLEX ENGINE #08
               </span>
-              <span className="text-white/25" aria-hidden="true">/</span>
-              <span className="haplo-mono text-[10px] text-[#ffb02e]">
+              <span className="text-[#f2efe6]/25" aria-hidden="true">/</span>
+              <span className="spidey-mono text-[10px] text-[#f2efe6]/75">
                 THREE.JS HELIPAD ARENA
               </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
+            <h1 className="font-comic text-4xl sm:text-5xl text-[#f2efe6] tracking-wide">
               Spider-Sense 3D: Danger Detector
             </h1>
-            <p className="text-xs sm:text-sm font-light text-white/65 mt-1.5 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 mt-1.5 max-w-xl leading-relaxed">
               Evade 3D charging cabs, Rhino armor rushes, laser sweeps, and Goblin bombs from a nocturnal Manhattan rooftop helipad.
             </p>
           </div>
@@ -1091,27 +1091,27 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
           <button
             type="button"
             onClick={onBackToArcade}
-            className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#060b14]/80 text-white px-4 py-2 haplo-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
+            className="min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/70 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-[#8fc3e6]" />
+            <ArrowLeft className="w-4 h-4 text-[#ff3b2f]" />
             <span>EXIT TO ARCADE</span>
           </button>
         </div>
       </div>
 
       {inLevelSelect && (
-        <div className="border border-white/14 bg-[#0a1729]/80 backdrop-blur-md p-5 sm:p-7 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4">
+        <div className="spidey-glass p-5 sm:p-7 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dc2626]/25 pb-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-light text-white">
+              <h2 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6]">
                 Select Reflex Stage & Difficulty
               </h2>
-              <p className="text-xs font-light text-white/60 mt-1">
+              <p className="text-xs font-normal text-[#f2efe6]/65 mt-1">
                 React before 3D incoming threats strike the helipad to earn 3-star mastery.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 border border-white/18 bg-[#060b14] p-1">
+            <div className="flex flex-wrap items-center gap-1 border border-[#dc2626]/35 bg-[#050507]/75 p-1">
               {['EASY', 'NORMAL', 'HARD', 'SPIDER_SENSE'].map((d) => (
                 <button
                   key={d}
@@ -1120,10 +1120,10 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     playSound('click');
                     setDifficulty(d);
                   }}
-                  className={`min-h-[36px] px-3 py-1.5 haplo-mono text-[10px] cursor-pointer transition-colors ${
+                  className={`min-h-[36px] px-3 py-1.5 spidey-mono text-[10px] cursor-pointer transition-colors ${
                     difficulty === d
-                      ? 'bg-[#8fc3e6] text-[#060b14]'
-                      : 'text-white/70 hover:text-white'
+                      ? 'bg-[#dc2626] text-[#f2efe6]'
+                      : 'text-[#f2efe6]/70 hover:text-[#f2efe6]'
                   }`}
                 >
                   {d.replace('_', ' ')}
@@ -1133,58 +1133,58 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
           </div>
 
           {/* AI Game Master Card */}
-          <div className="bg-[#060b14]/85 text-white p-4 border border-[#8fc3e6]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="bg-[#050507]/65 text-[#f2efe6] p-4 border border-[#dc2626]/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#ffb02e]" />
+                <span className="spidey-mono text-[10px] text-[#ff3b2f] inline-flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5" />
                   AI GAME MASTER · REFLEX CALIBRATION
                 </span>
-                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                <span className="spidey-mono text-[10px] text-[#f2efe6]/85">
                   RANK {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
                 </span>
                 {adaptiveChallenge?.secondChanceBoost && (
-                  <span className="haplo-mono text-[9px] text-[#8fc3e6] border border-[#8fc3e6]/45 px-2 py-0.5">
+                  <span className="spidey-mono text-[9px] text-[#ff3b2f] border border-[#dc2626]/45 px-2 py-0.5">
                     SECOND CHANCE: +1 HEART
                   </span>
                 )}
               </div>
-              <p className="text-xs font-light text-white/70">
+              <p className="text-xs font-normal text-[#f2efe6]/70">
                 {adaptiveChallenge?.tacticalBrief ||
                   'Precognitive reflex engine measures your 3D dodge reaction speed in milliseconds.'}
               </p>
               {adaptiveChallenge?.aiAssistantVoice && (
-                <p className="text-[11px] font-light text-[#ffb02e] italic">
+                <p className="text-[11px] font-normal text-[#ff3b2f] italic">
                   “{adaptiveChallenge.aiAssistantVoice}”
                 </p>
               )}
             </div>
 
-            <div className="grid grid-cols-3 border border-white/14 bg-[#0a1729] divide-x divide-white/10 text-center min-w-[240px]">
+            <div className="grid grid-cols-3 border border-[#dc2626]/30 bg-[#0a0a0d] divide-x divide-[#dc2626]/20 text-center min-w-[240px]">
               <div className="px-3 py-2">
-                <span className="haplo-mono text-[9px] text-white/45 block">REACTION</span>
-                <span className="haplo-mono text-sm text-[#8fc3e6]">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">REACTION</span>
+                <span className="spidey-mono text-sm text-[#ff3b2f]">
                   {skillProfile.reactionSkill}/10
                 </span>
-                <span className="haplo-mono text-[9px] text-white/40 block">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">
                   {skillProfile.averageReactionMs}ms
                 </span>
               </div>
               <div className="px-3 py-2">
-                <span className="haplo-mono text-[9px] text-white/45 block">WINDOW</span>
-                <span className="haplo-mono text-sm text-[#ffb02e]">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">WINDOW</span>
+                <span className="spidey-mono text-sm text-[#f2efe6]">
                   {adaptiveChallenge
                     ? `${(adaptiveChallenge.reactionWindowMs / 1000).toFixed(2)}s`
                     : '0.95s'}
                 </span>
-                <span className="haplo-mono text-[9px] text-white/40 block">DODGE</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">DODGE</span>
               </div>
               <div className="px-3 py-2">
-                <span className="haplo-mono text-[9px] text-white/45 block">CONSISTENCY</span>
-                <span className="haplo-mono text-sm text-white">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">CONSISTENCY</span>
+                <span className="spidey-mono text-sm text-[#ff3b2f]">
                   {skillProfile.consistency}/10
                 </span>
-                <span className="haplo-mono text-[9px] text-white/40 block">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">
                   {skillProfile.performanceScore}% ACC
                 </span>
               </div>
@@ -1207,17 +1207,17 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                   key={lvl.id}
                   className={`border p-5 flex flex-col justify-between transition-colors ${
                     isLocked
-                      ? 'border-white/10 bg-[#060b14]/50 opacity-55'
-                      : 'border-white/14 hover:border-[#8fc3e6]/60 bg-[#060b14]/85'
+                      ? 'border-[#f2efe6]/12 bg-[#050507]/45 opacity-55'
+                      : 'border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#050507]/65'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                      <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                         STAGE {lvl.id} · {lvl.threatCount} THREATS
                       </span>
                       {isLocked ? (
-                        <span className="flex items-center gap-1 haplo-mono text-[10px] text-white/45">
+                        <span className="flex items-center gap-1 spidey-mono text-[10px] text-[#f2efe6]/45">
                           <Lock className="w-3 h-3" /> LOCKED
                         </span>
                       ) : (
@@ -1226,7 +1226,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                             <Star
                               key={star}
                               className={`w-3.5 h-3.5 ${
-                                star <= prog.stars ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
+                                star <= prog.stars ? 'fill-[#ff3b2f] text-[#ff3b2f]' : 'text-[#f2efe6]/20'
                               }`}
                             />
                           ))}
@@ -1234,21 +1234,21 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       )}
                     </div>
 
-                    <h3 className="text-lg font-normal text-white leading-snug">
+                    <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6] leading-snug">
                       {lvl.name}
                     </h3>
-                    <p className="haplo-mono text-[10px] text-[#ffb02e] mt-0.5">
+                    <p className="spidey-mono text-[10px] text-[#ff3b2f] mt-0.5">
                       {lvl.subtitle}
                     </p>
-                    <p className="text-xs font-light text-white/60 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-xs font-normal text-[#f2efe6]/65 mt-2 line-clamp-2 leading-relaxed">
                       {lvl.description}
                     </p>
 
-                    <div className="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 haplo-mono text-[10px] text-white/75">
+                    <div className="mt-4 pt-3 border-t border-[#dc2626]/20 grid grid-cols-2 gap-2 spidey-mono text-[10px] text-[#f2efe6]/75">
                       <div>WINDOW: {lvl.baseReactionWindow}s</div>
                       <div>PERFECT: {lvl.perfectDodgeTarget}</div>
                       <div>BEST: {prog.bestScore.toLocaleString()}</div>
-                      <div className="text-[#8fc3e6]">+{lvl.xpReward} XP</div>
+                      <div className="text-[#ff3b2f]">+{lvl.xpReward} XP</div>
                     </div>
                   </div>
 
@@ -1256,10 +1256,10 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     type="button"
                     disabled={isLocked}
                     onClick={() => startLevel(lvl.id)}
-                    className={`mt-5 w-full min-h-[44px] py-2.5 px-3 haplo-mono text-[10px] flex items-center justify-center gap-2 transition-colors ${
+                    className={`mt-5 w-full min-h-[44px] py-2.5 px-3 spidey-mono text-[10px] flex items-center justify-center gap-2 transition-colors ${
                       isLocked
-                        ? 'border border-white/12 text-white/40 cursor-not-allowed'
-                        : 'border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] cursor-pointer'
+                        ? 'border border-[#f2efe6]/14 text-[#f2efe6]/40 cursor-not-allowed'
+                        : 'border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] cursor-pointer'
                     }`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
@@ -1273,30 +1273,30 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
       )}
 
       {!inLevelSelect && (
-        <div className="border border-white/14 bg-[#060b14] p-3 sm:p-4 space-y-3">
+        <div className="border border-[#dc2626]/35 bg-[#050507] p-3 sm:p-4 space-y-3">
           {/* HUD Bar */}
-          <div className="bg-[#0a1729] text-white p-3 border border-white/12 flex flex-wrap items-center justify-between gap-3 haplo-mono text-[10px]">
+          <div className="bg-[#0a0a0d] text-[#f2efe6] p-3 border border-[#dc2626]/25 flex flex-wrap items-center justify-between gap-3 spidey-mono text-[10px]">
             <div className="flex items-center gap-3">
-              <span className="text-[#8fc3e6]">
+              <span className="text-[#ff3b2f]">
                 STAGE {currentLevelConfig.id}: {currentLevelConfig.name}
               </span>
-              <span className="text-[#ffb02e] tabular-nums">
+              <span className="text-[#f2efe6] tabular-nums">
                 WAVE {threatsCleared}/{currentLevelConfig.threatCount}
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-white/50">LIVES</span>
-              <div className="flex gap-1 text-[#ef4444]">
+              <span className="text-[#f2efe6]/55">LIVES</span>
+              <div className="flex gap-1 text-[#ff3b2f]">
                 {Array.from({ length: Math.max(3, lives) }, (_, i) => i + 1).map((l) => (
                   <Heart
                     key={l}
                     className={`w-4 h-4 ${
                       l <= lives
                         ? l > 3
-                          ? 'fill-[#ffb02e] text-[#ffb02e]'
-                          : 'fill-[#ef4444]'
-                        : 'text-white/15'
+                          ? 'fill-[#f2efe6] text-[#f2efe6]'
+                          : 'fill-[#ff3b2f]'
+                        : 'text-[#f2efe6]/18'
                     }`}
                   />
                 ))}
@@ -1305,17 +1305,17 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
 
             <div className="flex items-center gap-4 tabular-nums">
               <span>
-                SCORE <strong className="text-[#8fc3e6]">{score.toLocaleString()}</strong>
+                SCORE <strong className="text-[#ff3b2f]">{score.toLocaleString()}</strong>
               </span>
               <span
                 className={`px-2 py-0.5 border ${
-                  combo > 1 ? 'border-[#ffb02e] text-[#ffb02e]' : 'border-white/20 text-white/65'
+                  combo > 1 ? 'border-[#ff3b2f] text-[#ff3b2f]' : 'border-[#f2efe6]/20 text-[#f2efe6]/65'
                 }`}
               >
                 {combo}x
               </span>
               {fastestReactionSec !== null && (
-                <span className="hidden sm:inline text-[#8fc3e6]">
+                <span className="hidden sm:inline text-[#f2efe6]/85">
                   FASTEST {fastestReactionSec.toFixed(3)}s
                 </span>
               )}
@@ -1331,7 +1331,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPaused(eng.isPaused);
                   playSound('click');
                 }}
-                className="min-h-[36px] border border-white/25 hover:border-[#8fc3e6] text-white px-3 py-1 haplo-mono text-[10px] cursor-pointer"
+                className="min-h-[36px] border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6] px-3 py-1 spidey-mono text-[10px] cursor-pointer"
               >
                 {isPaused ? 'RESUME' : 'PAUSE'}
               </button>
@@ -1341,7 +1341,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                   engineRef.current.isPlaying = false;
                   setInLevelSelect(true);
                 }}
-                className="min-h-[36px] border border-[#ef4444]/60 hover:border-[#ef4444] text-[#ef4444] px-3 py-1 haplo-mono text-[10px] cursor-pointer"
+                className="min-h-[36px] border border-[#ff3b2f]/60 hover:border-[#ff3b2f] text-[#ff3b2f] px-3 py-1 spidey-mono text-[10px] cursor-pointer"
               >
                 STAGES
               </button>
@@ -1350,22 +1350,22 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
 
           {/* 3D WebGL Viewport Container */}
           <div
-            className={`relative w-full h-[380px] sm:h-[460px] border border-[#8fc3e6]/30 bg-[#060b14] overflow-hidden select-none ${
+            className={`relative w-full h-[380px] sm:h-[460px] border border-[#dc2626]/40 bg-[#050507] overflow-hidden select-none ${
               screenShake ? 'shake-comic' : ''
             }`}
           >
             <div ref={mountRef} className="w-full h-full" />
 
             {feedbackText && (
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none text-center bg-[#060b14]/95 border border-white/25 px-4 py-1.5">
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none text-center bg-[#050507]/90 border border-[#dc2626]/50 px-4 py-1.5">
                 <div
-                  className="haplo-mono text-xs sm:text-sm"
+                  className="spidey-mono text-xs sm:text-sm"
                   style={{ color: feedbackText.color }}
                 >
                   {feedbackText.text}
                 </div>
                 {feedbackText.sub && (
-                  <div className="haplo-mono text-[9px] text-white/75 mt-0.5">
+                  <div className="spidey-mono text-[9px] text-[#f2efe6]/75 mt-0.5">
                     {feedbackText.sub}
                   </div>
                 )}
@@ -1374,25 +1374,25 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
 
             {activeDanger && isPlaying && !isPaused && (
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-md pointer-events-none">
-                <div className="bg-[#060b14]/92 border border-[#ffb02e]/60 px-4 py-2.5 text-white">
+                <div className="bg-[#050507]/88 border border-[#ff3b2f]/65 px-4 py-2.5 text-[#f2efe6]">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                    <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                       SPIDER-SENSE: {activeDanger.name}
                     </span>
-                    <span className="haplo-mono text-[10px] text-white tabular-nums">
+                    <span className="spidey-mono text-[10px] text-[#f2efe6] tabular-nums">
                       {windowPct}%
                     </span>
                   </div>
-                  <div className="w-full h-1.5 bg-white/15 overflow-hidden mb-1.5">
+                  <div className="w-full h-1.5 bg-[#f2efe6]/15 overflow-hidden mb-1.5">
                     <div
                       className="h-full transition-none"
                       style={{
                         width: `${windowPct}%`,
-                        backgroundColor: windowPct < 35 ? '#ef4444' : '#8fc3e6',
+                        backgroundColor: windowPct < 35 ? '#ff3b2f' : '#f2efe6',
                       }}
                     />
                   </div>
-                  <div className="text-center haplo-mono text-[11px] text-[#8fc3e6]">
+                  <div className="text-center spidey-mono text-[11px] text-[#f2efe6]">
                     {activeDanger.actionHint}
                   </div>
                 </div>
@@ -1400,9 +1400,9 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {isPaused && !gameOver && !levelVictory && (
-              <div className="absolute inset-0 bg-[#060b14]/88 backdrop-blur-sm flex items-center justify-center z-40">
-                <div className="bg-[#0a1729] border border-white/18 px-8 py-6 text-center space-y-4">
-                  <h3 className="text-2xl font-light text-white">
+              <div className="absolute inset-0 bg-[#050507]/85 flex items-center justify-center z-40">
+                <div className="bg-[#0a0a0d]/95 border border-[#dc2626]/45 px-8 py-6 text-center space-y-4">
+                  <h3 className="font-comic text-3xl tracking-wide text-[#f2efe6]">
                     Arena Paused
                   </h3>
                   <button
@@ -1412,7 +1412,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       setIsPaused(false);
                       playSound('click');
                     }}
-                    className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
+                    className="min-h-[42px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-5 py-2 spidey-mono text-[10px] cursor-pointer transition-colors"
                   >
                     RESUME REFLEX TEST
                   </button>
@@ -1421,12 +1421,12 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {countdown !== null && (
-              <div className="absolute inset-0 bg-[#060b14]/75 flex items-center justify-center pointer-events-none z-40">
-                <div className="text-center text-white">
-                  <div className="text-7xl sm:text-8xl font-light text-[#ffb02e] tabular-nums">
+              <div className="absolute inset-0 bg-[#050507]/75 flex items-center justify-center pointer-events-none z-40">
+                <div className="text-center text-[#f2efe6]">
+                  <div className="font-comic text-7xl sm:text-8xl text-[#ff3b2f] tabular-nums">
                     {countdown}
                   </div>
-                  <div className="haplo-mono text-xs sm:text-sm tracking-[0.2em] text-[#8fc3e6] mt-2">
+                  <div className="spidey-mono text-xs sm:text-sm tracking-[0.2em] text-[#f2efe6] mt-2">
                     BRACE YOUR SPIDER-SENSE
                   </div>
                 </div>
@@ -1434,12 +1434,12 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {levelVictory && (
-              <div className="absolute inset-0 bg-[#060b14]/90 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div className="bg-[#0a1729] border border-[#8fc3e6]/45 p-6 max-w-md w-full text-center space-y-4">
-                  <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <div className="absolute inset-0 bg-[#050507]/88 flex items-center justify-center z-50 p-4">
+                <div className="bg-[#0a0a0d]/95 border border-[#ff3b2f]/55 p-6 max-w-md w-full text-center space-y-4">
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                     REFLEX STAGE CLEARED
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-light text-white">
+                  <h3 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6]">
                     {currentLevelConfig.name}
                   </h3>
 
@@ -1448,22 +1448,22 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       <Star
                         key={star}
                         className={`w-7 h-7 ${
-                          star <= levelStarsWon ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
+                          star <= levelStarsWon ? 'fill-[#ff3b2f] text-[#ff3b2f]' : 'text-[#f2efe6]/20'
                         }`}
                       />
                     ))}
                   </div>
 
-                  <div className="bg-[#060b14] border border-white/14 p-3.5 text-left haplo-mono text-[11px] text-white/80 space-y-1.5">
+                  <div className="bg-[#050507] border border-[#dc2626]/30 p-3.5 text-left spidey-mono text-[11px] text-[#f2efe6]/85 space-y-1.5">
                     <div className="flex justify-between">
                       <span>THREATS CLEARED</span>
-                      <span className="text-[#8fc3e6]">
+                      <span className="text-[#ff3b2f]">
                         {threatsCleared}/{currentLevelConfig.threatCount}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span>FINAL SCORE</span>
-                      <span className="text-[#ffb02e]">{score.toLocaleString()} PTS</span>
+                      <span className="text-[#f2efe6]">{score.toLocaleString()} PTS</span>
                     </div>
                     <div className="flex justify-between">
                       <span>PERFECT DODGES</span>
@@ -1473,11 +1473,11 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     </div>
                     <div className="flex justify-between">
                       <span>FASTEST REACTION</span>
-                      <span className="text-[#8fc3e6]">
+                      <span className="text-[#ff3b2f]">
                         {fastestReactionSec ? `${fastestReactionSec.toFixed(3)}s` : 'N/A'}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-white/10 pt-1.5 text-[#8fc3e6]">
+                    <div className="flex justify-between border-t border-[#dc2626]/20 pt-1.5 text-[#ff3b2f]">
                       <span>XP REWARD</span>
                       <span>+{currentLevelConfig.xpReward} XP</span>
                     </div>
@@ -1487,7 +1487,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
+                      className="min-h-[42px] border border-[#f2efe6]/25 hover:border-[#ff3b2f] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
                     >
                       RETRY
                     </button>
@@ -1495,7 +1495,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => startLevel(selectedLevelId + 1)}
-                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
+                        className="min-h-[42px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-5 py-2 spidey-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <span>NEXT STAGE</span>
                         <ArrowRight className="w-4 h-4" />
@@ -1504,7 +1504,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => setInLevelSelect(true)}
-                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
+                        className="min-h-[42px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-5 py-2 spidey-mono text-[10px] cursor-pointer transition-colors"
                       >
                         STAGE SELECT
                       </button>
@@ -1515,15 +1515,15 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {gameOver && (
-              <div className="absolute inset-0 bg-[#060b14]/92 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div className="bg-[#0a1729] border border-[#ef4444]/50 p-6 text-center max-w-sm w-full space-y-4">
-                  <span className="haplo-mono text-[10px] text-[#ef4444]">
+              <div className="absolute inset-0 bg-[#050507]/90 flex items-center justify-center z-50 p-4">
+                <div className="bg-[#0a0a0d]/95 border border-[#ff3b2f]/60 p-6 text-center max-w-sm w-full space-y-4">
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                     REFLEX OVERLOAD
                   </span>
-                  <h3 className="text-2xl font-light text-white">
+                  <h3 className="font-comic text-3xl tracking-wide text-[#f2efe6]">
                     Knocked Out
                   </h3>
-                  <p className="haplo-mono text-xs text-white/65 tabular-nums">
+                  <p className="spidey-mono text-xs text-[#f2efe6]/70 tabular-nums">
                     Threats: {threatsCleared} · Score: {score.toLocaleString()}
                   </p>
 
@@ -1531,7 +1531,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className="min-h-[42px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-5 py-2 spidey-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>TRY AGAIN</span>
@@ -1539,7 +1539,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => setInLevelSelect(true)}
-                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
+                      className="min-h-[42px] border border-[#f2efe6]/25 hover:border-[#ff3b2f] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
                     >
                       STAGES
                     </button>
@@ -1550,23 +1550,23 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
           </div>
 
           {/* Bottom Tactile Action Dock */}
-          <div className="bg-[#0a1729] border border-white/12 p-3 space-y-3 text-white">
-            <div className="flex items-center justify-between gap-3 bg-[#060b14] p-2.5 border border-white/12">
+          <div className="bg-[#0a0a0d] border border-[#dc2626]/25 p-3 space-y-3 text-[#f2efe6]">
+            <div className="flex items-center justify-between gap-3 bg-[#050507] p-2.5 border border-[#dc2626]/25">
               <div className="flex items-center gap-2.5 flex-1">
-                <div className="w-7 h-7 border border-[#ffb02e]/50 text-[#ffb02e] flex items-center justify-center">
+                <div className="w-7 h-7 border border-[#dc2626]/55 text-[#ff3b2f] flex items-center justify-center">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div className="flex-1">
-                  <div className="flex justify-between haplo-mono text-[9px] text-white/60 mb-1">
+                  <div className="flex justify-between spidey-mono text-[9px] text-[#f2efe6]/60 mb-1">
                     <span>SPIDER-SENSE TIME WARP</span>
                     <span>{spiderSenseEnergy}%</span>
                   </div>
-                  <div className="w-full bg-white/10 h-2 border border-white/10">
+                  <div className="w-full bg-[#f2efe6]/10 h-2 border border-[#dc2626]/20">
                     <div
                       className="h-full transition-all"
                       style={{
                         width: `${spiderSenseEnergy}%`,
-                        background: 'linear-gradient(90deg, #8fc3e6, #ffb02e)',
+                        background: 'linear-gradient(90deg, #dc2626, #ff3b2f, #f2efe6)',
                       }}
                     />
                   </div>
@@ -1577,26 +1577,26 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                 type="button"
                 onClick={triggerSpiderSenseSlowMo}
                 disabled={spiderSenseEnergy < 40 || isSlowMoActive}
-                className="border border-[#ffb02e]/60 hover:border-[#ffb02e] disabled:opacity-40 text-[#ffb02e] px-3 py-2 min-h-[44px] haplo-mono text-[10px] cursor-pointer"
+                className="border border-[#dc2626]/60 hover:border-[#ff3b2f] disabled:opacity-40 text-[#ff3b2f] px-3 py-2 min-h-[44px] spidey-mono text-[10px] cursor-pointer"
               >
                 {isSlowMoActive ? 'ACTIVE' : 'SLOW-MO [E]'}
               </button>
             </div>
 
-            <div className="grid grid-cols-5 gap-2 haplo-mono text-[10px]">
+            <div className="grid grid-cols-5 gap-2 spidey-mono text-[10px]">
               <button
                 type="button"
                 onClick={() => handleAction('LEFT')}
-                className="border border-white/20 hover:border-[#8fc3e6] bg-[#060b14] text-white py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#dc2626]/35 hover:border-[#ff3b2f] bg-[#050507] text-[#f2efe6] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">←</span>
-                <span className="text-[9px] mt-0.5 text-white/65">LEFT [A]</span>
+                <span className="text-[9px] mt-0.5 text-[#f2efe6]/65">LEFT [A]</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAction('JUMP')}
-                className="border border-[#8fc3e6]/45 hover:border-[#8fc3e6] bg-[#060b14] text-[#8fc3e6] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#dc2626]/45 hover:border-[#ff3b2f] bg-[#050507] text-[#ff3b2f] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">↑</span>
                 <span className="text-[9px] mt-0.5">JUMP [W]</span>
@@ -1605,7 +1605,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               <button
                 type="button"
                 onClick={() => handleAction('WEB')}
-                className="border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer transition-colors"
+                className="border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer transition-colors"
               >
                 <span className="text-[11px]">WEB</span>
                 <span className="text-[9px] mt-0.5">[SPACE]</span>
@@ -1614,7 +1614,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               <button
                 type="button"
                 onClick={() => handleAction('DUCK')}
-                className="border border-[#ffb02e]/45 hover:border-[#ffb02e] bg-[#060b14] text-[#ffb02e] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#dc2626]/45 hover:border-[#ff3b2f] bg-[#050507] text-[#ff3b2f] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">↓</span>
                 <span className="text-[9px] mt-0.5">DUCK [S]</span>
@@ -1623,10 +1623,10 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               <button
                 type="button"
                 onClick={() => handleAction('RIGHT')}
-                className="border border-white/20 hover:border-[#8fc3e6] bg-[#060b14] text-white py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#dc2626]/35 hover:border-[#ff3b2f] bg-[#050507] text-[#f2efe6] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">→</span>
-                <span className="text-[9px] mt-0.5 text-white/65">RIGHT [D]</span>
+                <span className="text-[9px] mt-0.5 text-[#f2efe6]/65">RIGHT [D]</span>
               </button>
             </div>
           </div>

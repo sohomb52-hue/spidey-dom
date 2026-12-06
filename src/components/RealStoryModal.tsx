@@ -45,21 +45,21 @@ export const RealStoryModal: React.FC<RealStoryModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
     >
-      <div className="relative bg-[#0a1729] border border-white/16 max-w-xl w-full p-6 sm:p-8 shadow-[0_24px_64px_rgba(4,7,13,0.8)] space-y-5">
-        <div className="flex items-start justify-between border-b border-white/12 pb-4">
+      <div className="relative spidey-glass bg-[#0a0a0e]/88 max-w-xl w-full p-6 sm:p-8 space-y-5">
+        <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <span
-              className={`haplo-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border ${
+              className={`spidey-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border ${
                 isCorrect
-                  ? 'border-[#8fc3e6]/60 bg-[#8fc3e6]/12 text-[#8fc3e6]'
-                  : 'border-[#ef4444]/60 bg-[#ef4444]/12 text-[#ef4444]'
+                  ? 'border-[#f2efe6]/50 bg-[#f2efe6]/10 text-[#f2efe6]'
+                  : 'border-[#ff3b2f] bg-[#dc2626]/20 text-[#ff3b2f]'
               }`}
             >
               {badgeText}
             </span>
-            <span className="haplo-mono text-sm text-[#ffb02e]">
+            <span className="spidey-mono text-sm text-[#ff3b2f]">
               {scoreText}
             </span>
           </div>
@@ -70,33 +70,33 @@ export const RealStoryModal: React.FC<RealStoryModalProps> = ({
               onClose();
             }}
             aria-label="Close canon modal"
-            className="min-w-[38px] min-h-[38px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
+            className="min-w-[38px] min-h-[38px] border border-[#dc2626]/45 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="border-l-2 border-[#ffb02e] bg-[#060b14]/65 p-4 space-y-1">
-          <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+        <div className="border border-[#dc2626]/35 bg-[#050507]/60 p-4 space-y-1">
+          <span className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b2f] block">
             Canon Verification
           </span>
-          <h3 className="text-lg sm:text-xl font-medium text-white leading-snug">
+          <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6] leading-snug">
             {title}
           </h3>
         </div>
 
-        <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+        <p className="text-sm sm:text-base text-[#f2efe6]/85 leading-relaxed">
           {body}
         </p>
 
-        <div className="flex justify-end pt-3 border-t border-white/10">
+        <div className="flex justify-end pt-3 border-t border-[#dc2626]/20">
           <button
             type="button"
             onClick={() => {
               playSound('click');
               onNext();
             }}
-            className="min-h-[44px] px-6 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium tracking-wide text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-2 transition-colors cursor-pointer"
+            className="min-h-[44px] px-6 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-xs font-semibold tracking-wide text-[#f2efe6] flex items-center gap-2 transition-colors cursor-pointer"
           >
             <span>Next Panel</span>
             <ArrowRight className="w-4 h-4" />

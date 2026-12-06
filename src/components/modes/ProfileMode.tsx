@@ -87,33 +87,33 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
 
   return (
     <section className="space-y-6" id="profile-section" aria-label="Web-Slinger Hero HQ">
-      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter">
+      <div className="spidey-glass p-6 sm:p-8 animate-panel-enter">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between border-b border-white/12 pb-4 mb-6 gap-3">
+        <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-6 gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 HERO TELEMETRY DOSSIER
               </span>
-              <span className="text-white/25" aria-hidden="true">/</span>
+              <span className="text-[#f2efe6]/25" aria-hidden="true">/</span>
               {isAuth ? (
-                <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1">
-                  <UserCheck className="w-3.5 h-3.5" />
+                <span className="spidey-mono text-[10px] text-[#f2efe6] inline-flex items-center gap-1">
+                  <UserCheck className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span>FIRESTORE SYNC ACTIVE</span>
                 </span>
               ) : (
-                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                   UNLINKED GUEST SESSION
                 </span>
               )}
             </div>
-            <h2 className="text-2xl sm:text-3xl font-light text-white mt-1">
+            <h2 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6] mt-1">
               Web-Slinger Hero HQ
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="border border-white/18 bg-[#060b14] px-3 py-1.5 haplo-mono text-[10px] text-[#ffb02e]">
+            <span className="border border-[#dc2626]/40 bg-[#050507]/70 px-3 py-1.5 spidey-mono text-[10px] text-[#ff3b2f]">
               RANK: {totalScore >= 2000 ? 'MULTIVERSE VETERAN' : 'FRIENDLY NEIGHBORHOOD'}
             </span>
             {isAuth ? (
@@ -121,7 +121,7 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
                 type="button"
                 onClick={handleLogoutClick}
                 disabled={loggingOut}
-                className="min-h-[40px] border border-[#ef4444]/50 hover:border-[#ef4444] bg-[#ef4444]/10 text-[#ef4444] px-3.5 py-1.5 haplo-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[40px] border border-[#ff3b2f]/60 hover:border-[#ff3b2f] bg-[#dc2626]/20 hover:bg-[#dc2626] text-[#f2efe6] px-3.5 py-1.5 spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>SIGN OUT</span>
@@ -134,7 +134,7 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
                     playSound('thwip');
                     onNavigateToAuth();
                   }}
-                  className="min-h-[40px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-3.5 py-1.5 haplo-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                  className="min-h-[40px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] px-3.5 py-1.5 spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>SIGN IN / SYNC</span>
@@ -145,12 +145,12 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
         </div>
 
         {!isAuth && onNavigateToAuth && (
-          <div className="mb-6 border border-[#ffb02e]/40 bg-[#060b14]/85 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mb-6 border border-[#dc2626]/45 bg-[#050507]/65 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p className="haplo-mono text-[10px] text-[#ffb02e]">
+              <p className="spidey-mono text-[10px] text-[#ff3b2f]">
                 LOCAL SESSION — CLOUD SYNC DISCONNECTED
               </p>
-              <p className="text-xs font-light text-white/70 mt-1">
+              <p className="text-xs font-normal text-[#f2efe6]/75 mt-1">
                 Sign in or create an account to persist your score, streaks, XP, and unlocked records to Cloud Firestore.
               </p>
             </div>
@@ -160,7 +160,7 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
                 playSound('thwip');
                 onNavigateToAuth();
               }}
-              className="min-h-[40px] px-4 py-2 border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] haplo-mono text-[10px] whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[40px] px-4 py-2 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] spidey-mono text-[10px] whitespace-nowrap cursor-pointer transition-colors"
             >
               CONNECT ACCOUNT
             </button>
@@ -169,11 +169,11 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
 
         {/* Top Grid: Avatar & Telemetry */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-6">
-          <div className="md:col-span-4 border border-white/14 bg-[#060b14]/85 p-4 flex flex-col items-center">
-            <span className="haplo-mono text-[9px] text-white/45 mb-2">
+          <div className="md:col-span-4 border border-[#dc2626]/30 bg-[#050507]/65 p-4 flex flex-col items-center">
+            <span className="spidey-mono text-[9px] text-[#f2efe6]/55 mb-2">
               SPIDER-VERSE AVATAR
             </span>
-            <div className="w-40 h-40 border border-white/18 bg-[#0a1729] overflow-hidden">
+            <div className="w-40 h-40 border border-[#dc2626]/40 bg-[#0a0a0d] overflow-hidden">
               <img
                 src={CHAR_PETER_616}
                 alt="Player Spider-Verse Avatar"
@@ -183,7 +183,7 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
               />
             </div>
 
-            <div className="mt-3 pt-3 border-t border-white/10 w-full flex justify-center">
+            <div className="mt-3 pt-3 border-t border-[#dc2626]/20 w-full flex justify-center">
               <LikeButton
                 id="player-avatar"
                 initialLikes={1610}
@@ -194,78 +194,78 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
           </div>
 
           <div className="md:col-span-8 space-y-4">
-            <div className="border border-white/14 bg-[#060b14]/85 p-5">
+            <div className="border border-[#dc2626]/30 bg-[#050507]/65 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                   IDENTITY FREQUENCY 616
                 </span>
-                <span className="haplo-mono text-[10px] text-white/45">
+                <span className="spidey-mono text-[10px] text-[#f2efe6]/50">
                   {user?.email || 'OFFLINE PROFILE'}
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-light text-white mt-1.5">
+              <h3 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6] mt-1.5">
                 {displayName}
               </h3>
-              <p className="text-xs font-light text-white/60 mt-1">
+              <p className="text-xs font-normal text-[#f2efe6]/65 mt-1">
                 Telemetry calibrated across trivia investigations and 3D Manhattan patrol modules.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">SCORE</span>
-                <span className="haplo-mono text-xl text-white tabular-nums mt-1 block">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">SCORE</span>
+                <span className="spidey-mono text-xl text-[#f2efe6] tabular-nums mt-1 block">
                   {totalScore.toLocaleString()}
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">FACTS</span>
-                <span className="haplo-mono text-xl text-[#8fc3e6] tabular-nums mt-1 block">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">FACTS</span>
+                <span className="spidey-mono text-xl text-[#ff3b2f] tabular-nums mt-1 block">
                   {factsDiscovered} / 100
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">STREAK</span>
-                <span className="haplo-mono text-xl text-[#ffb02e] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">STREAK</span>
+                <span className="spidey-mono text-xl text-[#ff3b2f] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
                   <Flame className="w-4 h-4" /> ×{currentStreak.toString().padStart(2, '0')}
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">BEST STREAK</span>
-                <span className="haplo-mono text-xl text-white tabular-nums mt-1 inline-flex items-center justify-center gap-1">
-                  <Trophy className="w-4 h-4 text-[#ffb02e]" /> ×{bestStreak.toString().padStart(2, '0')}
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">BEST STREAK</span>
+                <span className="spidey-mono text-xl text-[#f2efe6] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+                  <Trophy className="w-4 h-4 text-[#ff3b2f]" /> ×{bestStreak.toString().padStart(2, '0')}
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">HERO XP</span>
-                <span className="haplo-mono text-lg text-[#8fc3e6] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">HERO XP</span>
+                <span className="spidey-mono text-lg text-[#ff3b2f] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" /> {xp.toLocaleString()}
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">SESSIONS</span>
-                <span className="haplo-mono text-lg text-white tabular-nums mt-1 inline-flex items-center justify-center gap-1">
-                  <Gamepad2 className="w-3.5 h-3.5 text-[#8fc3e6]" /> {gamesPlayed}
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">SESSIONS</span>
+                <span className="spidey-mono text-lg text-[#f2efe6] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+                  <Gamepad2 className="w-3.5 h-3.5 text-[#ff3b2f]" /> {gamesPlayed}
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">ACCURACY</span>
-                <span className="haplo-mono text-lg text-[#8fc3e6] tabular-nums mt-1 block">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">ACCURACY</span>
+                <span className="spidey-mono text-lg text-[#f2efe6] tabular-nums mt-1 block">
                   {accuracy}%
                 </span>
               </div>
 
-              <div className="border border-white/14 bg-[#060b14]/75 p-3.5 text-center">
-                <span className="haplo-mono text-[9px] text-white/45 block">BADGES</span>
-                <span className="haplo-mono text-lg text-[#ffb02e] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
+              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-3.5 text-center">
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">BADGES</span>
+                <span className="spidey-mono text-lg text-[#ff3b2f] tabular-nums mt-1 inline-flex items-center justify-center gap-1">
                   <Award className="w-3.5 h-3.5" /> {unlockedBadgesCount}/{badges.length}
                 </span>
               </div>
@@ -274,31 +274,31 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
         </div>
 
         {/* Meters */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5 border-t border-white/12">
-          <div className="border border-white/14 bg-[#060b14]/80 p-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5 border-t border-[#dc2626]/25">
+          <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1.5">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f] inline-flex items-center gap-1.5">
                 <Radio className="w-3.5 h-3.5" /> SPIDER-SENSE ACCURACY
               </span>
-              <span className="haplo-mono text-xs text-white tabular-nums">{accuracy}%</span>
+              <span className="spidey-mono text-xs text-[#f2efe6] tabular-nums">{accuracy}%</span>
             </div>
-            <div className="w-full bg-[#0a1729] border border-white/12 h-2 overflow-hidden">
+            <div className="w-full bg-[#0a0a0d] border border-[#dc2626]/25 h-2 overflow-hidden">
               <div
                 className="h-full transition-all duration-500"
-                style={{ width: `${accuracy}%`, background: 'linear-gradient(90deg, #8fc3e6, #ffb02e)' }}
+                style={{ width: `${accuracy}%`, background: 'linear-gradient(90deg, #dc2626, #ff3b2f, #f2efe6)' }}
               />
             </div>
-            <p className="text-[11px] font-light text-white/55 mt-2">
+            <p className="text-[11px] font-normal text-[#f2efe6]/60 mt-2">
               Measures signal precision against Mysterio continuity distortions.
             </p>
           </div>
 
-          <div className="border border-white/14 bg-[#060b14]/80 p-4">
+          <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="haplo-mono text-[10px] text-[#ffb02e] inline-flex items-center gap-1.5">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f] inline-flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5" /> STREAK CHAIN
               </span>
-              <span className="haplo-mono text-xs text-white tabular-nums">{currentStreak} LINKS</span>
+              <span className="spidey-mono text-xs text-[#f2efe6] tabular-nums">{currentStreak} LINKS</span>
             </div>
             <div className="flex items-center gap-1.5 py-1">
               {[...Array(8)].map((_, i) => (
@@ -306,31 +306,31 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
                   key={i}
                   className={`flex-1 h-2 border transition-colors ${
                     i < currentStreak
-                      ? 'border-[#8fc3e6] bg-[#8fc3e6]'
-                      : 'border-white/14 bg-[#0a1729]'
+                      ? 'border-[#ff3b2f] bg-[#ff3b2f]'
+                      : 'border-[#dc2626]/25 bg-[#0a0a0d]'
                   }`}
                 />
               ))}
             </div>
-            <p className="text-[11px] font-light text-white/55 mt-2">
+            <p className="text-[11px] font-normal text-[#f2efe6]/60 mt-2">
               Consecutive continuity confirmations without error.
             </p>
           </div>
 
-          <div className="border border-white/14 bg-[#060b14]/80 p-4">
+          <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="haplo-mono text-[10px] text-white inline-flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-[#8fc3e6]" /> NYC PATROL COVERAGE
+              <span className="spidey-mono text-[10px] text-[#f2efe6] inline-flex items-center gap-1.5">
+                <Building2 className="w-3.5 h-3.5 text-[#ff3b2f]" /> NYC PATROL COVERAGE
               </span>
-              <span className="haplo-mono text-xs text-white tabular-nums">{cityProgressPercent}%</span>
+              <span className="spidey-mono text-xs text-[#f2efe6] tabular-nums">{cityProgressPercent}%</span>
             </div>
-            <div className="w-full bg-[#0a1729] border border-white/12 h-2 overflow-hidden">
+            <div className="w-full bg-[#0a0a0d] border border-[#dc2626]/25 h-2 overflow-hidden">
               <div
-                className="h-full bg-[#8fc3e6] transition-all duration-500"
+                className="h-full bg-[#ff3b2f] transition-all duration-500"
                 style={{ width: `${cityProgressPercent}%` }}
               />
             </div>
-            <p className="text-[11px] font-light text-white/55 mt-2">
+            <p className="text-[11px] font-normal text-[#f2efe6]/60 mt-2">
               Active patrol progress across Queens, Brooklyn, and Manhattan.
             </p>
           </div>
@@ -338,12 +338,12 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
 
         {/* Firestore Sessions Log */}
         {isAuth && recentGameSessions.length > 0 && (
-          <div className="mt-6 pt-5 border-t border-white/12">
+          <div className="mt-6 pt-5 border-t border-[#dc2626]/25">
             <div className="flex items-center justify-between mb-3">
-              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+              <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                 FIRESTORE SESSION TELEMETRY
               </span>
-              <span className="haplo-mono text-[10px] text-white/45">
+              <span className="spidey-mono text-[10px] text-[#f2efe6]/50">
                 LAST {recentGameSessions.length} RUNS
               </span>
             </div>
@@ -351,22 +351,22 @@ export const ProfileMode: React.FC<ProfileModeProps> = ({
               {recentGameSessions.slice(0, 6).map((session) => (
                 <div
                   key={session.id}
-                  className="bg-[#060b14]/85 border border-white/14 p-3.5 flex flex-col justify-between"
+                  className="bg-[#050507]/65 border border-[#dc2626]/25 p-3.5 flex flex-col justify-between"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="haplo-mono text-[10px] text-[#8fc3e6] block">
+                      <span className="spidey-mono text-[10px] text-[#ff3b2f] block">
                         {session.gameMode}
                       </span>
-                      <span className="haplo-mono text-[9px] text-white/45">
+                      <span className="spidey-mono text-[9px] text-[#f2efe6]/50">
                         {new Date(session.completedAt).toLocaleDateString()}
                       </span>
                     </div>
-                    <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2 py-0.5">
+                    <span className="spidey-mono text-[10px] text-[#f2efe6] border border-[#dc2626]/40 px-2 py-0.5">
                       +{session.score} PTS
                     </span>
                   </div>
-                  <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between haplo-mono text-[9px] text-white/60">
+                  <div className="mt-2 pt-2 border-t border-[#dc2626]/20 flex items-center justify-between spidey-mono text-[9px] text-[#f2efe6]/65">
                     <span>ACCURACY {session.accuracy}%</span>
                     <span>STREAK ×{session.bestStreak}</span>
                   </div>

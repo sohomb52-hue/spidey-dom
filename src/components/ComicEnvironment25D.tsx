@@ -45,7 +45,6 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
     return () => clearTimeout(t);
   }, [spideyWhisper]);
 
-  // Haplo desktop fine-pointer ring cursor
   useEffect(() => {
     const fine = window.matchMedia?.('(pointer: fine)').matches;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -77,11 +76,11 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
   }, []);
 
   return (
-    <div className="min-h-dvh bg-[#060b14] text-white relative selection:bg-[#8fc3e6] selection:text-[#060b14]">
-      {/* Pinned WebGL Spider-Web Double-Helix Stage */}
+    <div className="min-h-dvh bg-[#050507] text-[#f2efe6] relative selection:bg-[#dc2626] selection:text-[#f2efe6]">
+      {/* Pinned 3D Crimson Spider-Emblem Wireframe Stage */}
       <HaploWebStage suspended={suspended3D} />
 
-      {/* Haplo Fine-Pointer Ring Cursor (Desktop Mouse Only) */}
+      {/* Crimson Ring Cursor (Desktop Mouse Only) */}
       {cursorPos.visible && !suspended3D && (
         <div
           aria-hidden="true"
@@ -89,7 +88,7 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
           style={{
             width: cursorPos.active ? '34px' : '22px',
             height: cursorPos.active ? '34px' : '22px',
-            border: `1.5px solid ${cursorPos.active ? 'rgba(255, 176, 46, 0.85)' : 'rgba(143, 195, 230, 0.6)'}`,
+            border: `1.5px solid ${cursorPos.active ? 'rgba(242, 239, 230, 0.9)' : 'rgba(255, 59, 47, 0.72)'}`,
             transform: `translate3d(${cursorPos.x - (cursorPos.active ? 17 : 11)}px, ${
               cursorPos.y - (cursorPos.active ? 17 : 11)
             }px, 0)`
@@ -117,14 +116,14 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
         </footer>
       )}
 
-      {/* Minimalist Haplo Companion Quip Bubble & Toggle */}
+      {/* Minimalist Frosted Obsidian Companion Quip Bubble & Toggle */}
       <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex flex-col items-end gap-2">
         {showSpiderCompanion && spideyWhisper && (
           <div
             role="status"
-            className="max-w-[260px] bg-[#0a1729]/95 border border-[#8fc3e6]/45 p-3 text-xs text-white/90 leading-relaxed shadow-[0_12px_32px_rgba(4,7,13,0.65)]"
+            className="spidey-glass max-w-[260px] p-3 text-xs text-[#f2efe6]/90 leading-relaxed"
           >
-            <span className="haplo-mono text-[10px] uppercase tracking-widest text-[#ffb02e] block mb-1">
+            <span className="spidey-mono text-[10px] uppercase tracking-widest text-[#ff3b2f] block mb-1">
               Spidey · Signal
             </span>
             {spideyWhisper}
@@ -136,10 +135,10 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
             <button
               type="button"
               onClick={handleCompanionPulse}
-              className="min-h-[34px] px-3 bg-[#0a1729]/85 hover:bg-[#0d1f38] border border-white/15 hover:border-[#8fc3e6]/60 text-xs text-white/85 hover:text-[#8fc3e6] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="spidey-glass min-h-[34px] px-3 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
               title="Request Spider-Signal transmission"
             >
-              <MessageSquareQuote className="w-3.5 h-3.5 text-[#ffb02e]" />
+              <MessageSquareQuote className="w-3.5 h-3.5 text-[#ff3b2f]" />
               <span>Signal</span>
             </button>
           )}
@@ -150,17 +149,17 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
               setShowSpiderCompanion(next);
               if (next) handleCompanionPulse();
             }}
-            className="min-h-[34px] px-2.5 bg-[#0a1729]/85 hover:bg-[#0d1f38] border border-white/15 hover:border-[#8fc3e6]/60 text-[11px] haplo-mono uppercase tracking-wider text-white/65 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="spidey-glass min-h-[34px] px-2.5 text-[11px] spidey-mono uppercase tracking-wider text-[#f2efe6]/70 hover:text-[#f2efe6] flex items-center gap-1.5 cursor-pointer"
             title={showSpiderCompanion ? 'Hide Spider Signal' : 'Show Spider Signal'}
           >
             {showSpiderCompanion ? (
               <>
-                <EyeOff className="w-3 h-3 text-[#ffb02e]" />
+                <EyeOff className="w-3 h-3 text-[#ff3b2f]" />
                 <span className="hidden sm:inline">Signal Off</span>
               </>
             ) : (
               <>
-                <Eye className="w-3 h-3 text-[#8fc3e6]" />
+                <Eye className="w-3 h-3 text-[#ff3b2f]" />
                 <span className="hidden sm:inline">Signal</span>
               </>
             )}

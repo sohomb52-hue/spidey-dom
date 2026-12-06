@@ -10,17 +10,17 @@ export const BadgesVaultMode: React.FC<BadgesVaultModeProps> = ({ badges }) => {
 
   return (
     <section className="space-y-4" id="badges-section" aria-label="Collector Vault Badges">
-      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter">
-        <div className="flex flex-wrap items-center justify-between border-b border-white/12 pb-4 mb-6 gap-2">
+      <div className="spidey-glass p-6 sm:p-8 animate-panel-enter">
+        <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-6 gap-2">
           <div>
-            <span className="haplo-mono text-[10px] text-[#ffb02e] block mb-1">
+            <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-1">
               COLLECTOR ARCHIVE DECK
             </span>
-            <h2 className="text-2xl sm:text-3xl font-light text-white">
+            <h2 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6]">
               Multiverse Achievements
             </h2>
           </div>
-          <span className="border border-white/20 bg-[#060b14] px-3 py-1.5 haplo-mono text-[10px] text-[#8fc3e6] tabular-nums">
+          <span className="border border-[#dc2626]/40 bg-[#050507]/70 px-3 py-1.5 spidey-mono text-[10px] text-[#ff3b2f] tabular-nums">
             {unlockedCount} / {badges.length} UNLOCKED
           </span>
         </div>
@@ -31,24 +31,24 @@ export const BadgesVaultMode: React.FC<BadgesVaultModeProps> = ({ badges }) => {
               key={badge.id}
               className={`border p-5 text-center flex flex-col items-center justify-between transition-colors ${
                 badge.unlocked
-                  ? 'border-[#8fc3e6]/45 bg-[#060b14]/85 hover:border-[#8fc3e6]'
-                  : 'border-white/10 bg-[#060b14]/45 opacity-60'
+                  ? 'border-[#ff3b2f]/60 bg-[#050507]/65 hover:border-[#ff3b2f]'
+                  : 'border-[#f2efe6]/14 bg-[#050507]/40 opacity-55'
               }`}
             >
-              <div className="w-14 h-14 rounded-full border border-white/20 bg-[#0d1f38] flex items-center justify-center text-2xl mb-3">
+              <div className="w-14 h-14 rounded-full border border-[#dc2626]/45 bg-[#140507]/75 flex items-center justify-center text-2xl mb-3">
                 {badge.emoji}
               </div>
-              <h3 className="text-sm font-medium text-white">
+              <h3 className="font-comic text-lg tracking-wide text-[#f2efe6]">
                 {badge.name}
               </h3>
-              <p className="text-xs font-light text-white/60 mt-1.5 leading-relaxed">
+              <p className="text-xs font-normal text-[#f2efe6]/65 mt-1.5 leading-relaxed">
                 {badge.description}
               </p>
               <span
-                className={`mt-4 haplo-mono text-[9px] px-2.5 py-0.5 border ${
+                className={`mt-4 spidey-mono text-[9px] px-2.5 py-0.5 border ${
                   badge.unlocked
-                    ? 'border-[#8fc3e6]/50 text-[#8fc3e6]'
-                    : 'border-white/16 text-white/40'
+                    ? 'border-[#ff3b2f]/60 text-[#ff3b2f]'
+                    : 'border-[#f2efe6]/18 text-[#f2efe6]/45'
                 }`}
               >
                 {badge.unlocked ? 'UNLOCKED' : 'LOCKED'}

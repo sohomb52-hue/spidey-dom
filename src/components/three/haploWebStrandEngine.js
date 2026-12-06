@@ -24,10 +24,10 @@ function createGlowSpriteTexture(colorHex) {
   if (!ctx) return null;
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, '#ffffff');
-  grad.addColorStop(0.22, colorHex);
-  grad.addColorStop(0.55, `${colorHex}55`);
-  grad.addColorStop(1, 'rgba(6, 11, 20, 0)');
+  grad.addColorStop(0, '#f2efe6');
+  grad.addColorStop(0.24, colorHex);
+  grad.addColorStop(0.58, `${colorHex}55`);
+  grad.addColorStop(1, 'rgba(5, 5, 7, 0)');
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -38,14 +38,13 @@ function createGlowSpriteTexture(colorHex) {
 }
 
 /**
- * Haplo-inspired pinned WebGL background stage rendered with a 3D Spider-Man Web Double-Helix.
- * Scrubs camera smoothly along the diagonal silk lattice based on scroll progress.
+ * Animated Crimson Spider-Emblem Wireframe Stage on Pitch Obsidian Black.
+ * Scrubs orbital camera smoothly based on page scroll while reacting gently to cursor parallax.
  */
 export function createHaploWebStage(container, options = {}) {
   if (!container) return null;
 
   const reducedMotion = Boolean(options.reducedMotion);
-
   const width = Math.max(container.clientWidth || window.innerWidth || 1280, 320);
   const height = Math.max(container.clientHeight || window.innerHeight || 720, 320);
 
@@ -76,11 +75,11 @@ export function createHaploWebStage(container, options = {}) {
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x060b14, 0.022);
+  scene.fog = new THREE.FogExp2(0x050507, 0.022);
 
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 140);
 
-  // Environment reflections for dark silk cables
+  // Subtle environment reflections for obsidian facets
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
   const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
@@ -88,224 +87,269 @@ export function createHaploWebStage(container, options = {}) {
   roomEnv.dispose();
   pmremGenerator.dispose();
 
-  // Lighting matching Haplo's luminous abyssal navy + amber/cyan contrast
-  const ambientLight = new THREE.AmbientLight(0x8fc3e6, 0.55);
+  // Crimson & Obsidian Three-Point Lighting
+  const ambientLight = new THREE.AmbientLight(0xdc2626, 0.42);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-  keyLight.position.set(12, 16, 14);
+  const keyLight = new THREE.DirectionalLight(0xf2efe6, 1.1);
+  keyLight.position.set(10, 14, 16);
   scene.add(keyLight);
 
-  const cyanRim = new THREE.DirectionalLight(0x8fc3e6, 1.6);
-  cyanRim.position.set(-14, -8, -10);
-  scene.add(cyanRim);
+  const crimsonRim = new THREE.DirectionalLight(0xff3b2f, 2.2);
+  crimsonRim.position.set(-14, -8, -10);
+  scene.add(crimsonRim);
 
-  const amberRim = new THREE.PointLight(0xffb02e, 2.4, 48, 1.4);
-  amberRim.position.set(6, 4, 8);
-  scene.add(amberRim);
+  const orbitCrimsonLight = new THREE.PointLight(0xff3b2f, 3.2, 42, 1.3);
+  orbitCrimsonLight.position.set(5, 3, 7);
+  scene.add(orbitCrimsonLight);
 
-  // Diagonal Master Root Group (Haplo signature tilted strand composition)
-  const webHelixGroup = new THREE.Group();
-  webHelixGroup.rotation.z = -0.52;
-  webHelixGroup.rotation.x = 0.14;
-  scene.add(webHelixGroup);
-
-  const strandRotor = new THREE.Group();
-  webHelixGroup.add(strandRotor);
-
-  // Shared Geometries & Materials for clean disposal
+  // Disposable resource registries
   const disposableGeometries = [];
   const disposableMaterials = [];
   const disposableTextures = [];
 
-  const radius = 2.65;
-  const totalHeight = 32;
-  const turns = 3.2;
-  const tubularSegments = isSoftwareGl ? 96 : 168;
+  // Master Spider-Emblem Group
+  const emblemRoot = new THREE.Group();
+  emblemRoot.rotation.x = 0.08;
+  scene.add(emblemRoot);
 
-  const strandPointsA = [];
-  const strandPointsB = [];
-  const axisPoints = [];
+  const spiderRig = new THREE.Group();
+  emblemRoot.add(spiderRig);
 
-  for (let i = 0; i <= tubularSegments; i++) {
-    const t = i / tubularSegments;
-    const angle = t * Math.PI * 2 * turns;
-    const y = (t - 0.5) * totalHeight;
-    strandPointsA.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
-    strandPointsB.push(new THREE.Vector3(Math.cos(angle + Math.PI) * radius, y, Math.sin(angle + Math.PI) * radius));
-    axisPoints.push(new THREE.Vector3(0, y, 0));
-  }
-
-  const curveA = new THREE.CatmullRomCurve3(strandPointsA);
-  const curveB = new THREE.CatmullRomCurve3(strandPointsB);
-  const axisCurve = new THREE.CatmullRomCurve3(axisPoints);
-
-  const primarySilkMat = new THREE.MeshPhysicalMaterial({
-    color: 0x162b4d,
-    emissive: 0x081529,
-    emissiveIntensity: 0.45,
-    metalness: 0.45,
-    roughness: 0.26,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.18,
+  // Dark obsidian interior core so front wireframe lines read sharply over depth
+  const obsidianCoreMat = new THREE.MeshPhysicalMaterial({
+    color: 0x070709,
+    emissive: 0x1a0305,
+    emissiveIntensity: 0.5,
+    metalness: 0.72,
+    roughness: 0.28,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.2,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
   });
-  disposableMaterials.push(primarySilkMat);
 
-  const fineSilkMat = new THREE.MeshStandardMaterial({
-    color: 0x8fc3e6,
-    emissive: 0x3b7aa8,
-    emissiveIntensity: 0.35,
-    transparent: true,
-    opacity: 0.42,
-    roughness: 0.35,
-    metalness: 0.3,
-  });
-  disposableMaterials.push(fineSilkMat);
-
-  const centerThreadMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    emissive: 0x8fc3e6,
-    emissiveIntensity: 0.4,
-    transparent: true,
-    opacity: 0.24,
-  });
-  disposableMaterials.push(centerThreadMat);
-
-  const tubeGeoA = new THREE.TubeGeometry(curveA, isSoftwareGl ? 80 : 140, 0.085, 8, false);
-  const tubeGeoB = new THREE.TubeGeometry(curveB, isSoftwareGl ? 80 : 140, 0.085, 8, false);
-  const axisGeo = new THREE.TubeGeometry(axisCurve, 48, 0.022, 6, false);
-  disposableGeometries.push(tubeGeoA, tubeGeoB, axisGeo);
-
-  strandRotor.add(new THREE.Mesh(tubeGeoA, primarySilkMat));
-  strandRotor.add(new THREE.Mesh(tubeGeoB, primarySilkMat));
-  strandRotor.add(new THREE.Mesh(axisGeo, centerThreadMat));
-
-  // Interwoven Radial Spiderweb Rungs + Polygonal Concentric Web Rings
-  const nodeSteps = isSoftwareGl ? 24 : 36;
-  const rungGeo = new THREE.CylinderGeometry(0.016, 0.016, 1, 5);
-  disposableGeometries.push(rungGeo);
-
-  const cyanTex = createGlowSpriteTexture('#8fc3e6');
-  const amberTex = createGlowSpriteTexture('#ffb02e');
-  if (cyanTex) disposableTextures.push(cyanTex);
-  if (amberTex) disposableTextures.push(amberTex);
-
-  const cyanSpriteMat = new THREE.SpriteMaterial({
-    map: cyanTex,
-    color: 0x8fc3e6,
+  const primaryWireMat = new THREE.LineBasicMaterial({
+    color: 0xff3b2f,
     transparent: true,
     opacity: 0.92,
+  });
+
+  const secondaryWireMat = new THREE.LineBasicMaterial({
+    color: 0xdc2626,
+    transparent: true,
+    opacity: 0.46,
+  });
+
+  const legTubeMat = new THREE.MeshStandardMaterial({
+    color: 0xdc2626,
+    emissive: 0x991b1b,
+    emissiveIntensity: 0.75,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.85,
+  });
+
+  const boneWireMat = new THREE.LineBasicMaterial({
+    color: 0xf2efe6,
+    transparent: true,
+    opacity: 0.35,
+  });
+
+  disposableMaterials.push(obsidianCoreMat, primaryWireMat, secondaryWireMat, legTubeMat, boneWireMat);
+
+  // 1. Spider Cephalothorax (Head/Thorax) Extruded Faceted Emblem Shape
+  const thoraxShape = new THREE.Shape();
+  thoraxShape.moveTo(0, 1.45);
+  thoraxShape.lineTo(0.46, 0.95);
+  thoraxShape.lineTo(0.42, 0.28);
+  thoraxShape.lineTo(0, 0.05);
+  thoraxShape.lineTo(-0.42, 0.28);
+  thoraxShape.lineTo(-0.46, 0.95);
+  thoraxShape.closePath();
+
+  const extrudeCfg = {
+    depth: 0.45,
+    bevelEnabled: true,
+    bevelThickness: 0.14,
+    bevelSize: 0.12,
+    bevelSegments: 2,
+  };
+
+  const thoraxGeo = new THREE.ExtrudeGeometry(thoraxShape, extrudeCfg);
+  thoraxGeo.translate(0, 0, -0.225);
+  const thoraxWireGeo = new THREE.WireframeGeometry(thoraxGeo);
+  const thoraxEdgesGeo = new THREE.EdgesGeometry(thoraxGeo, 15);
+  disposableGeometries.push(thoraxGeo, thoraxWireGeo, thoraxEdgesGeo);
+
+  spiderRig.add(new THREE.Mesh(thoraxGeo, obsidianCoreMat));
+  spiderRig.add(new THREE.LineSegments(thoraxWireGeo, secondaryWireMat));
+  spiderRig.add(new THREE.LineSegments(thoraxEdgesGeo, primaryWireMat));
+
+  // 2. Sharp Mandibles / Fangs
+  const fangPts = [
+    new THREE.Vector3(-0.18, 1.38, 0.05),
+    new THREE.Vector3(-0.36, 1.86, 0.12),
+    new THREE.Vector3(-0.08, 1.5, 0.08),
+    new THREE.Vector3(0.18, 1.38, 0.05),
+    new THREE.Vector3(0.36, 1.86, 0.12),
+    new THREE.Vector3(0.08, 1.5, 0.08),
+  ];
+  const fangGeo = new THREE.BufferGeometry().setFromPoints([
+    fangPts[0], fangPts[1],
+    fangPts[1], fangPts[2],
+    fangPts[3], fangPts[4],
+    fangPts[4], fangPts[5],
+  ]);
+  disposableGeometries.push(fangGeo);
+  spiderRig.add(new THREE.LineSegments(fangGeo, primaryWireMat));
+
+  // 3. Pointed Faceted Spider Abdomen
+  const abdomenShape = new THREE.Shape();
+  abdomenShape.moveTo(0, 0.0);
+  abdomenShape.lineTo(0.74, -0.58);
+  abdomenShape.lineTo(0.84, -1.48);
+  abdomenShape.lineTo(0.38, -2.42);
+  abdomenShape.lineTo(0, -3.15);
+  abdomenShape.lineTo(-0.38, -2.42);
+  abdomenShape.lineTo(-0.84, -1.48);
+  abdomenShape.lineTo(-0.74, -0.58);
+  abdomenShape.closePath();
+
+  const abdomenGeo = new THREE.ExtrudeGeometry(abdomenShape, {
+    depth: 0.62,
+    bevelEnabled: true,
+    bevelThickness: 0.18,
+    bevelSize: 0.14,
+    bevelSegments: 2,
+  });
+  abdomenGeo.translate(0, 0, -0.31);
+  const abdomenWireGeo = new THREE.WireframeGeometry(abdomenGeo);
+  const abdomenEdgesGeo = new THREE.EdgesGeometry(abdomenGeo, 14);
+  disposableGeometries.push(abdomenGeo, abdomenWireGeo, abdomenEdgesGeo);
+
+  spiderRig.add(new THREE.Mesh(abdomenGeo, obsidianCoreMat));
+  spiderRig.add(new THREE.LineSegments(abdomenWireGeo, secondaryWireMat));
+  spiderRig.add(new THREE.LineSegments(abdomenEdgesGeo, primaryWireMat));
+
+  // 4. Glow Node Sprites for Joints & Tips
+  const crimsonTex = createGlowSpriteTexture('#ff3b2f');
+  const boneTex = createGlowSpriteTexture('#f2efe6');
+  if (crimsonTex) disposableTextures.push(crimsonTex);
+  if (boneTex) disposableTextures.push(boneTex);
+
+  const crimsonSpriteMat = new THREE.SpriteMaterial({
+    map: crimsonTex,
+    color: 0xff3b2f,
+    transparent: true,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  const amberSpriteMat = new THREE.SpriteMaterial({
-    map: amberTex,
-    color: 0xffb02e,
+  const boneSpriteMat = new THREE.SpriteMaterial({
+    map: boneTex,
+    color: 0xf2efe6,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.8,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  disposableMaterials.push(cyanSpriteMat, amberSpriteMat);
+  disposableMaterials.push(crimsonSpriteMat, boneSpriteMat);
 
-  const webRingMat = new THREE.LineBasicMaterial({
-    color: 0x8fc3e6,
-    transparent: true,
-    opacity: 0.24,
-  });
-  disposableMaterials.push(webRingMat);
+  // 5. Eight Articulated 3D Spatial Spider Legs (Wireframe Tubes + Core Spine)
+  const legBlueprints = [
+    // Upper pair
+    [[0.4, 0.85, 0.05], [1.45, 1.55, 0.38], [2.45, 2.85, 0.18], [2.75, 4.35, -0.25]],
+    // Upper-mid pair
+    [[0.46, 0.56, 0.05], [1.85, 0.82, 0.45], [3.35, 1.35, 0.12], [4.05, 2.65, -0.35]],
+    // Lower-mid pair
+    [[0.46, 0.25, 0.02], [1.95, -0.25, 0.42], [3.45, -1.35, 0.06], [4.15, -2.95, -0.4]],
+    // Lower rear pair
+    [[0.36, -0.05, -0.02], [1.55, -1.15, 0.32], [2.55, -2.85, 0.0], [2.95, -4.55, -0.45]],
+  ];
 
-  const nodeGeo = new THREE.SphereGeometry(0.075, 8, 8);
-  const cyanNodeMat = new THREE.MeshBasicMaterial({ color: 0x8fc3e6 });
-  const amberNodeMat = new THREE.MeshBasicMaterial({ color: 0xffb02e });
-  disposableGeometries.push(nodeGeo);
-  disposableMaterials.push(cyanNodeMat, amberNodeMat);
+  legBlueprints.forEach((pts, legIdx) => {
+    for (const sign of [-1, 1]) {
+      const vecPts = pts.map(([x, y, z]) => new THREE.Vector3(x * sign, y, z));
+      const curve = new THREE.CatmullRomCurve3(vecPts);
+      const tubeGeo = new THREE.TubeGeometry(curve, isSoftwareGl ? 18 : 28, 0.075, 5, false);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+      disposableGeometries.push(tubeGeo, lineGeo);
 
-  const upVec = new THREE.Vector3(0, 1, 0);
+      spiderRig.add(new THREE.Mesh(tubeGeo, legTubeMat));
+      spiderRig.add(new THREE.Line(lineGeo, primaryWireMat));
 
-  for (let i = 0; i <= nodeSteps; i++) {
-    const t = i / nodeSteps;
-    const pA = curveA.getPointAt(t);
-    const pB = curveB.getPointAt(t);
-    const center = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
+      // Joint sprites at knee and tip
+      const kneeSprite = new THREE.Sprite(legIdx % 2 === 0 ? crimsonSpriteMat : boneSpriteMat);
+      kneeSprite.position.copy(vecPts[1]);
+      kneeSprite.scale.setScalar(0.52);
+      spiderRig.add(kneeSprite);
 
-    // Cross-web silk rung connecting both strands
-    const dir = new THREE.Vector3().subVectors(pB, pA);
-    const dist = dir.length();
-    const rungMesh = new THREE.Mesh(rungGeo, fineSilkMat);
-    rungMesh.position.copy(center);
-    rungMesh.scale.set(1, dist, 1);
-    rungMesh.quaternion.setFromUnitVectors(upVec, dir.clone().normalize());
-    strandRotor.add(rungMesh);
-
-    // Every 3rd step: weave an octagonal concentric Spider-Web ring perpendicular to axis
-    if (i % 3 === 0) {
-      const ringSides = 8;
-      const ringRadius = radius * 0.88;
-      const ringPoints = [];
-      const phaseAngle = t * Math.PI * 2 * turns;
-      for (let s = 0; s <= ringSides; s++) {
-        const theta = phaseAngle + (s / ringSides) * Math.PI * 2;
-        ringPoints.push(
-          new THREE.Vector3(
-            Math.cos(theta) * ringRadius,
-            pA.y,
-            Math.sin(theta) * ringRadius
-          )
-        );
-      }
-      const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPoints);
-      disposableGeometries.push(ringGeo);
-      strandRotor.add(new THREE.Line(ringGeo, webRingMat));
-
-      // Diagonal radial web spoke from spine to adjacent ring corner
-      const spokePoints = [
-        new THREE.Vector3(0, pA.y, 0),
-        ringPoints[1],
-        new THREE.Vector3(0, pA.y, 0),
-        ringPoints[5],
-      ];
-      const spokeGeo = new THREE.BufferGeometry().setFromPoints(spokePoints);
-      disposableGeometries.push(spokeGeo);
-      strandRotor.add(new THREE.LineSegments(spokeGeo, webRingMat));
+      const tipSprite = new THREE.Sprite(crimsonSpriteMat);
+      tipSprite.position.copy(vecPts[3]);
+      tipSprite.scale.setScalar(0.65);
+      spiderRig.add(tipSprite);
     }
+  });
 
-    // Glowing intersection nodes alternating cyan & amber
-    const useAmberA = i % 2 === 0;
-    const nodeA = new THREE.Mesh(nodeGeo, useAmberA ? amberNodeMat : cyanNodeMat);
-    nodeA.position.copy(pA);
-    strandRotor.add(nodeA);
+  // 6. Concentric Orbital Octagonal Web Wireframe Rings Behind Emblem
+  const webRingGroup = new THREE.Group();
+  webRingGroup.position.z = -1.35;
+  emblemRoot.add(webRingGroup);
 
-    const spriteA = new THREE.Sprite(useAmberA ? amberSpriteMat : cyanSpriteMat);
-    spriteA.position.copy(pA);
-    spriteA.scale.setScalar(useAmberA ? 0.72 : 0.62);
-    strandRotor.add(spriteA);
+  const ringRadii = [3.6, 5.8, 8.2, 11.0];
+  const ringSides = 12;
 
-    const nodeB = new THREE.Mesh(nodeGeo, !useAmberA ? amberNodeMat : cyanNodeMat);
-    nodeB.position.copy(pB);
-    strandRotor.add(nodeB);
+  ringRadii.forEach((r, idx) => {
+    const pts = [];
+    for (let s = 0; s <= ringSides; s++) {
+      const a = (s / ringSides) * Math.PI * 2;
+      const wobble = Math.sin(a * 6) * 0.14;
+      pts.push(new THREE.Vector3(Math.cos(a) * (r + wobble), Math.sin(a) * (r + wobble), (idx % 2 === 0 ? 0.15 : -0.15)));
+    }
+    const ringGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    disposableGeometries.push(ringGeo);
+    webRingGroup.add(new THREE.Line(ringGeo, idx % 2 === 0 ? secondaryWireMat : boneWireMat));
+  });
 
-    const spriteB = new THREE.Sprite(!useAmberA ? amberSpriteMat : cyanSpriteMat);
-    spriteB.position.copy(pB);
-    spriteB.scale.setScalar(!useAmberA ? 0.72 : 0.62);
-    strandRotor.add(spriteB);
+  // Radial Web Spokes connecting inner core to outer wireframe halo
+  const spokePts = [];
+  for (let s = 0; s < ringSides; s++) {
+    const a = (s / ringSides) * Math.PI * 2;
+    spokePts.push(
+      new THREE.Vector3(Math.cos(a) * 1.4, Math.sin(a) * 1.4, 0),
+      new THREE.Vector3(Math.cos(a) * 12.2, Math.sin(a) * 12.2, -0.3)
+    );
   }
+  const spokeGeo = new THREE.BufferGeometry().setFromPoints(spokePts);
+  disposableGeometries.push(spokeGeo);
+  webRingGroup.add(new THREE.LineSegments(spokeGeo, secondaryWireMat));
 
-  // Ambient floating silk sparks / embers
-  const dustCount = isSoftwareGl ? 120 : 220;
+  // 7. Ambient Crimson & Bone-White Embers
+  const dustCount = isSoftwareGl ? 100 : 190;
   const dustPositions = new Float32Array(dustCount * 3);
+  const dustColors = new Float32Array(dustCount * 3);
+  const cCrimson = new THREE.Color(0xff3b2f);
+  const cBone = new THREE.Color(0xf2efe6);
+
   for (let i = 0; i < dustCount; i++) {
-    dustPositions[i * 3] = (Math.random() - 0.5) * 26;
-    dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 32;
+    dustPositions[i * 3] = (Math.random() - 0.5) * 28;
+    dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 22;
     dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 18 - 2;
+    const col = i % 3 === 0 ? cBone : cCrimson;
+    dustColors[i * 3] = col.r;
+    dustColors[i * 3 + 1] = col.g;
+    dustColors[i * 3 + 2] = col.b;
   }
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+  dustGeo.setAttribute('color', new THREE.BufferAttribute(dustColors, 3));
   const dustMat = new THREE.PointsMaterial({
-    color: 0x8fc3e6,
-    size: 0.065,
+    size: 0.075,
+    vertexColors: true,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.52,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -314,19 +358,19 @@ export function createHaploWebStage(container, options = {}) {
   const dustPoints = new THREE.Points(dustGeo, dustMat);
   scene.add(dustPoints);
 
-  // Smooth Catmull-Rom Camera Trajectory across the 4 hero beats (scrubbed on scroll 0..1)
+  // Scroll-scrubbed Orbital Camera Flight around the Crimson Spider Emblem
   const cameraPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.4, 2.2, 13.5),
-    new THREE.Vector3(4.2, -1.5, 9.6),
-    new THREE.Vector3(-4.0, -5.2, 8.8),
-    new THREE.Vector3(1.2, -9.8, 12.2),
+    new THREE.Vector3(0.0, 0.2, 13.8),
+    new THREE.Vector3(4.6, 1.4, 11.4),
+    new THREE.Vector3(-4.2, -1.2, 10.6),
+    new THREE.Vector3(0.8, -0.4, 13.2),
   ]);
 
   const lookPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.2, 0.5, 0),
-    new THREE.Vector3(-0.6, -2.0, 0),
-    new THREE.Vector3(0.6, -5.4, 0),
-    new THREE.Vector3(0.0, -9.2, 0),
+    new THREE.Vector3(0, -0.35, 0),
+    new THREE.Vector3(0.3, -0.2, 0),
+    new THREE.Vector3(-0.3, -0.5, 0),
+    new THREE.Vector3(0, -0.35, 0),
   ]);
 
   const state = {
@@ -338,61 +382,105 @@ export function createHaploWebStage(container, options = {}) {
     smoothPointerY: 0,
     paused: false,
     disposed: false,
+    contextLost: false,
   };
 
-  const targetCamPos = new THREE.Vector3();
-  const targetLookPos = new THREE.Vector3();
+  // Pre-allocated zero-GC helpers
+  const _targetCamPos = new THREE.Vector3();
+  const _targetLookPos = new THREE.Vector3();
 
   const applyFrame = (elapsedSec, dt) => {
-    const lerpSpeed = reducedMotion ? 1 : Math.min(1, dt * 6.5);
+    if (state.contextLost) return;
+
+    const lerpSpeed = reducedMotion ? 1 : Math.min(1, dt * 6.0);
     state.scrollCurrent += (state.scrollTarget - state.scrollCurrent) * lerpSpeed;
     state.smoothPointerX += (state.pointerX - state.smoothPointerX) * (dt * 4.5);
     state.smoothPointerY += (state.pointerY - state.smoothPointerY) * (dt * 4.5);
 
     const u = THREE.MathUtils.clamp(state.scrollCurrent, 0, 1);
-    cameraPath.getPointAt(u, targetCamPos);
-    lookPath.getPointAt(u, targetLookPos);
+    cameraPath.getPointAt(u, _targetCamPos);
+    lookPath.getPointAt(u, _targetLookPos);
 
     if (!reducedMotion) {
-      targetCamPos.x += state.smoothPointerX * 0.85;
-      targetCamPos.y += state.smoothPointerY * 0.55;
-      strandRotor.rotation.y = elapsedSec * 0.14 + u * Math.PI * 0.85;
-      dustPoints.rotation.y = -elapsedSec * 0.03;
+      _targetCamPos.x += state.smoothPointerX * 1.1;
+      _targetCamPos.y += state.smoothPointerY * 0.7;
+
+      // Subtle wireframe emblem breathing & parallax rotation
+      spiderRig.rotation.y = Math.sin(elapsedSec * 0.32) * 0.24 + state.smoothPointerX * 0.22;
+      spiderRig.rotation.x = Math.cos(elapsedSec * 0.25) * 0.09 - state.smoothPointerY * 0.14;
+      spiderRig.position.y = Math.sin(elapsedSec * 0.65) * 0.18;
+
+      webRingGroup.rotation.z = elapsedSec * 0.06;
+      dustPoints.rotation.y = -elapsedSec * 0.025;
+
+      orbitCrimsonLight.position.set(
+        Math.cos(elapsedSec * 0.55) * 6,
+        Math.sin(elapsedSec * 0.45) * 4,
+        6.5
+      );
     } else {
-      strandRotor.rotation.y = 0.45;
+      spiderRig.rotation.y = 0.18;
+      spiderRig.rotation.x = 0.04;
+      webRingGroup.rotation.z = 0.12;
     }
 
-    camera.position.copy(targetCamPos);
-    camera.lookAt(targetLookPos);
-    amberRim.position.set(
-      Math.cos(elapsedSec * 0.4) * 5,
-      targetLookPos.y + 3,
-      6
-    );
+    camera.position.copy(_targetCamPos);
+    camera.lookAt(_targetLookPos);
 
     renderer.render(scene, camera);
   };
 
-  // Initial static draw so frame 0 is sharp even under reduced motion
+  // Initial draw
   applyFrame(0, 0.016);
 
   let animId = 0;
   let lastTime = performance.now();
   const startTime = lastTime;
 
-  const tick = (now) => {
-    if (state.disposed) return;
-    animId = requestAnimationFrame(tick);
-    if (state.paused || document.hidden || reducedMotion) return;
+  const afterDraw = (cb) => {
+    const gl = renderer.getContext();
+    if (!gl || !gl.fenceSync) {
+      animId = window.setTimeout(cb, 80);
+      return;
+    }
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    const poll = () => {
+      if (state.disposed) return;
+      const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+      if (status === gl.UNSIGNALED) {
+        animId = window.setTimeout(poll, 5);
+      } else {
+        if (sync) gl.deleteSync(sync);
+        animId = window.setTimeout(cb, 80);
+      }
+    };
+    animId = window.setTimeout(poll, 5);
+  };
 
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    const elapsed = (now - startTime) / 1000;
-    applyFrame(elapsed, dt);
+  const tick = (now = performance.now()) => {
+    if (state.disposed) return;
+
+    if (!state.paused && !document.hidden && !reducedMotion && !state.contextLost) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const elapsed = (now - startTime) / 1000;
+      applyFrame(elapsed, dt);
+    }
+
+    if (isSoftwareGl) {
+      afterDraw(() => tick(performance.now()));
+    } else {
+      animId = requestAnimationFrame(tick);
+    }
   };
 
   if (!reducedMotion) {
-    animId = requestAnimationFrame(tick);
+    if (isSoftwareGl) {
+      afterDraw(() => tick(performance.now()));
+    } else {
+      animId = requestAnimationFrame(tick);
+    }
   }
 
   const handleResize = () => {
@@ -408,6 +496,18 @@ export function createHaploWebStage(container, options = {}) {
     }
   };
 
+  const handleContextLost = (e) => {
+    e.preventDefault();
+    state.contextLost = true;
+  };
+  const handleContextRestored = () => {
+    state.contextLost = false;
+    lastTime = performance.now();
+    applyFrame(0, 0.016);
+  };
+
+  renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
+  renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
   window.addEventListener('resize', handleResize);
 
   const handleVisibility = () => {
@@ -435,8 +535,11 @@ export function createHaploWebStage(container, options = {}) {
     dispose() {
       state.disposed = true;
       cancelAnimationFrame(animId);
+      clearTimeout(animId);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
+      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
       disposableGeometries.forEach((g) => g.dispose());
       disposableMaterials.forEach((m) => m.dispose());
       disposableTextures.forEach((t) => t.dispose());
