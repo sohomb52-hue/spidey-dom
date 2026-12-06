@@ -563,11 +563,13 @@ async function startServer() {
   const distPath = path.resolve(__dirname, 'dist');
   const indexPath = path.resolve(distPath, 'index.html');
   const hasDist = fs.existsSync(indexPath);
+  const isDevLifecycle =
+    process.env.npm_lifecycle_event === 'dev' || process.env.NODE_ENV === 'development';
 
-  // If built dist files exist (production build from Render), ALWAYS serve statically with zero Vite overhead!
-  if (hasDist) {
+  // In production (`npm start` / Render), serve static dist/ with zero Vite overhead.
+  // In development (`npm run dev`), always use Vite middleware so rebuilds never trigger ENOENT on dist/index.html.
+  if (hasDist && !isDevLifecycle) {
     console.log(`📦 Serving production static build from: ${distPath} (Memory Optimized)`);
-    // Serve static files with proper caching headers
     app.use(express.static(distPath, {
       maxAge: '1d',
       etag: true,
@@ -575,10 +577,13 @@ async function startServer() {
     }));
 
     app.get('*', (_req, res) => {
+      if (!fs.existsSync(indexPath)) {
+        return res.status(503).send('Build in progress. Please refresh in a moment.');
+      }
       res.sendFile(indexPath);
     });
   } else {
-    // Only in local development when dist is missing: dynamically import Vite to keep production heap small
+    // Development mode: dynamically import Vite so production heap stays minimal
     console.log('🚀 Development mode: Loading Vite middleware dynamically...');
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

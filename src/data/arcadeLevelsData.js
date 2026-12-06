@@ -3,89 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export interface WebSwingLevelConfig {
-  id: number;
-  name: string;
-  subtitle: string;
-  location: string;
-  targetDistance: number;
-  timeLimitSeconds?: number;
-  tokenTarget: number;
-  targetScore: number;
-  baseSpeed: number;
-  maxSpeed: number;
-  gravity: number;
-  gapMin: number;
-  gapMax: number;
-  buildingHeightMin: number;
-  buildingHeightMax: number;
-  obstacleFrequency: number;
-  allowedObstacles: ('drone' | 'pumpkin_bomb' | 'electric_tower' | 'falling_debris')[];
-  theme: 'day' | 'sunset' | 'night' | 'cyberpunk' | 'multiverse';
-  skyColors: [string, string, string];
-  buildingColors: string[];
-  ambientColor: string;
-  xpReward: number;
-  description: string;
-  unlockedByDefault?: boolean;
-}
-
-export interface SpiderSenseLevelConfig {
-  id: number;
-  name: string;
-  subtitle: string;
-  location: string;
-  threatCount: number;
-  baseReactionWindow: number; // in seconds
-  spawnIntervalMin: number;
-  spawnIntervalMax: number;
-  allowedThreatTypes: ('car' | 'debris' | 'projectile' | 'enemy' | 'electric' | 'web_trap' | 'laser')[];
-  multiThreatChance: number; // 0 to 1
-  targetScore: number;
-  perfectDodgeTarget: number;
-  xpReward: number;
-  bossWave?: {
-    name: string;
-    boss: 'Green Goblin' | 'Doc Ock' | 'Venom' | 'Electro';
-    threats: number;
-  };
-  description: string;
-  unlockedByDefault?: boolean;
-}
-
-export interface DailyChallengeMission {
-  dateKey: string;
-  title: string;
-  gameId: 'web_swing' | 'spider_sense_reaction';
-  objective: string;
-  condition: string;
-  targetValue: number;
-  targetUnit: string;
-  xpReward: number;
-  scoreBonus: number;
-  modifierText: string;
-  badgeName: string;
-}
-
-export interface WebThrowerLevelConfig {
-  id: number;
-  name: string;
-  subtitle: string;
-  location: string;
-  targetCount: number;
-  timeLimitSeconds: number;
-  targetScore: number;
-  accuracyTarget: number; // percentage e.g. 75
-  speedMultiplier: number;
-  allowedTargetTypes: ('goblin' | 'vulture' | 'docock' | 'mysterio' | 'drone' | 'bonus' | 'pumpkin_bomb')[];
-  theme: 'day' | 'sunset' | 'night' | 'cyberpunk' | 'multiverse';
-  skyColors: [string, string, string];
-  xpReward: number;
-  description: string;
-  unlockedByDefault?: boolean;
-}
-
-export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
+export const WEB_THROWER_LEVELS = [
   {
     id: 1,
     name: 'TARGET PRACTICE',
@@ -97,8 +15,8 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     accuracyTarget: 70,
     speedMultiplier: 1.0,
     allowedTargetTypes: ['vulture', 'drone', 'bonus'],
-    theme: 'day',
-    skyColors: ['#0369a1', '#0284c7', '#38bdf8'],
+    theme: 'night',
+    skyColors: ['#07070b', '#141728', '#ff3b2f'],
     xpReward: 150,
     description: 'Calibrate your web-thrower muzzle velocity and lead aiming across training drones and gliding targets.',
     unlockedByDefault: true,
@@ -115,7 +33,7 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     speedMultiplier: 1.3,
     allowedTargetTypes: ['vulture', 'drone', 'mysterio', 'bonus'],
     theme: 'sunset',
-    skyColors: ['#1e1b4b', '#b91c1c', '#f59e0b'],
+    skyColors: ['#090812', '#311022', '#ff3b2f'],
     xpReward: 250,
     description: 'Fast-moving Vulture flight arcs and evasive drones flying between high-rise glass towers.',
   },
@@ -131,7 +49,7 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     speedMultiplier: 1.6,
     allowedTargetTypes: ['goblin', 'pumpkin_bomb', 'drone', 'bonus'],
     theme: 'night',
-    skyColors: ['#090a10', '#17142b', '#2e1065'],
+    skyColors: ['#07070b', '#17142b', '#dc2626'],
     xpReward: 400,
     description: 'Green Goblin sweeps across the sky throwing interceptable pumpkin bombs that score massive combo points.',
   },
@@ -147,7 +65,7 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     speedMultiplier: 1.9,
     allowedTargetTypes: ['docock', 'drone', 'pumpkin_bomb', 'bonus'],
     theme: 'cyberpunk',
-    skyColors: ['#180b2a', '#701a75', '#06b6d4'],
+    skyColors: ['#0b0714', '#2a0c2e', '#ff3b2f'],
     xpReward: 600,
     description: 'Doc Ock tentacle targets strike with rapid lunges requiring quick parabolic web snaps.',
   },
@@ -163,7 +81,7 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     speedMultiplier: 2.2,
     allowedTargetTypes: ['mysterio', 'goblin', 'vulture', 'bonus'],
     theme: 'multiverse',
-    skyColors: ['#050814', '#1e1b4b', '#06b6d4'],
+    skyColors: ['#050814', '#1e1b4b', '#38bdf8'],
     xpReward: 900,
     description: 'Holographic illusion decoys test your ability to spot authentic targets with Spider-Sense lock-on.',
   },
@@ -179,13 +97,13 @@ export const WEB_THROWER_LEVELS: WebThrowerLevelConfig[] = [
     speedMultiplier: 2.6,
     allowedTargetTypes: ['goblin', 'vulture', 'docock', 'mysterio', 'drone', 'pumpkin_bomb', 'bonus'],
     theme: 'night',
-    skyColors: ['#180b2a', '#991b1b', '#facc15'],
+    skyColors: ['#07070b', '#450a0a', '#facc15'],
     xpReward: 1500,
     description: 'The ultimate sniper trial. Multi-wave boss barrage with relentless aerial threats and high-value golden coins.',
   },
 ];
 
-export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
+export const WEB_SWING_LEVELS = [
   {
     id: 1,
     name: 'FIRST SWING',
@@ -204,9 +122,9 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     obstacleFrequency: 0.08,
     allowedObstacles: ['drone'],
     theme: 'sunset',
-    skyColors: ['#1e1b4b', '#b91c1c', '#f59e0b'],
-    buildingColors: ['#1e1b2e', '#2a2238', '#181424'],
-    ambientColor: '#f97316',
+    skyColors: ['#09070e', '#3a0d16', '#ff3b2f'],
+    buildingColors: ['#141624', '#1b1d2e', '#10121d'],
+    ambientColor: '#ff3b2f',
     xpReward: 150,
     description: 'Learn the fundamentals of pendulum momentum, web release apex, and token collection across wide Queens rooftops.',
     unlockedByDefault: true,
@@ -228,9 +146,9 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     buildingHeightMax: 320,
     obstacleFrequency: 0.2,
     allowedObstacles: ['drone', 'falling_debris'],
-    theme: 'day',
-    skyColors: ['#0369a1', '#0284c7', '#38bdf8'],
-    buildingColors: ['#1e293b', '#334155', '#0f172a'],
+    theme: 'night',
+    skyColors: ['#070910', '#161b30', '#38bdf8'],
+    buildingColors: ['#141826', '#1e2436', '#0d101a'],
     ambientColor: '#38bdf8',
     xpReward: 250,
     description: 'Taller skyscrapers and wider alley gaps. Watch out for construction cranes and falling bricks!',
@@ -239,7 +157,7 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     id: 3,
     name: 'ROOFTOP RUSH',
     subtitle: 'FINANCIAL DISTRICT',
-    location: 'Wall Street & Spire Spires',
+    location: 'Wall Street Spires',
     targetDistance: 1100,
     timeLimitSeconds: 70,
     tokenTarget: 22,
@@ -254,9 +172,9 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     obstacleFrequency: 0.32,
     allowedObstacles: ['drone', 'pumpkin_bomb'],
     theme: 'night',
-    skyColors: ['#090a10', '#17142b', '#2e1065'],
+    skyColors: ['#07070b', '#17142b', '#dc2626'],
     buildingColors: ['#0f1016', '#1a1926', '#11121d'],
-    ambientColor: '#a855f7',
+    ambientColor: '#ff3b2f',
     xpReward: 400,
     description: 'Narrow skyscraper spires with Green Goblin pumpkin bomb gliders darting across the sky.',
   },
@@ -278,9 +196,9 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     obstacleFrequency: 0.42,
     allowedObstacles: ['drone', 'pumpkin_bomb', 'electric_tower', 'falling_debris'],
     theme: 'cyberpunk',
-    skyColors: ['#180b2a', '#701a75', '#06b6d4'],
-    buildingColors: ['#160c24', '#28113f', '#0c0615'],
-    ambientColor: '#f43f5e',
+    skyColors: ['#0d0717', '#3b0724', '#ff3b2f'],
+    buildingColors: ['#160c24', '#22112e', '#0c0615'],
+    ambientColor: '#ff3b2f',
     xpReward: 600,
     description: 'Neon billboards, buzzing high-voltage transformers, and heavy flying traffic require razor-sharp swing timing.',
   },
@@ -302,7 +220,7 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     obstacleFrequency: 0.55,
     allowedObstacles: ['drone', 'pumpkin_bomb', 'electric_tower', 'falling_debris'],
     theme: 'sunset',
-    skyColors: ['#31103f', '#991b1b', '#facc15'],
+    skyColors: ['#1a081f', '#7f1d1d', '#facc15'],
     buildingColors: ['#200d2b', '#2b1219', '#14081c'],
     ambientColor: '#eab308',
     xpReward: 900,
@@ -326,31 +244,30 @@ export const WEB_SWING_LEVELS: WebSwingLevelConfig[] = [
     obstacleFrequency: 0.7,
     allowedObstacles: ['drone', 'pumpkin_bomb', 'electric_tower', 'falling_debris'],
     theme: 'multiverse',
-    skyColors: ['#050814', '#1e1b4b', '#06b6d4'],
+    skyColors: ['#050814', '#1e1b4b', '#38bdf8'],
     buildingColors: ['#090d1f', '#19153a', '#060a17'],
-    ambientColor: '#06b6d4',
+    ambientColor: '#38bdf8',
     xpReward: 1500,
     description: 'The ultimate spider-master challenge. Dynamic glitch portals alter gravity and speed as you swing between dimensions.',
   },
 ];
 
-// 6 Handcrafted Spider-Sense Reflex Levels
-export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
+export const SPIDER_SENSE_LEVELS = [
   {
     id: 1,
     name: 'TINGLING',
     subtitle: 'BASIC REFLEX TRAINING',
-    location: 'Peter Parker\'s Queens Back-Alley',
+    location: "Peter Parker's Queens Back-Alley",
     threatCount: 10,
     baseReactionWindow: 1.25,
-    spawnIntervalMin: 1800,
-    spawnIntervalMax: 2400,
+    spawnIntervalMin: 1700,
+    spawnIntervalMax: 2300,
     allowedThreatTypes: ['car', 'debris'],
     multiThreatChance: 0.0,
     targetScore: 2000,
     perfectDodgeTarget: 4,
     xpReward: 150,
-    description: 'Calibrate your Spider-Sense with single-direction incoming hazards.',
+    description: 'Calibrate your Spider-Sense with single-direction incoming 3D hazards.',
     unlockedByDefault: true,
   },
   {
@@ -359,15 +276,15 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     subtitle: 'FOUR-WAY RADAR',
     location: 'Midtown Intersection Crosswalk',
     threatCount: 16,
-    baseReactionWindow: 0.95,
-    spawnIntervalMin: 1400,
-    spawnIntervalMax: 1900,
+    baseReactionWindow: 0.98,
+    spawnIntervalMin: 1350,
+    spawnIntervalMax: 1850,
     allowedThreatTypes: ['car', 'debris', 'projectile', 'electric'],
     multiThreatChance: 0.15,
     targetScore: 4500,
     perfectDodgeTarget: 8,
     xpReward: 250,
-    description: 'Hazards arrive from Left, Right, Above, and Below with faster approach vectors.',
+    description: 'Hazards arrive from Left, Right, Above, and Front with faster approach vectors.',
   },
   {
     id: 3,
@@ -375,9 +292,9 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     subtitle: 'PUMPKIN BOMB VOLLEY',
     location: 'Oscorp Chemical Laboratory Roof',
     threatCount: 22,
-    baseReactionWindow: 0.8,
+    baseReactionWindow: 0.84,
     spawnIntervalMin: 1100,
-    spawnIntervalMax: 1600,
+    spawnIntervalMax: 1550,
     allowedThreatTypes: ['projectile', 'enemy', 'web_trap', 'laser'],
     multiThreatChance: 0.28,
     targetScore: 7500,
@@ -391,7 +308,7 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     subtitle: 'SIMULTANEOUS STRIKES',
     location: 'Daily Bugle Printing Press',
     threatCount: 28,
-    baseReactionWindow: 0.68,
+    baseReactionWindow: 0.72,
     spawnIntervalMin: 900,
     spawnIntervalMax: 1300,
     allowedThreatTypes: ['car', 'debris', 'projectile', 'enemy', 'electric', 'web_trap'],
@@ -399,7 +316,7 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     targetScore: 11000,
     perfectDodgeTarget: 16,
     xpReward: 600,
-    description: 'Multiple simultaneous threats test your ability to chain dodges into massive score multipliers.',
+    description: 'Fast consecutive threats test your ability to chain dodges into massive score multipliers.',
   },
   {
     id: 5,
@@ -407,15 +324,15 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     subtitle: 'SUB-SECOND SURVIVAL',
     location: 'Times Square High-Voltage Grid',
     threatCount: 34,
-    baseReactionWindow: 0.54,
-    spawnIntervalMin: 750,
+    baseReactionWindow: 0.6,
+    spawnIntervalMin: 760,
     spawnIntervalMax: 1100,
     allowedThreatTypes: ['projectile', 'enemy', 'electric', 'laser', 'web_trap'],
     multiThreatChance: 0.6,
     targetScore: 16000,
     perfectDodgeTarget: 22,
     xpReward: 900,
-    description: 'Lightning-fast electric arcs and laser sweeps with reaction windows under half a second.',
+    description: 'Lightning-fast electric arcs and laser sweeps with tight sub-second reaction windows.',
   },
   {
     id: 6,
@@ -423,8 +340,8 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
     subtitle: 'SINISTER SIX CLIMAX',
     location: 'Rooftop Summit Climax',
     threatCount: 42,
-    baseReactionWindow: 0.42,
-    spawnIntervalMin: 600,
+    baseReactionWindow: 0.48,
+    spawnIntervalMin: 640,
     spawnIntervalMax: 950,
     allowedThreatTypes: ['car', 'debris', 'projectile', 'enemy', 'electric', 'web_trap', 'laser'],
     multiThreatChance: 0.75,
@@ -436,27 +353,23 @@ export const SPIDER_SENSE_LEVELS: SpiderSenseLevelConfig[] = [
       threats: 12,
     },
     xpReward: 1500,
-    description: 'The pinnacle of reflex mastery. Relentless multi-directional boss barrages that require active Spider-Sense slow-mo timing.',
+    description: 'The pinnacle of reflex mastery. Relentless multi-directional boss barrages that reward Spider-Sense slow-mo timing.',
   },
 ];
 
-export type ArcadeDifficulty = 'EASY' | 'NORMAL' | 'HARD' | 'SPIDER_SENSE';
-
-export const DIFFICULTY_MULTIPLIERS: Record<ArcadeDifficulty, { windowScale: number; speedScale: number; scoreMult: number; label: string }> = {
+export const DIFFICULTY_MULTIPLIERS = {
   EASY: { windowScale: 1.25, speedScale: 0.85, scoreMult: 1.0, label: 'EASY (1.0x)' },
   NORMAL: { windowScale: 1.0, speedScale: 1.0, scoreMult: 1.5, label: 'NORMAL (1.5x)' },
   HARD: { windowScale: 0.8, speedScale: 1.25, scoreMult: 2.2, label: 'HARD (2.2x)' },
   SPIDER_SENSE: { windowScale: 0.65, speedScale: 1.5, scoreMult: 3.5, label: 'SPIDER-SENSE (3.5x)' },
 };
 
-// Deterministic Daily Challenge Generator (Seed based on YYYY-MM-DD)
-export function getDailyChallenge(date = new Date()): DailyChallengeMission {
+export function getDailyChallenge(date = new Date()) {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, '0');
   const dd = String(date.getDate()).padStart(2, '0');
   const dateKey = `${yyyy}-${mm}-${dd}`;
 
-  // Simple deterministic integer hash
   let hash = 0;
   for (let i = 0; i < dateKey.length; i++) {
     hash = (hash << 5) - hash + dateKey.charCodeAt(i);
@@ -464,7 +377,7 @@ export function getDailyChallenge(date = new Date()): DailyChallengeMission {
   }
   const seed = Math.abs(hash);
 
-  const challenges: Omit<DailyChallengeMission, 'dateKey'>[] = [
+  const challenges = [
     {
       title: 'SKYLINE MARATHON',
       gameId: 'web_swing',

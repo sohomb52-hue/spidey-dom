@@ -52,7 +52,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
   streak
 }) => {
   const { userProfile } = useSpiderAuth();
-  const [skillProfile, setSkillProfile] = useState<PlayerSkillProfile>(DEFAULT_SKILL_PROFILE);
+  const [skillProfile, setSkillProfile] = useState<PlayerSkillProfile>(DEFAULT_SKILL_PROFILE as PlayerSkillProfile);
   const [showTelemetryModal, setShowTelemetryModal] = useState<boolean>(false);
   const [customModifier, setCustomModifier] = useState<string | null>(null);
   const [isRollingModifier, setIsRollingModifier] = useState<boolean>(false);
@@ -60,7 +60,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
   // Load latest AI Game Master profile
   useEffect(() => {
     loadGameMasterProfile(userProfile?.id).then((profile) => {
-      setSkillProfile(profile);
+      setSkillProfile(profile as PlayerSkillProfile);
     });
   }, [userProfile?.id]);
 

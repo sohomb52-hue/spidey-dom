@@ -13,7 +13,9 @@ import {
   Zap,
   ShieldCheck,
   BookOpen,
-  Gamepad2
+  Gamepad2,
+  Menu,
+  X
 } from 'lucide-react';
 import { playSound } from '../utils/audio';
 import { LikeButton } from './common/LikeButton';
@@ -34,6 +36,8 @@ interface HeroCoverProps {
   score?: number;
   streak?: number;
   triviaCleared?: number;
+  isAuthenticated?: boolean;
+  onOpenAuth?: () => void;
 }
 
 type BuilderModeId = 'web_swing' | 'spider_sense_reaction' | 'web_thrower' | 'trivia';
@@ -186,8 +190,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
   onOpenSpideyChat,
   score = 1200,
   streak = 3,
-  triviaCleared = 4
+  triviaCleared = 4,
+  isAuthenticated = false,
+  onOpenAuth
 }) => {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   // Interactive cursor lens refs (60fps GPU transform, disabled on touch or reduced-motion)
   const containerRef = useRef<HTMLDivElement | null>(null);
   const heroVisualRef = useRef<HTMLDivElement | null>(null);
@@ -411,12 +418,161 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
         />
       )}
 
+      {/* Clean 3-Zone Editorial Top Bar (Replaces Classic Comic Masthead & HUD on Home Landing) */}
+      <header className="sticky top-0 z-40 border-b border-[#F2EFE6]/15 bg-[#070707]/90 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+          <button
+            type="button"
+            onClick={() => {
+              playSound('click');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="gallop-display text-base sm:text-lg font-black uppercase tracking-tight text-[#F2EFE6] hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            SPIDER-VERSE
+          </button>
+
+          <nav
+            aria-label="Landing Navigation"
+            className="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#F2EFE6]/78"
+          >
+            <button
+              type="button"
+              onClick={() => goPage('arcade')}
+              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Arcade
+            </button>
+            <button
+              type="button"
+              onClick={() => goPage('canon')}
+              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Canon
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSound('thwip');
+                if (onSelectTriviaMode) onSelectTriviaMode('tf');
+                else goPage('trivia');
+              }}
+              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Trivia
+            </button>
+            <button
+              type="button"
+              onClick={() => goPage('vault')}
+              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Badges
+            </button>
+            {onOpenSpideyChat && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSound('thwip');
+                  onOpenSpideyChat();
+                }}
+                className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Ask Spidey
+              </button>
+            )}
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                playSound('thwip');
+                if (onOpenAuth) onOpenAuth();
+                else goPage(isAuthenticated ? 'profile' : 'auth');
+              }}
+              className="min-h-[40px] px-4 py-2 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] text-xs font-black uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {isAuthenticated ? 'Hero Dossier' : 'Sign In'}
+            </button>
+
+            <button
+              type="button"
+              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              className="md:hidden min-w-[44px] min-h-[44px] border border-[#F2EFE6]/25 flex items-center justify-center text-[#F2EFE6] cursor-pointer"
+            >
+              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileNavOpen && (
+          <div className="md:hidden border-t border-[#F2EFE6]/15 bg-[#0e0e12] px-4 py-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                goPage('arcade');
+              }}
+              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+            >
+              Arcade (8 Games)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                goPage('canon');
+              }}
+              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+            >
+              Canon Archives
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                if (onSelectTriviaMode) onSelectTriviaMode('tf');
+                else goPage('trivia');
+              }}
+              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+            >
+              Fact Attack
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                goPage('vault');
+              }}
+              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+            >
+              Badges Vault
+            </button>
+            {onOpenSpideyChat && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  playSound('thwip');
+                  onOpenSpideyChat();
+                }}
+                className="col-span-2 min-h-[44px] px-3 border border-[#FF3B2F]/50 text-left text-xs font-bold uppercase tracking-wider text-[#FF3B2F] cursor-pointer"
+              >
+                Ask Spidey AI Assistant
+              </button>
+            )}
+          </div>
+        )}
+      </header>
+
       {/* =========================================================================
           SECTION 1: RED RISO SPIDER-MAN HERO + GIANT OUTLINED WORDMARK + TELEMETRY HUD
          ========================================================================= */}
       <section
         aria-label="Spider-Verse Hero"
-        className="relative border-b border-[#F2EFE6]/15 pt-6 sm:pt-10 pb-12 sm:pb-16"
+        className="relative border-b border-[#F2EFE6]/15 pt-8 sm:pt-12 pb-12 sm:pb-16"
       >
         {/* Subtle Red Ambient Glow */}
         <div

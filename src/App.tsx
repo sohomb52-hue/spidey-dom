@@ -571,47 +571,57 @@ export default function App() {
     setModalOpen(true);
   };
 
+  if (showIntro) {
+    return <CinematicIntro onEnter={() => setShowIntro(false)} />;
+  }
+
+  const hideClassicHeaderAndHud = currentPage === 'cover';
+
   return (
     <ComicEnvironment25D
       header={
-        <PersistentNavBar
-          currentPage={currentPage}
-          onNavigatePage={navigateToPage}
-          onOpenAbout={() => setAboutOpen(true)}
-          onOpenContact={() => setContactOpen(true)}
-          onReplayIntro={() => setShowIntro(true)}
-          sfxEnabled={sfxEnabled}
-          onToggleSFX={handleToggleSFX}
-          onOpenBotGuide={() => {
-            playSound('click');
-            setTipDrawerOpen(true);
-          }}
-          onOpenSpideyChat={() => {
-            playSound('thwip');
-            setSpideyChatOpen(true);
-          }}
-        />
+        hideClassicHeaderAndHud ? undefined : (
+          <PersistentNavBar
+            currentPage={currentPage}
+            onNavigatePage={navigateToPage}
+            onOpenAbout={() => setAboutOpen(true)}
+            onOpenContact={() => setContactOpen(true)}
+            onReplayIntro={() => setShowIntro(true)}
+            sfxEnabled={sfxEnabled}
+            onToggleSFX={handleToggleSFX}
+            onOpenBotGuide={() => {
+              playSound('click');
+              setTipDrawerOpen(true);
+            }}
+            onOpenSpideyChat={() => {
+              playSound('thwip');
+              setSpideyChatOpen(true);
+            }}
+          />
+        )
       }
       hud={
-        <ComicHUD
-          score={score}
-          combo={combo}
-          triviaCleared={triviaCleared}
-          totalTrivia={50}
-          streak={streak}
-          latestPoints={latestPoints}
-          onTriggerSpiderSense={() => {
-            playSound('spider-sense');
-            setCombo((c) => Math.min(c + 1, 5));
-            registerScoreBurst(100);
-            setScore((s) => s + 100);
-            if (shootWebRef.current) {
-              const startX = window.innerWidth / 2;
-              const targetX = startX + (Math.random() - 0.5) * 260;
-              shootWebRef.current(startX, 60, targetX, 320);
-            }
-          }}
-        />
+        hideClassicHeaderAndHud ? undefined : (
+          <ComicHUD
+            score={score}
+            combo={combo}
+            triviaCleared={triviaCleared}
+            totalTrivia={50}
+            streak={streak}
+            latestPoints={latestPoints}
+            onTriggerSpiderSense={() => {
+              playSound('spider-sense');
+              setCombo((c) => Math.min(c + 1, 5));
+              registerScoreBurst(100);
+              setScore((s) => s + 100);
+              if (shootWebRef.current) {
+                const startX = window.innerWidth / 2;
+                const targetX = startX + (Math.random() - 0.5) * 260;
+                shootWebRef.current(startX, 60, targetX, 320);
+              }
+            }}
+          />
+        )
       }
       footer={<CompactCreatorFooter />}
     >
@@ -645,6 +655,8 @@ export default function App() {
             score={score}
             streak={streak}
             triviaCleared={triviaCleared}
+            isAuthenticated={Boolean(user)}
+            onOpenAuth={() => navigateToPage(user ? 'profile' : 'auth')}
           />
         )}
 
@@ -660,7 +672,10 @@ export default function App() {
 
         {/* PAGE 3: WEB THROWER 3D GAME */}
         {currentPage === 'web_thrower' && (
-          <WebThrowerGame onBackToArcade={() => navigateToPage('arcade')} />
+          <WebThrowerGame
+            onBackToArcade={() => navigateToPage('arcade')}
+            onAddScore={handleAddScore}
+          />
         )}
 
         {/* PAGE 4: IDENTIFY SPIDER-MAN CHARACTERS GAME */}
@@ -794,11 +809,6 @@ export default function App() {
           gameTitle={transitionGame.title}
           onComplete={handleTransitionComplete}
         />
-      )}
-
-      {/* Cinematic Intro (Section 4) */}
-      {showIntro && (
-        <CinematicIntro onEnter={() => setShowIntro(false)} />
       )}
 
       {/* Issue Complete Comic Finale Modal (Section 11) */}

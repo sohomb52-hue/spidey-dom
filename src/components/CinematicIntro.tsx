@@ -3,257 +3,780 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { playSound } from '../utils/audio';
-import { Sparkles, Radio, ArrowRight } from 'lucide-react';
 
 interface CinematicIntroProps {
   onEnter: () => void;
 }
 
-export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onEnter }) => {
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [webShot, setWebShot] = useState(false);
-  const [panelStep, setPanelStep] = useState<number>(1);
+interface NormalizedTarget {
+  nx: number;
+  ny: number;
+  tone: 'red' | 'crimson' | 'bone';
+}
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  sx: number;
+  sy: number;
+  tx: number;
+  ty: number;
+  nx: number;
+  ny: number;
+  size: number;
+  alpha: number;
+  phase: number;
+  driftSpeed: number;
+  color: string;
+  isAmbient: boolean;
+}
+
+interface Shockwave {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  alpha: number;
+}
+
+const COLORS = {
+  bg: '#070707',
+  red: '#FF3B2F',
+  crimson: '#dc2626',
+  bone: '#F2EFE6'
+} as const;
+
+/**
+ * Samples an iconic Spider-Man chest insignia silhouette onto an offscreen canvas
+ * and returns normalized [-1, 1] particle target points centered at (0, 0).
+ */
+function sampleSpiderEmblemTargets(maxPoints: number): NormalizedTarget[] {
+  if (typeof document === 'undefined') return [];
+
+  const size = 340;
+  const offscreen = document.createElement('canvas');
+  offscreen.width = size;
+  offscreen.height = size;
+  const ctx = offscreen.getContext('2d');
+  if (!ctx) return [];
+
+  ctx.clearRect(0, 0, size, size);
+  ctx.save();
+  ctx.translate(size / 2, size / 2);
+
+  // Subtle outer arc accents framing the giant Spider emblem
+  ctx.strokeStyle = COLORS.bone;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0, 0, 148, -Math.PI * 0.84, -Math.PI * 0.16);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, 148, Math.PI * 0.16, Math.PI * 0.84);
+  ctx.stroke();
+
+  // Sharp iconic Spider-Man chest spider silhouette
+  ctx.fillStyle = COLORS.red;
+  ctx.strokeStyle = COLORS.red;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Head / Cephalothorax
+  ctx.beginPath();
+  ctx.moveTo(0, -48);
+  ctx.bezierCurveTo(14, -44, 17, -26, 13, -12);
+  ctx.lineTo(0, -4);
+  ctx.lineTo(-13, -12);
+  ctx.bezierCurveTo(-17, -26, -14, -44, 0, -48);
+  ctx.closePath();
+  ctx.fill();
+
+  // Mandibles / Front Fang Tip
+  ctx.beginPath();
+  ctx.moveTo(-6, -45);
+  ctx.lineTo(-12, -58);
+  ctx.lineTo(-2, -48);
+  ctx.moveTo(6, -45);
+  ctx.lineTo(12, -58);
+  ctx.lineTo(2, -48);
+  ctx.fill();
+
+  // Sharp Pointed Abdomen
+  ctx.beginPath();
+  ctx.moveTo(0, -6);
+  ctx.bezierCurveTo(22, 4, 24, 34, 0, 74);
+  ctx.bezierCurveTo(-24, 34, -22, 4, 0, -6);
+  ctx.closePath();
+  ctx.fill();
+
+  // Helper to draw mirrored spider legs cleanly
+  const drawLegPair = (points: [number, number][], width: number) => {
+    for (const sign of [-1, 1]) {
+      ctx.beginPath();
+      ctx.lineWidth = width;
+      points.forEach(([px, py], i) => {
+        if (i === 0) ctx.moveTo(px * sign, py);
+        else ctx.lineTo(px * sign, py);
+      });
+      ctx.stroke();
+    }
+  };
+
+  // Leg 1 (Top high-reaching angular legs)
+  drawLegPair(
+    [
+      [11, -24],
+      [42, -54],
+      [62, -106],
+      [50, -124]
+    ],
+    9
+  );
+
+  // Leg 2 (Upper sweep)
+  drawLegPair(
+    [
+      [14, -14],
+      [64, -38],
+      [96, -82],
+      [108, -112]
+    ],
+    9.5
+  );
+
+  // Leg 3 (Lower sweep)
+  drawLegPair(
+    [
+      [14, 0],
+      [68, 12],
+      [104, 58],
+      [102, 102]
+    ],
+    9.5
+  );
+
+  // Leg 4 (Bottom trailing angular legs)
+  drawLegPair(
+    [
+      [10, 12],
+      [44, 42],
+      [66, 98],
+      [48, 126]
+    ],
+    9
+  );
+
+  ctx.restore();
+
+  const imgData = ctx.getImageData(0, 0, size, size).data;
+  const raw: NormalizedTarget[] = [];
+
+  // Step 3px grid for crisp high-resolution particle coverage across the 75vh emblem
+  const step = 3;
+  for (let y = 0; y < size; y += step) {
+    for (let x = 0; x < size; x += step) {
+      const idx = (y * size + x) * 4;
+      const alpha = imgData[idx + 3];
+      if (alpha > 110) {
+        const nx = (x - size / 2) / (size / 2);
+        const ny = (y - size / 2) / (size / 2);
+        const r = imgData[idx];
+        const g = imgData[idx + 1];
+        const tone: NormalizedTarget['tone'] =
+          g > 180 ? 'bone' : (x + y) % 3 === 0 ? 'crimson' : 'red';
+        if (r > 50) {
+          raw.push({ nx, ny, tone });
+        }
+      }
+    }
+  }
+
+  if (raw.length <= maxPoints) return raw;
+
+  const sampled: NormalizedTarget[] = [];
+  const stride = raw.length / maxPoints;
+  for (let i = 0; i < maxPoints; i++) {
+    sampled.push(raw[Math.floor(i * stride)]);
+  }
+  return sampled;
+}
+
+export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onEnter }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const particlesRef = useRef<Particle[]>([]);
+  const shockwavesRef = useRef<Shockwave[]>([]);
+
+  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
+    x: -9999,
+    y: -9999,
+    active: false
+  });
+  const assemblyRef = useRef<number>(0);
+  const lockedRef = useRef<boolean>(false);
+  const exitingRef = useRef<boolean>(false);
+  const emblemCenterRef = useRef<{ cx: number; cy: number; radius: number }>({
+    cx: 0,
+    cy: 0,
+    radius: 360
+  });
+
+  const [convergencePct, setConvergencePct] = useState<number>(0);
+  const [particleCount, setParticleCount] = useState<number>(0);
+  const [isAssembled, setIsAssembled] = useState<boolean>(false);
+  const [isExiting, setIsExiting] = useState<boolean>(false);
+
+  // Lock background scroll while opening curtain is active
   useEffect(() => {
     document.body.classList.add('modal-open');
     return () => document.body.classList.remove('modal-open');
   }, []);
 
-  // Vertical storytelling beats:
-  // Step 1: CALM (City skyline under moonlight)
-  // Step 2: SPIDER-MAN ARRIVES (Swinging in, perching with sound effect)
-  // Step 3: SPIDER-SENSE TENSION & CHALLENGE REVEAL
-  useEffect(() => {
-    const t1 = setTimeout(() => {
-      setPanelStep(2);
-      playSound('thwip');
-    }, 450);
+  const triggerExit = useCallback(() => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
+    setIsExiting(true);
 
-    const t2 = setTimeout(() => {
-      setPanelStep(3);
-      playSound('spider-sense');
-    }, 1100);
+    try {
+      playSound('thwip');
+    } catch {
+      // Ignore audio autoplay blocks
+    }
+
+    const { cx, cy } = emblemCenterRef.current;
+    for (const p of particlesRef.current) {
+      const dx = p.x - cx;
+      const dy = p.y - cy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const burstSpeed = 14 + Math.random() * 20;
+      p.vx = (dx / dist) * burstSpeed + (Math.random() - 0.5) * 8;
+      p.vy = (dy / dist) * burstSpeed + (Math.random() - 0.5) * 8;
+    }
+
+    setTimeout(() => {
+      onEnter();
+    }, 520);
+  }, [onEnter]);
+
+  const handleToggleAssemble = () => {
+    if (exitingRef.current) return;
+    if (lockedRef.current || assemblyRef.current > 0.92) {
+      try {
+        playSound('click');
+      } catch {
+        // Ignore audio blocks
+      }
+      lockedRef.current = false;
+      assemblyRef.current = 0;
+      setIsAssembled(false);
+      setConvergencePct(0);
+      const { cx, cy } = emblemCenterRef.current;
+      for (const p of particlesRef.current) {
+        const angle = Math.atan2(p.y - cy, p.x - cx) + (Math.random() - 0.5) * 0.9;
+        const speed = 5 + Math.random() * 11;
+        p.vx += Math.cos(angle) * speed;
+        p.vy += Math.sin(angle) * speed;
+      }
+    } else {
+      try {
+        playSound('spider-sense');
+      } catch {
+        // Ignore audio blocks
+      }
+      assemblyRef.current = 1;
+      lockedRef.current = true;
+      setIsAssembled(true);
+      setConvergencePct(100);
+      const { cx, cy, radius } = emblemCenterRef.current;
+      shockwavesRef.current.push({
+        x: cx,
+        y: cy,
+        radius: 16,
+        maxRadius: radius * 1.35,
+        alpha: 0.9
+      });
+    }
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onEnter();
+      } else if (e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') {
+        triggerExit();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onEnter, triggerExit]);
+
+  // Main HiDPI Particle Engine (75% Viewport-Height Giant Spider Emblem + Fullscreen Particle Scatter)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      assemblyRef.current = 1;
+      lockedRef.current = true;
+      setConvergencePct(100);
+      setIsAssembled(true);
+    }
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const calcEmblemGeometry = (vw: number, vh: number) => {
+      // Spider legs span ~1.47 * radius vertically and ~1.27 * radius horizontally
+      // Target: Spider emblem spans 75% of screen height, softly bounded on narrow mobile widths
+      const radiusByHeight = (vh * 0.75) / 1.47;
+      const radiusByWidth = (vw * 0.9) / 1.27;
+      const radius = Math.min(radiusByHeight, radiusByWidth);
+      const cx = vw / 2;
+      const cy = vh * 0.48;
+      return { cx, cy, radius };
+    };
+
+    const computeLayout = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const { cx, cy, radius } = calcEmblemGeometry(width, height);
+      emblemCenterRef.current = { cx, cy, radius };
+
+      for (const p of particlesRef.current) {
+        if (!p.isAmbient) {
+          p.tx = cx + p.nx * radius;
+          p.ty = cy + p.ny * radius;
+        } else {
+          // Ambient field spans edge-to-edge across the entire screen
+          p.tx = p.nx * width;
+          p.ty = p.ny * height;
+        }
+      }
+    };
+
+    const initParticles = () => {
+      const isCompact = window.innerWidth < 640;
+      const targetBudget = isCompact ? 960 : 1720;
+      const ambientBudget = isCompact ? 160 : 340;
+      const targets = sampleSpiderEmblemTargets(targetBudget);
+
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const { cx, cy, radius } = calcEmblemGeometry(width, height);
+      emblemCenterRef.current = { cx, cy, radius };
+
+      const pool: Particle[] = [];
+
+      for (const t of targets) {
+        const sx = Math.random() * width;
+        const sy = Math.random() * height;
+        const tx = cx + t.nx * radius;
+        const ty = cy + t.ny * radius;
+        const color =
+          t.tone === 'bone' ? COLORS.bone : t.tone === 'crimson' ? COLORS.crimson : COLORS.red;
+
+        pool.push({
+          x: reducedMotion ? tx : sx,
+          y: reducedMotion ? ty : sy,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1,
+          sx,
+          sy,
+          tx,
+          ty,
+          nx: t.nx,
+          ny: t.ny,
+          size: t.tone === 'bone' ? 2.1 : 2.5 + Math.random() * 1.1,
+          alpha: t.tone === 'bone' ? 0.8 : 0.94,
+          phase: Math.random() * Math.PI * 2,
+          driftSpeed: 0.4 + Math.random() * 0.85,
+          color,
+          isAmbient: false
+        });
+      }
+
+      // Full-screen background scatter particles spanning edge-to-edge across 100vw x 100vh
+      for (let i = 0; i < ambientBudget; i++) {
+        const nx = Math.random();
+        const ny = Math.random();
+        const sx = nx * width;
+        const sy = ny * height;
+
+        pool.push({
+          x: sx,
+          y: sy,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: (Math.random() - 0.5) * 0.65,
+          sx,
+          sy,
+          tx: sx,
+          ty: sy,
+          nx,
+          ny,
+          size: 1.4 + Math.random() * 1.6,
+          alpha: 0.28 + Math.random() * 0.36,
+          phase: Math.random() * Math.PI * 2,
+          driftSpeed: 0.25 + Math.random() * 0.6,
+          color: i % 2 === 0 ? COLORS.red : COLORS.bone,
+          isAmbient: true
+        });
+      }
+
+      particlesRef.current = pool;
+      setParticleCount(pool.length);
+    };
+
+    initParticles();
+    computeLayout();
+
+    let lastPointerX: number | null = null;
+    let lastPointerY: number | null = null;
+    let lastUiSync = 0;
+    let rafId = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (exitingRef.current) return;
+      pointerRef.current.x = e.clientX;
+      pointerRef.current.y = e.clientY;
+      pointerRef.current.active = true;
+
+      if (lastPointerX !== null && lastPointerY !== null && !lockedRef.current) {
+        const dist = Math.hypot(e.clientX - lastPointerX, e.clientY - lastPointerY);
+        const boost = Math.min(0.065, dist * 0.0006);
+        assemblyRef.current = Math.min(1, assemblyRef.current + boost);
+        if (assemblyRef.current >= 0.96) {
+          assemblyRef.current = 1;
+          lockedRef.current = true;
+          setIsAssembled(true);
+          setConvergencePct(100);
+          try {
+            playSound('spider-sense');
+          } catch {
+            // Ignore audio restrictions
+          }
+        }
+      }
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    };
+
+    const handlePointerLeave = () => {
+      pointerRef.current.active = false;
+      lastPointerX = null;
+      lastPointerY = null;
+    };
+
+    const handleCanvasPointerDown = (e: PointerEvent) => {
+      if (exitingRef.current) return;
+      const x = e.clientX;
+      const y = e.clientY;
+      pointerRef.current.x = x;
+      pointerRef.current.y = y;
+      pointerRef.current.active = true;
+
+      try {
+        playSound('click');
+      } catch {
+        // Ignore audio restrictions
+      }
+
+      shockwavesRef.current.push({
+        x,
+        y,
+        radius: 8,
+        maxRadius: 240,
+        alpha: 0.85
+      });
+
+      if (!lockedRef.current) {
+        assemblyRef.current = Math.min(1, assemblyRef.current + 0.24);
+        if (assemblyRef.current >= 0.96) {
+          assemblyRef.current = 1;
+          lockedRef.current = true;
+          setIsAssembled(true);
+          setConvergencePct(100);
+        }
+      }
+
+      for (const p of particlesRef.current) {
+        const dx = p.x - x;
+        const dy = p.y - y;
+        const d = Math.hypot(dx, dy);
+        if (d < 220 && d > 1) {
+          const push = ((220 - d) / 220) * 7.5;
+          p.vx += (dx / d) * push;
+          p.vy += (dy / d) * push;
+        }
+      }
+    };
+
+    window.addEventListener('resize', computeLayout);
+    canvas.addEventListener('pointermove', handlePointerMove, { passive: true });
+    canvas.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+    canvas.addEventListener('pointerdown', handleCanvasPointerDown, { passive: true });
+
+    const renderFrame = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
+
+      ctx.fillStyle = COLORS.bg;
+      ctx.fillRect(0, 0, width, height);
+
+      const { cx, cy, radius } = emblemCenterRef.current;
+
+      // Full-screen crimson ambient radial gradient scaled to giant 75% emblem
+      const grad = ctx.createRadialGradient(cx, cy, radius * 0.12, cx, cy, Math.max(width, height) * 0.72);
+      grad.addColorStop(0, `rgba(220, 38, 38, ${0.12 + assemblyRef.current * 0.18})`);
+      grad.addColorStop(0.5, 'rgba(130, 12, 20, 0.08)');
+      grad.addColorStop(1, 'rgba(7, 7, 7, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      const progress = assemblyRef.current;
+      const px = pointerRef.current.x;
+      const py = pointerRef.current.y;
+      const pActive = pointerRef.current.active;
+      const timeSec = now * 0.001;
+
+      const particles = particlesRef.current;
+      const cursorNearby: Particle[] = [];
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (!reducedMotion) {
+          if (exitingRef.current) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.alpha = Math.max(0, p.alpha - 0.025);
+          } else if (p.isAmbient) {
+            // Wide drifting ambient particle background spanning the entire viewport
+            const targetX = p.tx + Math.cos(timeSec * p.driftSpeed + p.phase) * 42;
+            const targetY = p.ty + Math.sin(timeSec * p.driftSpeed + p.phase) * 42;
+            p.vx = p.vx * 0.94 + (targetX - p.x) * 0.008;
+            p.vy = p.vy * 0.94 + (targetY - p.y) * 0.008;
+
+            if (pActive) {
+              const dx = p.x - px;
+              const dy = p.y - py;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < 150 * 150 && distSq > 1) {
+                const dist = Math.sqrt(distSq);
+                const push = (1 - dist / 150) * 1.4;
+                p.vx += (dx / dist) * push;
+                p.vy += (dy / dist) * push;
+              }
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+          } else {
+            // Core giant emblem particles: sweep across entire screen when scattered, converge tightly to 75vh emblem
+            const scatterDriftX = p.sx + Math.cos(timeSec * p.driftSpeed + p.phase) * 48;
+            const scatterDriftY = p.sy + Math.sin(timeSec * p.driftSpeed + p.phase) * 48;
+
+            const destX = scatterDriftX + (p.tx - scatterDriftX) * progress;
+            const destY = scatterDriftY + (p.ty - scatterDriftY) * progress;
+
+            const spring = 0.036 + progress * 0.115;
+            p.vx = p.vx * 0.8 + (destX - p.x) * spring;
+            p.vy = p.vy * 0.8 + (destY - p.y) * spring;
+
+            if (pActive) {
+              const dx = p.x - px;
+              const dy = p.y - py;
+              const distSq = dx * dx + dy * dy;
+              const interactRadius = 135;
+              if (distSq < interactRadius * interactRadius && distSq > 1) {
+                const dist = Math.sqrt(distSq);
+                const factor = (1 - dist / interactRadius) * 2.4;
+                p.vx += (dx / dist) * factor - (dy / dist) * factor * 0.45;
+                p.vy += (dy / dist) * factor + (dx / dist) * factor * 0.45;
+                if (cursorNearby.length < 28 && dist < 110) {
+                  cursorNearby.push(p);
+                }
+              }
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+          }
+        }
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      }
+
+      if (pActive && !exitingRef.current && cursorNearby.length > 1) {
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < cursorNearby.length; i++) {
+          const a = cursorNearby[i];
+          ctx.strokeStyle = 'rgba(255, 59, 47, 0.24)';
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(a.x, a.y);
+          ctx.stroke();
+        }
+      }
+
+      const waves = shockwavesRef.current;
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const w = waves[i];
+        w.radius += (w.maxRadius - w.radius) * 0.14;
+        w.alpha -= 0.032;
+        if (w.alpha <= 0) {
+          waves.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = w.alpha;
+        ctx.strokeStyle = COLORS.red;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1;
+
+      if (!reducedMotion && now - lastUiSync > 100 && !exitingRef.current) {
+        lastUiSync = now;
+        const pct = Math.round(assemblyRef.current * 100);
+        setConvergencePct((prev) => (prev !== pct ? pct : prev));
+      }
+
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    if (reducedMotion) {
+      renderFrame(performance.now());
+    } else {
+      rafId = requestAnimationFrame(renderFrame);
+    }
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', computeLayout);
+      canvas.removeEventListener('pointermove', handlePointerMove);
+      canvas.removeEventListener('pointerleave', handlePointerLeave);
+      canvas.removeEventListener('pointerdown', handleCanvasPointerDown);
     };
   }, []);
 
-  const handleEnter = () => {
-    if (isTransitioning) return;
-    playSound('thwip');
-    setWebShot(true);
-    setIsTransitioning(true);
-
-    // Zoom and comic panel transition sequence (punchy 600ms)
-    setTimeout(() => {
-      onEnter();
-    }, 600);
-  };
-
   return (
     <aside
-      aria-label="Spider-Verse Cinematic Intro"
-      className={`fixed inset-0 z-50 bg-[#07080e] flex items-center justify-center p-3 sm:p-6 overflow-y-auto transition-all duration-700 ${
-        isTransitioning
-          ? 'scale-110 opacity-0 pointer-events-none filter blur-sm'
-          : 'scale-100 opacity-100'
+      aria-label="Spider-Verse Particle Scatter Opening Page"
+      className={`fixed inset-0 z-[9999] bg-[#070707] text-[#F2EFE6] overflow-hidden select-none transition-opacity duration-500 ${
+        isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* ATMOSPHERIC BACKGROUND: Gotham-to-Queens Midnight Sky with Ambient Glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#06070d] via-[#0d1222] to-[#1a0808]" />
+      {/* Full-Viewport Interactive Particle Canvas */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full block cursor-crosshair touch-none"
+      />
 
-      {/* Spider-Man Spotlight Flares */}
-      <div className="absolute top-10 left-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-[#dc2626]/25 rounded-full blur-3xl pointer-events-none animate-pulse" />
-      <div className="absolute bottom-10 right-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-[#006398]/25 rounded-full blur-3xl pointer-events-none" />
+      {/* Minimal Top Bar */}
+      <header className="relative z-20 w-full border-b border-[#F2EFE6]/15 bg-[#070707]/55 backdrop-blur-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <span className="gallop-display text-sm sm:text-base font-black uppercase tracking-tight text-[#F2EFE6] whitespace-nowrap shrink-0">
+            SPIDER-VERSE
+          </span>
 
-      {/* Halftone & Speed lines textures */}
-      <div className="comic-halftone absolute inset-0 opacity-20 pointer-events-none" />
-      <div className="comic-speed-lines-dark absolute inset-0 opacity-25 pointer-events-none" />
+          <div
+            aria-live="polite"
+            className="hidden sm:flex items-center gap-6 gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/75"
+          >
+            <span>
+              EMBLEM WEAVE:{' '}
+              <strong className={isAssembled ? 'text-[#FF3B2F]' : 'text-[#F2EFE6]'}>
+                {convergencePct}%
+              </strong>
+            </span>
+            <span>
+              PARTICLES: <strong className="text-[#F2EFE6]">{particleCount}</strong>
+            </span>
+          </div>
 
-      {/* Web Pull Effect across screen during transition */}
-      {webShot && (
-        <div className="absolute inset-0 z-50 pointer-events-none flex items-center justify-center">
-          <div className="w-full h-3 bg-white blur-xs shadow-[0_0_30px_#ffffff] rotate-12 animate-ping" />
-          <div className="w-full h-3 bg-white blur-xs shadow-[0_0_30px_#dc2626] -rotate-12 animate-ping" />
-          <div className="absolute text-5xl sm:text-7xl font-comic font-black text-white bg-[#dc2626] px-8 py-3 border-4 border-white ink-shadow-xl rotate-3 animate-impact-pop">
-            THWIP!!
+          <button
+            type="button"
+            onClick={onEnter}
+            className="min-h-[44px] px-4 py-2 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] text-[#F2EFE6] hover:text-[#FF3B2F] gallop-display text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            Skip Intro →
+          </button>
+        </div>
+      </header>
+
+      {/* Bottom Editorial Lockup */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#070707] via-[#070707]/82 to-transparent pt-12 pb-5 sm:pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-2 max-w-2xl">
+            <div className="gallop-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#FF3B2F]">
+              {isAssembled
+                ? 'EARTH-616 INSIGNIA LOCKED · READY TO LAUNCH'
+                : 'INTERACTIVE PARTICLE FIELD · MOVE CURSOR OR TAP TO WEAVE'}
+            </div>
+
+            <h1 className="gallop-display font-black uppercase tracking-[-0.03em] leading-[0.95] text-[clamp(1.9rem,4.8vw,3.75rem)] text-[#F2EFE6] text-balance">
+              SPIDER-VERSE: <span className="text-[#FF3B2F]">FACT ATTACK.</span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#F2EFE6]/78 max-w-xl leading-relaxed">
+              Sweep across the obsidian void to pull scattered particles into the giant Spider emblem, or enter straight into Issue #1.
+            </p>
+          </div>
+
+          <div className="pointer-events-auto flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleAssemble}
+              className="min-h-[48px] px-5 py-3 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] bg-[#0e0e12]/90 text-[#F2EFE6] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {isAssembled ? (
+                <>
+                  <RotateCcw className="w-4 h-4 text-[#FF3B2F]" />
+                  Scatter Particles
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 text-[#FF3B2F]" />
+                  Lock Emblem ({convergencePct}%)
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={triggerExit}
+              disabled={isExiting}
+              className="min-h-[48px] px-7 py-3 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2.5 border border-[#FF3B2F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Enter Spider-Verse
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
-      )}
-
-      {/* VERTICAL STORYTELLING COMIC PAGE CONTAINER */}
-      <div className="relative z-20 max-w-2xl w-full my-auto flex flex-col gap-3 sm:gap-4">
-        {/* PANEL 1 (TOP): "THE CITY NEVER SLEEPS..." (Atmospheric & Calm) */}
-        <section
-          aria-label="Panel 1: Manhattan Skyline"
-          className="border-3 sm:border-4 border-[#1b1b20] bg-[#111422] p-3 sm:p-4 ink-shadow-md relative overflow-hidden -rotate-0.5"
-        >
-          <div className="absolute top-0 left-0 bg-[#f9bd22] border-b-2 border-r-2 border-[#1b1b20] px-2.5 py-0.5 z-10 ink-shadow-sm">
-            <span className="font-comic text-[10px] sm:text-[11px] font-black text-[#1b1b20] uppercase tracking-wider">
-              NEW YORK CITY. 02:14 AM.
-            </span>
-          </div>
-
-          <div className="h-20 sm:h-24 relative flex items-end justify-between px-2 pt-6">
-            <p className="font-comic text-xs sm:text-sm font-black text-white/90 uppercase tracking-wide max-w-sm drop-shadow-[1px_1px_0_#1b1b20] z-10 leading-tight">
-              "A cold autumn wind sweeps across the rooftops of Manhattan. But the city is never truly at rest..."
-            </p>
-
-            {/* Skyline Silhouette */}
-            <svg
-              className="absolute right-0 bottom-0 h-18 sm:h-22 w-64 pointer-events-none opacity-80"
-              viewBox="0 0 240 80"
-              fill="none"
-            >
-              <rect x="10" y="20" width="30" height="60" fill="#0c0e18" />
-              <rect x="45" y="35" width="25" height="45" fill="#07080f" />
-              <rect x="75" y="10" width="40" height="70" fill="#151a2d" />
-              <polygon points="95,0 90,10 100,10" fill="#dc2626" />
-              <circle cx="95" cy="20" r="1.5" fill="#ffd54f" />
-              <circle cx="85" cy="35" r="1.2" fill="#ffffff" />
-              <circle cx="105" cy="45" r="1.2" fill="#ffd54f" />
-              <rect x="120" y="25" width="35" height="55" fill="#0c0e18" />
-              <rect x="160" y="15" width="45" height="65" fill="#151a2d" />
-              <rect x="210" y="30" width="28" height="50" fill="#07080f" />
-            </svg>
-          </div>
-        </section>
-
-        {/* PANEL 2 (CENTER): SPIDER-MAN ARRIVES! (Action, Arrival & Spider-Sense Tension) */}
-        <section
-          aria-label="Panel 2: Spider-Man Arrives"
-          className={`border-4 sm:border-5 border-[#1b1b20] bg-[#fffbf0] text-[#1b1b20] p-4 sm:p-6 ink-shadow-red-lg relative overflow-hidden transition-all duration-500 ${
-            panelStep >= 2 ? 'opacity-100 translate-y-0 rotate-0.5' : 'opacity-40 translate-y-3'
-          }`}
-        >
-          {/* Halftone Dotting */}
-          <div className="comic-dots-red absolute inset-0 opacity-15 pointer-events-none" />
-
-          {/* Action Callout & Sound Effect */}
-          <div className="flex items-center justify-between border-b-3 border-[#1b1b20] pb-2 mb-3">
-            <div className="bg-[#dc2626] text-white border-2 border-[#1b1b20] px-2.5 py-0.5 ink-shadow-sm -rotate-1">
-              <span className="font-comic text-[11px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-                <Radio className="w-3 h-3 text-[#f9bd22] animate-spin" />
-                SPIDER-MAN ARRIVES!
-              </span>
-            </div>
-            <span className="bg-[#f9bd22] text-[#1b1b20] font-comic text-[10px] sm:text-[11px] font-black px-2 py-0.5 border border-[#1b1b20] uppercase">
-              EARTH-616 CANON
-            </span>
-          </div>
-
-          {/* Main Visual: Spider-Man Crouching on Ledge with Web & Speech Bubble */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            {/* Spider-Man Character Artwork with radiating Spider-Sense */}
-            <div className="sm:col-span-5 flex flex-col items-center justify-center relative py-1">
-              {/* Spider-Sense Radiating Waves */}
-              {panelStep >= 3 && (
-                <div className="absolute -top-3 w-32 flex justify-between px-2 spidey-tingle-anim">
-                  <span className="text-[#f9bd22] font-black text-sm">⚡</span>
-                  <span className="text-[#dc2626] font-black text-base">⚡</span>
-                  <span className="text-[#f9bd22] font-black text-sm">⚡</span>
-                </div>
-              )}
-
-              {/* Spider-Man Illustrated Crouch Asset */}
-              <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white border-3 border-[#1b1b20] rounded-sm p-2 flex items-center justify-center ink-shadow-sm relative rotate-1">
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  {/* Mask Head */}
-                  <ellipse cx="50" cy="46" rx="34" ry="38" fill="#dc2626" stroke="#1b1b20" strokeWidth="4" />
-                  {/* Mask Web Lines */}
-                  <path d="M50 8 L50 84 M16 46 L84 46 M26 22 L74 70 M26 70 L74 22" stroke="#1b1b20" strokeWidth="2.5" />
-                  <ellipse cx="50" cy="46" rx="18" ry="20" stroke="#1b1b20" strokeWidth="2" fill="none" />
-                  {/* Big Comic Eyes */}
-                  <path d="M30 38 C36 34 44 42 42 50 C36 52 28 46 30 38 Z" fill="#ffffff" stroke="#1b1b20" strokeWidth="4" />
-                  <path d="M70 38 C64 34 56 42 58 50 C64 52 72 46 70 38 Z" fill="#ffffff" stroke="#1b1b20" strokeWidth="4" />
-                </svg>
-
-                {/* Sound effect badge */}
-                <div className="absolute -bottom-2 -right-3 bg-[#dc2626] text-white border-2 border-[#1b1b20] font-comic font-black text-[10px] px-2 py-0.5 rotate-6 ink-shadow-sm">
-                  THWIP!
-                </div>
-              </div>
-            </div>
-
-            {/* Spidey's Speech Bubble (Dialogue) */}
-            <div className="sm:col-span-7 bg-white border-3 border-[#1b1b20] p-3 sm:p-4 bubble-left depth-shadow-comic relative -rotate-0.5">
-              <span className="bg-[#1b1b20] text-[#f9bd22] text-[9px] font-comic font-black px-1.5 py-0.5 uppercase block w-max mb-1">
-                SPIDEY SAYS
-              </span>
-              <p className="font-comic text-xs sm:text-sm font-black text-[#1b1b20] uppercase leading-tight">
-                "MY SPIDER-SENSE IS TINGLING! MYSTERIO IS WEAVING FAKE NEWS ACROSS THE MULTIVERSE! CAN YOU SEPARATE CANON TRUTH FROM VILLAINOUS ILLUSIONS?"
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* PANEL 3 (BOTTOM): THE ISSUE TITLE & CALL TO ACTION */}
-        <section
-          aria-label="Panel 3: Issue Masthead and Play Action"
-          className="border-4 sm:border-5 border-[#1b1b20] bg-[#fffbf0] p-4 sm:p-5 ink-shadow-lg text-center relative overflow-hidden -rotate-0.5"
-        >
-          {/* Masthead Header */}
-          <div className="flex items-center justify-between border-b-2 border-[#1b1b20] pb-2 mb-3">
-            <span className="font-comic text-[10px] sm:text-xs font-black text-[#dc2626] uppercase tracking-wider">
-              MARVEL COMICS GROUP • ISSUE #300
-            </span>
-            <span className="bg-[#1b1b20] text-white font-comic text-[9px] sm:text-[10px] font-black px-2 py-0.5 uppercase">
-              AUTHENTIC ANNOTATED EDITION
-            </span>
-          </div>
-
-          <h1 className="font-comic text-3xl sm:text-5xl font-black uppercase text-[#dc2626] leading-none tracking-tight drop-shadow-[3px_3px_0_#1b1b20]">
-            SPIDER-VERSE: FACT ATTACK!
-          </h1>
-          <p className="font-comic text-xs sm:text-sm font-black text-[#5b403d] uppercase tracking-wider mt-1">
-            AN INTERACTIVE DIGITAL COMIC & TRIVIA ADVENTURE
-          </p>
-
-          <div className="flex flex-wrap justify-center items-center gap-2 my-3 font-comic text-[11px] font-black text-[#1b1b20] uppercase">
-            <span className="bg-[#f9bd22] px-2 py-0.5 border border-[#1b1b20]">
-              6 ARCADE EXPERIENCES
-            </span>
-            <span>•</span>
-            <span className="bg-[#006398] text-white px-2 py-0.5 border border-[#1b1b20]">
-              3D WEB SLINGER
-            </span>
-            <span>•</span>
-            <span className="bg-[#22c55e] text-white px-2 py-0.5 border border-[#1b1b20]">
-              STAN LEE CANON
-            </span>
-          </div>
-
-          {/* Primary Action Button (Huge Touch Target, Accessible) */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={handleEnter}
-              disabled={isTransitioning}
-              className="w-full sm:w-auto bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-base sm:text-lg font-black py-3.5 px-8 border-3 border-[#1b1b20] ink-shadow-lg hover:-translate-y-0.5 active:translate-y-0.5 ink-btn flex items-center justify-center gap-3 cursor-pointer group"
-            >
-              <span className="text-xl group-hover:scale-125 transition-transform">
-                🕸️
-              </span>
-              <span className="uppercase tracking-wide">
-                THWIP! OPEN ISSUE #1 (ENTER)
-              </span>
-              <ArrowRight className="w-5 h-5 text-[#f9bd22] group-hover:translate-x-1 transition-transform" />
-            </button>
-
-            {/* Accessible Instant Skip */}
-            <button
-              type="button"
-              onClick={() => onEnter()}
-              className="font-comic text-xs font-black text-[#5b403d] hover:text-[#1b1b20] underline uppercase py-2 px-3 cursor-pointer"
-            >
-              SKIP INTRO →
-            </button>
-          </div>
-        </section>
       </div>
     </aside>
   );
