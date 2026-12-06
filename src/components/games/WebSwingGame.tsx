@@ -14,6 +14,15 @@ import {
   DIFFICULTY_MULTIPLIERS
 } from '../../data/arcadeLevelsData';
 import {
+  loadGameMasterProfile,
+  saveGameMasterProfile,
+  calculateUpdatedProfile,
+  generateLocalAdaptiveChallenge,
+  fetchAdaptiveLevelChallenge,
+  DEFAULT_SKILL_PROFILE
+} from '../../utils/aiGameMaster';
+import { PlayerSkillProfile, AdaptiveLevelChallenge, GamePerformanceMetrics } from '../../types/gameMaster';
+import {
   Trophy,
   Zap,
   RotateCcw,
@@ -132,6 +141,12 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
   const [difficulty, setDifficulty] = useState<ArcadeDifficulty>('NORMAL');
   const [inLevelSelect, setInLevelSelect] = useState<boolean>(true);
 
+  // AI Game Master Adaptive State
+  const [skillProfile, setSkillProfile] = useState<PlayerSkillProfile>(DEFAULT_SKILL_PROFILE);
+  const [adaptiveChallenge, setAdaptiveChallenge] = useState<AdaptiveLevelChallenge | null>(null);
+  const [secondChanceActive, setSecondChanceActive] = useState<boolean>(false);
+  const [retryCount, setRetryCount] = useState<number>(0);
+
   // Game UI Flow State
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -215,6 +230,8 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
     victoryTriggered: false,
     lastFrameTime: performance.now(),
     dangerNearby: false,
+    startTime: performance.now(),
+    secondChanceUsed: false,
   });
 
   // Save progress helper
@@ -250,9 +267,22 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
     });
   };
 
+  // Load AI Game Master profile on mount / user change
+  useEffect(() => {
+    loadGameMasterProfile(userProfile?.id).then((prof) => {
+      setSkillProfile(prof);
+      const initial = generateLocalAdaptiveChallenge(prof, 'web_swing', selectedLevelId);
+      setAdaptiveChallenge(initial);
+      if (initial.secondChanceBoost) {
+        setSecondChanceActive(true);
+      }
+    });
+  }, [userProfile?.id, selectedLevelId]);
+
   // =========================================================================
   // DYNAMIC ANCHOR POINT DETECTION SYSTEM
   // Analyzes building height, distance, and forward elevation angle
+  // Adapts anchor target radius to AI Game Master anchorSize
   // =========================================================================
   const detectBestAnchorPoint = useCallback((
     px: number,
@@ -262,9 +292,10 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
     let bestAnchor: BuildingAnchorPoint | null = null;
     let highestScore = -Infinity;
 
-    const MIN_DISTANCE = 40;
-    const MAX_DISTANCE = 380;
-    const MIN_FORWARD_DX = 15;
+    const anchorScale = adaptiveChallenge?.anchorSize || 1.0;
+    const MIN_DISTANCE = 35 / anchorScale;
+    const MAX_DISTANCE = 380 * anchorScale;
+    const MIN_FORWARD_DX = 12 / anchorScale;
     const IDEAL_ELEVATION_RAD = 0.85; // ~48 degrees upward
 
     for (const b of buildings) {
@@ -280,7 +311,9 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
         if (dx >= MIN_FORWARD_DX && dy <= -12 && dist >= MIN_DISTANCE && dist <= MAX_DISTANCE) {
           // Angle of web relative to forward horizontal
           const elevationAngle = Math.atan2(-dy, dx);
-          const angleFitness = Math.max(0, 1.0 - Math.abs(elevationAngle - IDEAL_ELEVATION_RAD) / 1.1);
+          // Forgiving angle window when anchorScale > 1.0 (anti-frustration)
+          const angleTolerance = 1.1 * Math.min(1.4, anchorScale);
+          const angleFitness = Math.max(0, 1.0 - Math.abs(elevationAngle - IDEAL_ELEVATION_RAD) / angleTolerance);
           const distanceFitness = 1.0 - dist / MAX_DISTANCE;
           const heightAdvantage = Math.min(1.0, (py - anchor.y) / 250);
 
@@ -299,25 +332,70 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
     }
 
     return bestAnchor;
-  }, []);
+  }, [adaptiveChallenge]);
 
-  // Generate buildings ahead with rich candidate anchor points
+  // Generate buildings ahead with AI-driven adaptive geometry and obstacle placement
   const generateWorldAhead = (targetX: number, config: WebSwingLevelConfig) => {
     const engine = engineRef.current;
     let currX = engine.nextBuildingX;
 
+    const challenge = adaptiveChallenge;
+    const isStruggling = challenge?.antiFrustrationActive || (challenge && challenge.difficulty <= 3);
+    const isDominating = challenge?.antiBoredomActive || (challenge && challenge.difficulty >= 7);
+    const challengeType = challenge?.challengeType || 'Standard Circuit';
+    const anchorScale = challenge?.anchorSize || 1.0;
+
+    // AI Adaptive building dimensions
+    let minWidth = 150;
+    let maxWidth = 260;
+    let minGap = config.gapMin;
+    let maxGap = config.gapMax;
+
+    if (isStruggling) {
+      // Wide rooftops, smaller gaps for struggling players
+      minWidth = 220;
+      maxWidth = 340;
+      minGap = Math.max(45, Math.round(config.gapMin * 0.65));
+      maxGap = Math.max(80, Math.round(config.gapMax * 0.75));
+    } else if (isDominating || challengeType === 'Rooftop Precision') {
+      // Narrow rooftops, wider chasms for high-skill players
+      minWidth = 130;
+      maxWidth = 210;
+      minGap = Math.round(config.gapMin * 1.3);
+      maxGap = Math.round(config.gapMax * 1.35);
+    }
+
+    // Adaptive obstacle frequency
+    let obstacleFreq = config.obstacleFrequency;
+    if (challenge) {
+      obstacleFreq = Math.max(0.04, Math.min(0.48, config.obstacleFrequency * challenge.spawnRate));
+      if (isStruggling) obstacleFreq *= 0.6;
+      if (isDominating) obstacleFreq *= 1.25;
+    }
+
     while (currX < targetX + 1800) {
       const bIndex = ++engine.buildingCounter;
-      const width = Math.floor(Math.random() * (260 - 150 + 1)) + 150;
-      const height = Math.floor(
-        Math.random() * (config.buildingHeightMax - config.buildingHeightMin + 1)
-      ) + config.buildingHeightMin;
+      const width = Math.floor(Math.random() * (maxWidth - minWidth + 1)) + minWidth;
 
+      // Vertical variation adaptation
+      let heightMin = config.buildingHeightMin;
+      let heightMax = config.buildingHeightMax;
+      if (challengeType === 'Vertical Drop') {
+        heightMin = Math.max(120, config.buildingHeightMin - 50);
+        heightMax = Math.min(380, config.buildingHeightMax + 60);
+      } else if (isStruggling) {
+        // Less height variation for easier level traversal
+        const midH = Math.round((config.buildingHeightMin + config.buildingHeightMax) / 2);
+        heightMin = midH - 25;
+        heightMax = midH + 25;
+      }
+
+      const height = Math.floor(Math.random() * (heightMax - heightMin + 1)) + heightMin;
       const color = config.buildingColors[Math.floor(Math.random() * config.buildingColors.length)];
       const hvacOnTop = Math.random() > 0.45;
       const antennaOnTop = Math.random() > 0.55;
 
-      // Create rich candidate anchor points on rooftop corners and fixtures
+      // Candidate anchor points on rooftop corners and fixtures
       const anchors: BuildingAnchorPoint[] = [
         {
           id: `anc_${bIndex}_left`,
@@ -334,6 +412,17 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
           buildingIndex: bIndex,
         },
       ];
+
+      // Provide extra center anchor for struggling players or large anchors
+      if (anchorScale > 1.05 || isStruggling || width > 240) {
+        anchors.push({
+          id: `anc_${bIndex}_center`,
+          x: currX + Math.round(width * 0.5),
+          y: height + 8,
+          type: 'roof_corner_left',
+          buildingIndex: bIndex,
+        });
+      }
 
       if (hvacOnTop) {
         anchors.push({
@@ -385,22 +474,31 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
       engine.buildings.push(building);
 
       // Spawn Spider Tokens along arc heights
-      if (Math.random() > 0.3) {
+      const tokenProbability = isStruggling ? 0.8 : 0.65;
+      if (Math.random() < tokenProbability) {
         const tokenX = currX + width * 0.5 + (Math.random() - 0.5) * 60;
         const tokenY = height - Math.floor(Math.random() * 100 + 40);
+        // More web fluid for struggling players to give speed boosts
+        const fluidChance = isStruggling ? 0.35 : 0.18;
         engine.tokens.push({
           id: Date.now() + Math.random(),
           x: tokenX,
           y: Math.max(70, tokenY),
           collected: false,
-          type: Math.random() > 0.82 ? 'web_fluid' : 'token',
+          type: Math.random() < fluidChance ? 'web_fluid' : 'token',
           bobOffset: Math.random() * Math.PI * 2,
         });
       }
 
       // Spawn Obstacles (Drones, Pumpkin Bombs, Falling Debris, High Voltage Towers)
-      if (Math.random() < config.obstacleFrequency && config.allowedObstacles.length > 0) {
-        const obsType = config.allowedObstacles[Math.floor(Math.random() * config.allowedObstacles.length)];
+      if (Math.random() < obstacleFreq && config.allowedObstacles.length > 0) {
+        let obsType = config.allowedObstacles[Math.floor(Math.random() * config.allowedObstacles.length)];
+        if (challengeType === 'Drone Ambush') {
+          obsType = 'drone';
+        } else if (challengeType === 'Traffic Rush' && Math.random() > 0.4) {
+          obsType = 'pumpkin_bomb';
+        }
+
         const obsX = currX + width + Math.floor(Math.random() * 45);
         const obsY = Math.floor(Math.random() * (height - 70) + 60);
 
@@ -419,7 +517,7 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
         });
       }
 
-      const gap = Math.floor(Math.random() * (config.gapMax - config.gapMin + 1)) + config.gapMin;
+      const gap = Math.floor(Math.random() * (maxGap - minGap + 1)) + minGap;
       currX += width + gap;
     }
 
@@ -492,7 +590,13 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
       victoryTriggered: false,
       lastFrameTime: performance.now(),
       dangerNearby: false,
+      startTime: performance.now(),
+      secondChanceUsed: false,
     };
+
+    if (adaptiveChallenge?.secondChanceBoost) {
+      setSecondChanceActive(true);
+    }
 
     generateWorldAhead(1200, config);
     playSound('click');
@@ -849,11 +953,55 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
           completedAt: new Date().toISOString(),
           factsDiscovered: 1,
         });
+
+        // AI Game Master Telemetry Update on Win
+        const accuracy = Math.min(100, Math.round((engine.tokensVal / Math.max(1, level.tokenTarget)) * 100));
+        const durationSec = Math.max(1, Math.round((performance.now() - (engine.startTime || performance.now())) / 1000));
+        const metrics: GamePerformanceMetrics = {
+          gameId: 'web_swing',
+          levelId: level.id,
+          success: true,
+          score: engine.scoreVal,
+          currentCombo: engine.comboVal,
+          maxCombo: engine.maxComboVal,
+          accuracy,
+          damageTaken: 0,
+          distanceTravelled: curDist,
+          levelCompletionTime: durationSec,
+          retries: retryCount,
+          survivalSeconds: durationSec,
+        };
+        const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+        setSkillProfile(updatedProfile);
+        saveGameMasterProfile(updatedProfile, userProfile?.id);
+        fetchAdaptiveLevelChallenge('web_swing', level.id + 1, updatedProfile, metrics).then((nextCh) => {
+          setAdaptiveChallenge(nextCh);
+          if (nextCh.secondChanceBoost) setSecondChanceActive(true);
+        });
         return;
       }
 
-      // Bottom Street Crash Check
+      // Bottom Street Crash Check (with Anti-Frustration Second Chance)
       if (player.y > canvas.height - 30 && !engine.gameOverTriggered) {
+        if (secondChanceActive && !engine.secondChanceUsed) {
+          engine.secondChanceUsed = true;
+          setSecondChanceActive(false);
+          player.vy = -14;
+          player.vx = Math.max(player.vx, 7.0);
+          player.y = Math.min(player.y, canvas.height - 110);
+          playSound('powerup');
+          engine.floatingTexts.push({
+            id: Date.now() + Math.random(),
+            text: '🕷️ SPIDER-SENSE BOOST: SECOND CHANCE!',
+            x: player.x,
+            y: player.y - 30,
+            color: '#facc15',
+            size: 16,
+            life: 1.5,
+          });
+          return;
+        }
+
         engine.gameOverTriggered = true;
         setGameOver(true);
         setScreenShake(true);
@@ -861,10 +1009,35 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
 
         saveProgress(level.id, 0, engine.scoreVal, curDist);
         if (onAddScore) onAddScore(engine.scoreVal);
+
+        // AI Game Master Telemetry Update on Loss
+        const accuracy = Math.min(100, Math.round((engine.tokensVal / Math.max(1, level.tokenTarget)) * 100));
+        const durationSec = Math.max(1, Math.round((performance.now() - (engine.startTime || performance.now())) / 1000));
+        const metrics: GamePerformanceMetrics = {
+          gameId: 'web_swing',
+          levelId: level.id,
+          success: false,
+          score: engine.scoreVal,
+          currentCombo: engine.comboVal,
+          maxCombo: engine.maxComboVal,
+          accuracy,
+          damageTaken: 1,
+          distanceTravelled: curDist,
+          levelCompletionTime: durationSec,
+          retries: retryCount,
+          survivalSeconds: durationSec,
+        };
+        const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+        setSkillProfile(updatedProfile);
+        saveGameMasterProfile(updatedProfile, userProfile?.id);
+        fetchAdaptiveLevelChallenge('web_swing', level.id, updatedProfile, metrics).then((nextCh) => {
+          setAdaptiveChallenge(nextCh);
+          if (nextCh.secondChanceBoost) setSecondChanceActive(true);
+        });
         return;
       }
 
-      // Building Rooftop & Ledge Collision
+      // Building Rooftop & Ledge Collision (with Anti-Frustration Second Chance)
       for (const b of engine.buildings) {
         if (
           player.x + player.radius > b.x &&
@@ -872,6 +1045,25 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
           player.y + player.radius > b.height
         ) {
           if (!engine.gameOverTriggered) {
+            if (secondChanceActive && !engine.secondChanceUsed) {
+              engine.secondChanceUsed = true;
+              setSecondChanceActive(false);
+              player.vy = -14;
+              player.vx = Math.max(player.vx, 7.0);
+              player.y = b.height - player.radius - 20;
+              playSound('powerup');
+              engine.floatingTexts.push({
+                id: Date.now() + Math.random(),
+                text: '🕷️ SPIDER-SENSE BOOST: VAULT RECOVERY!',
+                x: player.x,
+                y: player.y - 30,
+                color: '#facc15',
+                size: 16,
+                life: 1.5,
+              });
+              break;
+            }
+
             engine.gameOverTriggered = true;
             setGameOver(true);
             setScreenShake(true);
@@ -879,6 +1071,30 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
 
             saveProgress(level.id, 0, engine.scoreVal, curDist);
             if (onAddScore) onAddScore(engine.scoreVal);
+
+            const accuracy = Math.min(100, Math.round((engine.tokensVal / Math.max(1, level.tokenTarget)) * 100));
+            const durationSec = Math.max(1, Math.round((performance.now() - (engine.startTime || performance.now())) / 1000));
+            const metrics: GamePerformanceMetrics = {
+              gameId: 'web_swing',
+              levelId: level.id,
+              success: false,
+              score: engine.scoreVal,
+              currentCombo: engine.comboVal,
+              maxCombo: engine.maxComboVal,
+              accuracy,
+              damageTaken: 1,
+              distanceTravelled: curDist,
+              levelCompletionTime: durationSec,
+              retries: retryCount,
+              survivalSeconds: durationSec,
+            };
+            const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+            setSkillProfile(updatedProfile);
+            saveGameMasterProfile(updatedProfile, userProfile?.id);
+            fetchAdaptiveLevelChallenge('web_swing', level.id, updatedProfile, metrics).then((nextCh) => {
+              setAdaptiveChallenge(nextCh);
+              if (nextCh.secondChanceBoost) setSecondChanceActive(true);
+            });
             return;
           }
         }
@@ -913,7 +1129,7 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
               setCombo(engine.comboVal);
               setMaxCombo(engine.maxComboVal);
 
-              engine.spiderSenseEnergy = Math.min(100, engine.spiderSenseEnergy + 8);
+              engine.spiderSenseEnergy = Math.min(100, engine.spiderSenseEnergy + 8 * (adaptiveChallenge?.spiderSenseRecharge || 1.0));
               setSpiderSenseEnergy(Math.round(engine.spiderSenseEnergy));
 
               const pts = Math.round(200 * diffMult.scoreMult * engine.comboVal);
@@ -948,11 +1164,13 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
         }
       }
 
-      // Obstacle Collision
+      // Obstacle Collision (Adaptive Speed Scaling & Second Chance Deflection)
       let hasDangerClose = false;
+      const adaptiveObsSpeed = (adaptiveChallenge?.obstacleSpeed || 1.0) * diffMult.speedScale;
+
       for (const obs of engine.obstacles) {
-        obs.x += obs.vx * diffMult.speedScale * dt * 60;
-        obs.y += obs.vy * diffMult.speedScale * dt * 60;
+        obs.x += obs.vx * adaptiveObsSpeed * dt * 60;
+        obs.y += obs.vy * adaptiveObsSpeed * dt * 60;
 
         const distToPlayer = Math.hypot(player.x - obs.x, player.y - obs.y);
         if (distToPlayer < 190) {
@@ -964,6 +1182,25 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
         }
 
         if (distToPlayer < player.radius + obs.width * 0.5) {
+          if (secondChanceActive && !engine.secondChanceUsed) {
+            engine.secondChanceUsed = true;
+            setSecondChanceActive(false);
+            obs.x = -999; // Deflect hazard
+            player.vy = -12;
+            player.vx = Math.max(player.vx, 7.0);
+            playSound('powerup');
+            engine.floatingTexts.push({
+              id: Date.now() + Math.random(),
+              text: '🕷️ SPIDER-SENSE BOOST: DANGER DEFLECTED!',
+              x: player.x,
+              y: player.y - 30,
+              color: '#facc15',
+              size: 15,
+              life: 1.5,
+            });
+            continue;
+          }
+
           if (!engine.gameOverTriggered) {
             engine.gameOverTriggered = true;
             setGameOver(true);
@@ -972,6 +1209,30 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
 
             saveProgress(level.id, 0, engine.scoreVal, curDist);
             if (onAddScore) onAddScore(engine.scoreVal);
+
+            const accuracy = Math.min(100, Math.round((engine.tokensVal / Math.max(1, level.tokenTarget)) * 100));
+            const durationSec = Math.max(1, Math.round((performance.now() - (engine.startTime || performance.now())) / 1000));
+            const metrics: GamePerformanceMetrics = {
+              gameId: 'web_swing',
+              levelId: level.id,
+              success: false,
+              score: engine.scoreVal,
+              currentCombo: engine.comboVal,
+              maxCombo: engine.maxComboVal,
+              accuracy,
+              damageTaken: 1,
+              distanceTravelled: curDist,
+              levelCompletionTime: durationSec,
+              retries: retryCount,
+              survivalSeconds: durationSec,
+            };
+            const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+            setSkillProfile(updatedProfile);
+            saveGameMasterProfile(updatedProfile, userProfile?.id);
+            fetchAdaptiveLevelChallenge('web_swing', level.id, updatedProfile, metrics).then((nextCh) => {
+              setAdaptiveChallenge(nextCh);
+              if (nextCh.secondChanceBoost) setSecondChanceActive(true);
+            });
             return;
           }
         }
@@ -1380,6 +1641,53 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
             </div>
           </div>
 
+          {/* AI Game Master Adaptive Intelligence Card */}
+          <div className="bg-[#1b1b20] text-white p-4 border-3 border-[#dc2626] ink-shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase flex items-center gap-1">
+                  <Zap className="w-3 h-3 text-[#facc15]" />
+                  AI GAME MASTER ADAPTIVE PROFILE
+                </span>
+                <span className="bg-[#facc15] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 uppercase">
+                  RANK: {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
+                </span>
+                {adaptiveChallenge?.secondChanceBoost && (
+                  <span className="bg-green-500 text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase animate-pulse">
+                    ⚡ SECOND CHANCE SHIELD ACTIVE
+                  </span>
+                )}
+              </div>
+              <p className="font-comic text-xs text-white/90 font-semibold">
+                {adaptiveChallenge?.tacticalBrief || 'Precognitive AI analyzes your pendulum velocity and adjusts anchor magnetism in real-time.'}
+              </p>
+              {adaptiveChallenge?.aiAssistantVoice && (
+                <p className="font-comic text-[11px] text-[#facc15] italic">
+                  "{adaptiveChallenge.aiAssistantVoice}"
+                </p>
+              )}
+            </div>
+
+            {/* Live Stats Micro Bars */}
+            <div className="grid grid-cols-3 gap-3 bg-white/10 p-2.5 border border-white/20 text-center min-w-[240px]">
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">REACTION</span>
+                <span className="font-mono text-sm font-black text-[#38bdf8]">{skillProfile.reactionSkill}/10</span>
+                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.averageReactionMs}ms</span>
+              </div>
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">MOVEMENT</span>
+                <span className="font-mono text-sm font-black text-[#facc15]">{skillProfile.movementSkill}/10</span>
+                <span className="text-[9px] text-white/50 block font-mono">SWING FIT</span>
+              </div>
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">CONSISTENCY</span>
+                <span className="font-mono text-sm font-black text-green-400">{skillProfile.consistency}/10</span>
+                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.performanceScore}% RATE</span>
+              </div>
+            </div>
+          </div>
+
           {/* Level Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {WEB_SWING_LEVELS.map((lvl) => {
@@ -1538,6 +1846,21 @@ export const WebSwingGame: React.FC<WebSwingGameProps> = ({
               <Target className={`w-3.5 h-3.5 ${hasTargetedAnchor ? 'text-[#facc15] animate-pulse' : 'text-gray-400'}`} />
               <span>{hasTargetedAnchor ? 'ROOFTOP ANCHOR LOCKED [HOLD SPACE]' : 'SEARCHING ANCHORS...'}</span>
             </div>
+
+            {/* AI Game Master Adaptive Challenge Chip in Viewport */}
+            {adaptiveChallenge && (
+              <div className="absolute top-3 right-3 bg-black/80 border border-[#dc2626] px-2.5 py-1 text-[10px] font-comic font-black uppercase flex items-center gap-2 pointer-events-none backdrop-blur-xs z-20">
+                <span className="text-[#38bdf8] flex items-center gap-1">
+                  <Zap className="w-3 h-3 text-[#facc15]" />
+                  AI ADAPTIVE: {adaptiveChallenge.challengeType} • LVL {adaptiveChallenge.difficulty}
+                </span>
+                {secondChanceActive && (
+                  <span className="bg-[#facc15] text-[#1b1b20] px-1.5 py-0.5 rounded font-black text-[9px] animate-pulse">
+                    ⚡ SPIDER-SENSE BOOST
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Countdown Overlay */}
             {countdown !== null && (

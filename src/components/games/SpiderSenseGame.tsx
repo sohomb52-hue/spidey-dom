@@ -14,6 +14,15 @@ import {
   DIFFICULTY_MULTIPLIERS
 } from '../../data/arcadeLevelsData';
 import {
+  loadGameMasterProfile,
+  saveGameMasterProfile,
+  calculateUpdatedProfile,
+  generateLocalAdaptiveChallenge,
+  fetchAdaptiveLevelChallenge,
+  DEFAULT_SKILL_PROFILE
+} from '../../utils/aiGameMaster';
+import { PlayerSkillProfile, AdaptiveLevelChallenge, GamePerformanceMetrics } from '../../types/gameMaster';
+import {
   Zap,
   Heart,
   Timer,
@@ -84,6 +93,24 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
   const [selectedLevelId, setSelectedLevelId] = useState<number>(1);
   const [difficulty, setDifficulty] = useState<ArcadeDifficulty>('NORMAL');
   const [inLevelSelect, setInLevelSelect] = useState<boolean>(true);
+
+  // AI Game Master Adaptive State
+  const [skillProfile, setSkillProfile] = useState<PlayerSkillProfile>(DEFAULT_SKILL_PROFILE);
+  const [adaptiveChallenge, setAdaptiveChallenge] = useState<AdaptiveLevelChallenge | null>(null);
+  const [secondChanceActive, setSecondChanceActive] = useState<boolean>(false);
+  const [retryCount, setRetryCount] = useState<number>(0);
+  const sessionStartTimeRef = useRef<number>(performance.now());
+  const reactionTimesRef = useRef<number[]>([]);
+  const damageTakenRef = useRef<number>(0);
+
+  // Load AI Game Master profile on mount / level change
+  useEffect(() => {
+    loadGameMasterProfile(userProfile?.id).then((prof) => {
+      setSkillProfile(prof);
+      const initial = generateLocalAdaptiveChallenge(prof, 'spider_sense', selectedLevelId);
+      setAdaptiveChallenge(initial);
+    });
+  }, [userProfile?.id, selectedLevelId]);
 
   // Game UI Flow State
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -220,7 +247,10 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     const randomType = allowedTypes[Math.floor(Math.random() * allowedTypes.length)];
     const template = DANGER_TEMPLATES[randomType] || DANGER_TEMPLATES.car;
 
-    const windowSec = level.baseReactionWindow * diffMult.windowScale * (isSlowMoActive ? 2.0 : 1.0);
+    const baseWindowSec = adaptiveChallenge
+      ? adaptiveChallenge.reactionWindowMs / 1000
+      : level.baseReactionWindow * diffMult.windowScale;
+    const windowSec = Math.max(0.28, baseWindowSec * (isSlowMoActive ? 2.0 : 1.0));
 
     const newDanger: DangerInstance = {
       id: Date.now() + Math.random(),
@@ -244,7 +274,7 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     dangerTimerRef.current = setTimeout(() => {
       handleThreatTimeout();
     }, windowSec * 1000);
-  }, [isPlaying, isPaused, gameOver, levelVictory, currentLevelConfig, difficulty, isSlowMoActive]);
+  }, [isPlaying, isPaused, gameOver, levelVictory, currentLevelConfig, difficulty, isSlowMoActive, adaptiveChallenge]);
 
   // Handle Threat Timeout (Player failed to react)
   const handleThreatTimeout = () => {
@@ -253,6 +283,7 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
 
     danger.resolved = true;
     danger.success = false;
+    damageTakenRef.current += 1;
     setActiveDanger(null);
 
     playSound('hit');
@@ -268,12 +299,53 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     });
 
     setLives((prev) => {
+      if (prev - 1 <= 0 && secondChanceActive) {
+        setSecondChanceActive(false);
+        playSound('powerup');
+        setFeedbackText({
+          text: '🕷️ SPIDER-SENSE BOOST: DANGER DEFLECTED!',
+          color: '#facc15',
+          sub: 'Your instincts kicked in! Survival shield preserved your life!',
+        });
+        scheduleNextSpawn();
+        return 1;
+      }
+
       const next = prev - 1;
       if (next <= 0) {
         setGameOver(true);
         playSound('game_over');
         saveProgress(selectedLevelId, 0, score, 0);
         if (onAddScore) onAddScore(score);
+
+        // AI Game Master Telemetry Update on Loss
+        const totalThreats = Math.max(1, threatsCleared + damageTakenRef.current);
+        const accuracy = Math.round((threatsCleared / totalThreats) * 100);
+        const sessionDuration = Math.max(1, Math.round((performance.now() - sessionStartTimeRef.current) / 1000));
+        const avgReact = reactionTimesRef.current.length > 0
+          ? Math.round(reactionTimesRef.current.reduce((a, b) => a + b, 0) / reactionTimesRef.current.length)
+          : 650;
+
+        const metrics: GamePerformanceMetrics = {
+          gameId: 'spider_sense',
+          levelId: currentLevelConfig.id,
+          success: false,
+          score,
+          reactionTimesMs: reactionTimesRef.current,
+          averageReactionMs: avgReact,
+          currentCombo: combo,
+          maxCombo,
+          accuracy,
+          damageTaken: damageTakenRef.current,
+          levelCompletionTime: sessionDuration,
+          retries: retryCount,
+          survivalSeconds: sessionDuration,
+        };
+
+        const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+        setSkillProfile(updatedProfile);
+        saveGameMasterProfile(updatedProfile, userProfile?.id);
+        fetchAdaptiveLevelChallenge('spider_sense', currentLevelConfig.id, updatedProfile, metrics).then(setAdaptiveChallenge);
       } else {
         // Schedule next threat
         scheduleNextSpawn();
@@ -282,14 +354,16 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     });
   };
 
-  // Schedule Next Threat Spawn
+  // Schedule Next Threat Spawn (Respects Adaptive Spawn Rate)
   const scheduleNextSpawn = useCallback(() => {
     if (nextSpawnTimerRef.current) clearTimeout(nextSpawnTimerRef.current);
-    const delay = Math.floor(Math.random() * (currentLevelConfig.spawnIntervalMax - currentLevelConfig.spawnIntervalMin + 1)) + currentLevelConfig.spawnIntervalMin;
+    const spawnScale = adaptiveChallenge?.spawnRate || 1.0;
+    const rawDelay = Math.floor(Math.random() * (currentLevelConfig.spawnIntervalMax - currentLevelConfig.spawnIntervalMin + 1)) + currentLevelConfig.spawnIntervalMin;
+    const delay = Math.round(rawDelay / spawnScale);
     nextSpawnTimerRef.current = setTimeout(() => {
       spawnThreat();
     }, isSlowMoActive ? delay * 1.5 : delay);
-  }, [currentLevelConfig, isSlowMoActive, spawnThreat]);
+  }, [currentLevelConfig, isSlowMoActive, spawnThreat, adaptiveChallenge]);
 
   // Handle User Reaction Action
   const handleAction = useCallback((action: DangerAction) => {
@@ -310,6 +384,7 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     const reactionSec = (performance.now() - danger.spawnTime) / 1000;
     setLastReactionSec(parseFloat(reactionSec.toFixed(3)));
     setFastestReactionSec((prev) => (prev === null ? reactionSec : Math.min(prev, reactionSec)));
+    reactionTimesRef.current.push(Math.round(reactionSec * 1000));
 
     const isCorrect = action === danger.requiredAction;
 
@@ -338,8 +413,9 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
 
       setScore((prev) => prev + totalPts);
 
-      // Spider-Sense energy refill
-      setSpiderSenseEnergy((prev) => Math.min(100, prev + (isPerfect ? 18 : 10)));
+      // Spider-Sense energy refill (boosted by adaptive recharge)
+      const rechargeScale = adaptiveChallenge?.spiderSenseRecharge || 1.0;
+      setSpiderSenseEnergy((prev) => Math.min(100, prev + Math.round((isPerfect ? 18 : 10) * rechargeScale)));
 
       // Set pose based on action
       if (action === 'JUMP') setSpideyPose('JUMP');
@@ -382,6 +458,35 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
           completedAt: new Date().toISOString(),
           factsDiscovered: 1,
         });
+
+        // AI Game Master Telemetry Update on Win
+        const totalThreats = Math.max(1, nextCleared + damageTakenRef.current);
+        const accuracy = Math.round((nextCleared / totalThreats) * 100);
+        const sessionDuration = Math.max(1, Math.round((performance.now() - sessionStartTimeRef.current) / 1000));
+        const avgReact = reactionTimesRef.current.length > 0
+          ? Math.round(reactionTimesRef.current.reduce((a, b) => a + b, 0) / reactionTimesRef.current.length)
+          : Math.round(reactionSec * 1000);
+
+        const metrics: GamePerformanceMetrics = {
+          gameId: 'spider_sense',
+          levelId: currentLevelConfig.id,
+          success: true,
+          score: score + totalPts,
+          reactionTimesMs: reactionTimesRef.current,
+          averageReactionMs: avgReact,
+          currentCombo: newCombo,
+          maxCombo: Math.max(maxCombo, newCombo),
+          accuracy,
+          damageTaken: damageTakenRef.current,
+          levelCompletionTime: sessionDuration,
+          retries: retryCount,
+          survivalSeconds: sessionDuration,
+        };
+
+        const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+        setSkillProfile(updatedProfile);
+        saveGameMasterProfile(updatedProfile, userProfile?.id);
+        fetchAdaptiveLevelChallenge('spider_sense', currentLevelConfig.id + 1, updatedProfile, metrics).then(setAdaptiveChallenge);
         return;
       }
 
@@ -389,6 +494,7 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     } else {
       // Wrong Action
       danger.success = false;
+      damageTakenRef.current += 1;
       playSound('wrong');
       setCombo(0);
       setSpideyPose('HIT');
@@ -402,12 +508,53 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
       });
 
       setLives((prev) => {
+        if (prev - 1 <= 0 && secondChanceActive) {
+          setSecondChanceActive(false);
+          playSound('powerup');
+          setFeedbackText({
+            text: '🕷️ SPIDER-SENSE BOOST: DANGER DEFLECTED!',
+            color: '#facc15',
+            sub: 'Your instincts kicked in! Survival shield preserved your life!',
+          });
+          scheduleNextSpawn();
+          return 1;
+        }
+
         const next = prev - 1;
         if (next <= 0) {
           setGameOver(true);
           playSound('game_over');
           saveProgress(selectedLevelId, 0, score, 0);
           if (onAddScore) onAddScore(score);
+
+          // AI Game Master Telemetry Update on Loss
+          const totalThreats = Math.max(1, threatsCleared + damageTakenRef.current);
+          const accuracy = Math.round((threatsCleared / totalThreats) * 100);
+          const sessionDuration = Math.max(1, Math.round((performance.now() - sessionStartTimeRef.current) / 1000));
+          const avgReact = reactionTimesRef.current.length > 0
+            ? Math.round(reactionTimesRef.current.reduce((a, b) => a + b, 0) / reactionTimesRef.current.length)
+            : 650;
+
+          const metrics: GamePerformanceMetrics = {
+            gameId: 'spider_sense',
+            levelId: currentLevelConfig.id,
+            success: false,
+            score,
+            reactionTimesMs: reactionTimesRef.current,
+            averageReactionMs: avgReact,
+            currentCombo: combo,
+            maxCombo,
+            accuracy,
+            damageTaken: damageTakenRef.current,
+            levelCompletionTime: sessionDuration,
+            retries: retryCount,
+            survivalSeconds: sessionDuration,
+          };
+
+          const updatedProfile = calculateUpdatedProfile(skillProfile, metrics);
+          setSkillProfile(updatedProfile);
+          saveGameMasterProfile(updatedProfile, userProfile?.id);
+          fetchAdaptiveLevelChallenge('spider_sense', currentLevelConfig.id, updatedProfile, metrics).then(setAdaptiveChallenge);
         } else {
           scheduleNextSpawn();
         }
@@ -416,7 +563,7 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     }
 
     setActiveDanger(null);
-  }, [isPlaying, isPaused, gameOver, levelVictory, difficulty, combo, isSlowMoActive, threatsCleared, currentLevelConfig, selectedLevelId, score, perfectDodges, maxCombo, onAddScore, syncAnswerResult, recordSession, scheduleNextSpawn]);
+  }, [isPlaying, isPaused, gameOver, levelVictory, difficulty, combo, isSlowMoActive, threatsCleared, currentLevelConfig, selectedLevelId, score, perfectDodges, maxCombo, onAddScore, syncAnswerResult, recordSession, scheduleNextSpawn, adaptiveChallenge, skillProfile, userProfile?.id, retryCount]);
 
   // Activate Spider-Sense Slow-Mo Mode
   const triggerSpiderSenseSlowMo = useCallback(() => {
@@ -479,7 +626,10 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     setLevelVictory(false);
     setGameOver(false);
     setScore(0);
-    setLives(3);
+
+    const bonus = adaptiveChallenge?.bonusLife || (adaptiveChallenge?.secondChanceBoost ? 1 : 0);
+    setLives(3 + bonus);
+    setSecondChanceActive(Boolean(adaptiveChallenge?.secondChanceBoost));
     setCombo(0);
     setMaxCombo(0);
     setThreatsCleared(0);
@@ -489,6 +639,10 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
     setFeedbackText(null);
     setSpideyPose('READY');
     setCountdown(3);
+    sessionStartTimeRef.current = performance.now();
+    reactionTimesRef.current = [];
+    damageTakenRef.current = 0;
+    setRetryCount((prev) => prev + 1);
 
     playSound('click');
 
@@ -580,6 +734,55 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
                   {d.replace('_', ' ')}
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* AI Game Master Adaptive Reflex Intelligence Card */}
+          <div className="bg-[#1b1b20] text-white p-4 border-3 border-[#4338ca] ink-shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-[#4338ca] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase flex items-center gap-1">
+                  <Zap className="w-3 h-3 text-[#facc15]" />
+                  AI GAME MASTER • REFLEX CALIBRATION
+                </span>
+                <span className="bg-[#facc15] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 uppercase">
+                  RANK: {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
+                </span>
+                {adaptiveChallenge?.secondChanceBoost && (
+                  <span className="bg-green-500 text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase animate-pulse">
+                    ⚡ SECOND CHANCE: +1 BONUS HEART
+                  </span>
+                )}
+              </div>
+              <p className="font-comic text-xs text-white/90 font-semibold">
+                {adaptiveChallenge?.tacticalBrief || 'Precognitive reflex engine measures your dodge reaction time in milliseconds.'}
+              </p>
+              {adaptiveChallenge?.aiAssistantVoice && (
+                <p className="font-comic text-[11px] text-[#facc15] italic">
+                  "{adaptiveChallenge.aiAssistantVoice}"
+                </p>
+              )}
+            </div>
+
+            {/* Live Stats Micro Bars */}
+            <div className="grid grid-cols-3 gap-3 bg-white/10 p-2.5 border border-white/20 text-center min-w-[240px]">
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">REACTION</span>
+                <span className="font-mono text-sm font-black text-[#38bdf8]">{skillProfile.reactionSkill}/10</span>
+                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.averageReactionMs}ms</span>
+              </div>
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">WINDOW</span>
+                <span className="font-mono text-sm font-black text-[#facc15]">
+                  {adaptiveChallenge ? `${(adaptiveChallenge.reactionWindowMs / 1000).toFixed(2)}s` : '0.95s'}
+                </span>
+                <span className="text-[9px] text-white/50 block font-mono">DODGE TIME</span>
+              </div>
+              <div>
+                <span className="text-[9px] text-white/70 block font-black uppercase">CONSISTENCY</span>
+                <span className="font-mono text-sm font-black text-green-400">{skillProfile.consistency}/10</span>
+                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.performanceScore}% ACC</span>
+              </div>
             </div>
           </div>
 
@@ -681,10 +884,10 @@ export const SpiderSenseGame: React.FC<SpiderSenseGameProps> = ({
             <div className="flex items-center gap-1">
               <span>LIVES:</span>
               <div className="flex gap-1 text-[#dc2626]">
-                {[1, 2, 3].map((l) => (
+                {Array.from({ length: Math.max(3, lives) }, (_, i) => i + 1).map((l) => (
                   <Heart
                     key={l}
-                    className={`w-4 h-4 ${l <= lives ? 'fill-[#dc2626]' : 'text-gray-500'}`}
+                    className={`w-4 h-4 ${l <= lives ? (l > 3 ? 'fill-[#facc15] text-[#facc15] animate-pulse' : 'fill-[#dc2626]') : 'text-gray-500'}`}
                   />
                 ))}
               </div>

@@ -38,12 +38,6 @@ import { WebThrowerGame } from './components/games/WebThrowerGame';
 import { SpiderIdGame } from './components/games/SpiderIdGame';
 import { WebSwingGame } from './components/games/WebSwingGame';
 import { SpiderSenseGame } from './components/games/SpiderSenseGame';
-import { ComicTiltCard } from './components/ComicTiltCard';
-import {
-  GAME_THUMB_WEB_THROWER,
-  GAME_THUMB_SPIDER_ID,
-  GAME_THUMB_FACT_ATTACK
-} from './data/spiderArtAssets';
 import { RealStoryModal } from './components/RealStoryModal';
 import { SpideyTipDrawer } from './components/SpideyTipDrawer';
 import { SpideyChatDrawer } from './components/chat/SpideyChatDrawer';
@@ -629,190 +623,29 @@ export default function App() {
       />
 
       {/* Main Adventure Canvas Container */}
-      <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8 relative">
-        {/* PAGE 1: COVER SPLASH */}
+      <main
+        className={
+          currentPage === 'cover'
+            ? 'w-full relative overflow-x-clip'
+            : 'max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8 relative'
+        }
+      >
+        {/* PAGE 1: COVER SPLASH (REDESIGNED GALLOP-INSPIRED LANDING PAGE) */}
         {currentPage === 'cover' && (
-          <div className="space-y-8">
-            {/* Cinematic Intro & Issue Climax quick bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1b1b20] text-white p-2.5 px-4 border-3 border-[#1b1b20] ink-shadow-sm">
-              <div className="flex items-center gap-2">
-                <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                  IMMERSIVE EXPERIENCE
-                </span>
-                <span className="font-comic text-xs font-black text-[#f9bd22]">
-                  LIVING SPIDER-MAN COMIC BOOK
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setShowIntro(true)}
-                  className="bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-xs font-black px-3 py-1 border border-white uppercase ink-btn cursor-pointer"
-                >
-                  🎬 PLAY CINEMATIC INTRO
-                </button>
-                <button
-                  onClick={() => setIssueCompleteOpen(true)}
-                  className="bg-[#f9bd22] hover:bg-[#e0a618] text-[#1b1b20] font-comic text-xs font-black px-3 py-1 border border-black uppercase ink-btn cursor-pointer"
-                >
-                  🏆 ISSUE SCORECARD
-                </button>
-              </div>
-            </div>
-
-            <HeroCover
-              onStartAdventure={handleStartAdventure}
-              onNavigatePage={(p) => launchGameWithTransition(p)}
-            />
-
-            {/* Featured 6 Games Arcade Preview Section on Cover */}
-            <div className="border-4 border-[#1b1b20] bg-white p-4 sm:p-6 ink-shadow-red-multi">
-              <div className="flex flex-wrap items-center justify-between border-b-3 border-[#1b1b20] pb-3 mb-5 gap-2">
-                <div>
-                  <span className="bg-[#dc2626] text-white font-comic text-xs font-black px-2 py-0.5 uppercase">
-                    FEATURED ARCADE
-                  </span>
-                  <h2 className="font-comic text-2xl sm:text-3xl font-black uppercase text-[#1b1b20] mt-1">
-                    6 MULTIVERSE COMIC GAMES
-                  </h2>
-                </div>
-                <button
-                  onClick={() => launchGameWithTransition('arcade')}
-                  className="bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs sm:text-sm font-black uppercase ink-btn ink-shadow-sm cursor-pointer"
-                >
-                  EXPLORE FULL ARCADE (6 GAMES) →
-                </button>
-              </div>
-
-              {/* 3 Prominent Game Cards on Cover with Mouse-Tracking 3D Tilt */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <ComicTiltCard maxTilt={14} scaleOnHover={1.03}>
-                  <div
-                    onClick={() => navigateToPage('web_thrower')}
-                    className="h-full border-3 border-[#1b1b20] bg-[#fff0f0] p-4 ink-shadow-md hover:ink-shadow-red cursor-pointer flex flex-col justify-between group transition-shadow duration-200"
-                  >
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                          GAME #01
-                        </span>
-                        <span className="text-xl">🎯</span>
-                      </div>
-                      <div className="h-32 bg-black border-2 border-[#1b1b20] overflow-hidden mb-2 relative">
-                        <img
-                          src={GAME_THUMB_WEB_THROWER}
-                          alt="Web Thrower 3D"
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                        <div className="comic-halftone absolute inset-0 pointer-events-none" />
-                      </div>
-                      <h3 className="font-comic text-lg font-black uppercase text-[#1b1b20]">
-                        WEB THROWER 3D
-                      </h3>
-                      <p className="text-xs text-[#5b403d] font-semibold mt-1">
-                        Sling web fluid at gliding Sinister Six villains across NYC rooftops with interactive crosshairs!
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigateToPage('web_thrower');
-                      }}
-                      className="mt-3 w-full bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-xs font-black py-2 border border-[#1b1b20] uppercase ink-btn cursor-pointer"
-                    >
-                      PLAY WEB THROWER →
-                    </button>
-                  </div>
-                </ComicTiltCard>
-
-                <ComicTiltCard maxTilt={14} scaleOnHover={1.03}>
-                  <div
-                    onClick={() => navigateToPage('spider_id')}
-                    className="h-full border-3 border-[#1b1b20] bg-[#f0ecf4] p-4 ink-shadow-md hover:ink-shadow-red cursor-pointer flex flex-col justify-between group transition-shadow duration-200"
-                  >
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-[#006398] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                          GAME #02
-                        </span>
-                        <span className="text-xl">👥</span>
-                      </div>
-                      <div className="h-32 bg-black border-2 border-[#1b1b20] overflow-hidden mb-2 relative">
-                        <img
-                          src={GAME_THUMB_SPIDER_ID}
-                          alt="Identify Spider-Man Characters"
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                        <div className="comic-halftone absolute inset-0 pointer-events-none" />
-                      </div>
-                      <h3 className="font-comic text-lg font-black uppercase text-[#1b1b20]">
-                        IDENTIFY SPIDER-MAN HEROES
-                      </h3>
-                      <p className="text-xs text-[#5b403d] font-semibold mt-1">
-                        Inspect 3D cards, decipher secret identity clues, and collect all 10 multiverse Spider-Man variants!
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigateToPage('spider_id');
-                      }}
-                      className="mt-3 w-full bg-[#006398] hover:bg-[#004e78] text-white font-comic text-xs font-black py-2 border border-[#1b1b20] uppercase ink-btn cursor-pointer"
-                    >
-                      PLAY IDENTI-MATCH →
-                    </button>
-                  </div>
-                </ComicTiltCard>
-
-                <ComicTiltCard maxTilt={14} scaleOnHover={1.03}>
-                  <div
-                    onClick={() => navigateToPage('trivia', 'tf')}
-                    className="h-full border-3 border-[#1b1b20] bg-[#fffdf0] p-4 ink-shadow-md hover:ink-shadow-red cursor-pointer flex flex-col justify-between group transition-shadow duration-200"
-                  >
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="bg-[#f9bd22] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                          GAME #03
-                        </span>
-                        <span className="text-xl">⚡</span>
-                      </div>
-                      <div className="h-32 bg-black border-2 border-[#1b1b20] overflow-hidden mb-2 relative">
-                        <img
-                          src={GAME_THUMB_FACT_ATTACK}
-                          alt="Fact Attack Trivia"
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                        <div className="comic-halftone absolute inset-0 pointer-events-none" />
-                      </div>
-                      <h3 className="font-comic text-lg font-black uppercase text-[#1b1b20]">
-                        FACT ATTACK: TRUE OR FICTION
-                      </h3>
-                      <p className="text-xs text-[#5b403d] font-semibold mt-1">
-                        Rapid-fire comic canon truths versus webbed myths with authentic comic panel popups!
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigateToPage('trivia', 'tf');
-                      }}
-                      className="mt-3 w-full bg-[#f9bd22] hover:bg-[#e0a618] text-[#1b1b20] font-comic text-xs font-black py-2 border border-[#1b1b20] uppercase ink-btn cursor-pointer"
-                    >
-                      PLAY FACT ATTACK →
-                    </button>
-                  </div>
-                </ComicTiltCard>
-              </div>
-            </div>
-          </div>
+          <HeroCover
+            onStartAdventure={handleStartAdventure}
+            onNavigatePage={(p) => launchGameWithTransition(p)}
+            onSelectTriviaMode={(mode) => switchTriviaMode(mode)}
+            onOpenIntro={() => setShowIntro(true)}
+            onOpenScorecard={() => setIssueCompleteOpen(true)}
+            onOpenSpideyChat={() => {
+              playSound('thwip');
+              setSpideyChatOpen(true);
+            }}
+            score={score}
+            streak={streak}
+            triviaCleared={triviaCleared}
+          />
         )}
 
         {/* PAGE 2: ARCADE HUB (THE 6 GAMES PAGE) */}

@@ -351,6 +351,213 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
+// AI Game Master Adaptive Level Configuration Generator
+app.post('/api/ai-game-master', async (req, res) => {
+  try {
+    const { gameId, levelId, skillProfile, recentMetrics } = req.body;
+    const safeGameId = gameId === 'spider_sense' ? 'spider_sense' : 'web_swing';
+    const safeLevelId = Math.max(1, Math.min(10, Math.round(Number(levelId) || 1)));
+
+    // Deterministic base configuration
+    const p = skillProfile || {};
+    const skillLevel = Math.max(1, Math.min(10, Math.round(Number(p.skillLevel) || 5)));
+    const reactionSkill = Math.max(1, Math.min(10, Math.round(Number(p.reactionSkill) || 5)));
+    const movementSkill = Math.max(1, Math.min(10, Math.round(Number(p.movementSkill) || 5)));
+    const consistency = Math.max(1, Math.min(10, Math.round(Number(p.consistency) || 5)));
+    const failures = Math.max(0, Math.round(Number(p.consecutiveFailures) || 0));
+    const successes = Math.max(0, Math.round(Number(p.consecutiveSuccesses) || 0));
+    const avgReaction = Math.max(250, Math.min(1500, Math.round(Number(p.averageReactionMs) || 650)));
+
+    const isStruggling = failures >= 1;
+    const isDominating = successes >= 2 && (Number(p.performanceScore) || 50) > 65;
+
+    // Local deterministic baseline
+    let baseDiff = Math.max(1, Math.min(10, Math.round(safeLevelId * 1.5 + (skillLevel - 5) * 0.5)));
+    if (failures >= 3) baseDiff = Math.max(1, baseDiff - 2);
+    else if (failures >= 1) baseDiff = Math.max(1, baseDiff - 1);
+    else if (successes >= 3) baseDiff = Math.min(10, baseDiff + 1);
+
+    let obstacleSpeed = Math.max(0.65, Math.min(1.85, 1.0 + (baseDiff - 5) * 0.08));
+    let reactionWindowMs = Math.max(280, Math.min(1400, 1000 - baseDiff * 70));
+    let anchorSize = Math.max(0.7, Math.min(1.5, 1.0 - (baseDiff - 5) * 0.04));
+    let spawnRate = Math.max(0.6, Math.min(1.6, 1.0 + (baseDiff - 5) * 0.06));
+    let spiderSenseRecharge = 1.0;
+    let secondChanceBoost = false;
+    let bonusLife = 0;
+
+    if (isStruggling) {
+      if (failures >= 4) {
+        secondChanceBoost = true;
+        bonusLife = 1;
+        obstacleSpeed *= 0.75;
+        reactionWindowMs = Math.min(1400, Math.round(reactionWindowMs * 1.35));
+        anchorSize = Math.min(1.5, anchorSize * 1.35);
+        spiderSenseRecharge = 1.6;
+      } else if (failures >= 2) {
+        obstacleSpeed *= 0.88;
+        reactionWindowMs = Math.min(1300, Math.round(reactionWindowMs * 1.18));
+        anchorSize = Math.min(1.35, anchorSize * 1.2);
+        spiderSenseRecharge = 1.3;
+      }
+    } else if (isDominating) {
+      obstacleSpeed = Math.min(1.75, obstacleSpeed * 1.18);
+      reactionWindowMs = Math.max(280, Math.round(reactionWindowMs * 0.88));
+      anchorSize = Math.max(0.75, anchorSize * 0.88);
+      spawnRate = Math.min(1.5, spawnRate * 1.2);
+    }
+
+    const baselineChallenge = {
+      gameId: safeGameId,
+      levelId: safeLevelId,
+      challengeType: isDominating ? 'Drone Ambush' : isStruggling ? 'Standard Circuit' : 'Rapid Web Sequence',
+      tacticalBrief: isStruggling
+        ? 'Anchor magnetism widened. Keep momentum steady.'
+        : isDominating
+        ? 'High velocity challenge sequence deployed.'
+        : 'Synchronize pendulum timing with rooftop beacons.',
+      aiAssistantVoice: isStruggling
+        ? 'Take your time, Spidey. Your instincts are kicking in.'
+        : isDominating
+        ? "You're getting predictable... let's see how you handle this!"
+        : 'Spider-Sense aligned. Good hunting out there!',
+      feedbackBanner: isStruggling
+        ? (failures >= 4 ? '🕷️ SPIDER-SENSE BOOST: INSTINCTS KICKING IN' : '🕷️ SPIDER-SENSE ADAPTING...')
+        : isDominating
+        ? '⚡ NEW THREAT PATTERN DETECTED'
+        : `🕷️ ADAPTIVE DIFFICULTY: LEVEL ${baseDiff}`,
+      difficulty: baseDiff,
+      obstacleSpeed: Math.round(obstacleSpeed * 100) / 100,
+      spawnRate: Math.round(spawnRate * 100) / 100,
+      reactionWindowMs: Math.round(reactionWindowMs),
+      anchorSize: Math.round(anchorSize * 100) / 100,
+      hazardCount: Math.min(36, Math.max(4, Math.round(safeLevelId * 4 + baseDiff * 1.5))),
+      patternComplexity: Math.min(10, Math.max(1, baseDiff)),
+      collectibleCount: Math.min(45, Math.max(6, Math.round(safeLevelId * 5 + 10))),
+      spiderSenseRecharge: Math.round(spiderSenseRecharge * 100) / 100,
+      secondChanceBoost,
+      bonusLife,
+      antiFrustrationActive: isStruggling,
+      antiBoredomActive: isDominating,
+    };
+
+    // Attempt Gemini Generation
+    try {
+      const client = getGeminiClient();
+      const prompt = `You are the Spider-Verse AI Game Master. Evaluate this player's telemetry and return a structured JSON level challenge configuration.
+
+TELEMETRY:
+Game: ${safeGameId}
+Base Level: ${safeLevelId}
+Skill Level: ${skillLevel}/10
+Reaction Skill: ${reactionSkill}/10 (average reaction time: ${avgReaction}ms)
+Movement Skill: ${movementSkill}/10
+Consistency: ${consistency}/10
+Consecutive Failures: ${failures}
+Consecutive Successes: ${successes}
+Player State: ${isStruggling ? 'STRUGGLING' : isDominating ? 'DOMINATING' : 'BALANCED'}
+
+INSTRUCTIONS:
+1. If player is STRUGGLING (failures >= 1):
+   - Reduce obstacleSpeed gradually.
+   - Increase reactionWindowMs (give more time).
+   - Increase anchorSize (make web anchors easier to target).
+   - If failures >= 4: set secondChanceBoost: true, bonusLife: 1.
+   - FeedbackBanner must be thematic (e.g., "🕷️ SPIDER-SENSE ADAPTING..." or "🕷️ SPIDER-SENSE BOOST").
+2. If player is DOMINATING (successes >= 2):
+   - Increase obstacleSpeed gradually.
+   - Tighten reactionWindowMs.
+   - Decrease anchorSize slightly.
+   - Introduce special challengeType (e.g. "Drone Ambush", "Spider-Sense Overload", "Rooftop Precision").
+   - FeedbackBanner must be "⚡ NEW THREAT PATTERN" or similar.
+3. Return ONLY a valid JSON object matching this schema, no markdown codeblocks:
+{
+  "challengeType": "Rapid Web Sequence" | "Drone Ambush" | "Rooftop Precision" | "Traffic Rush" | "Vertical Drop" | "Spider-Sense Overload" | "Perfect Swing Challenge" | "Combo Hunter" | "Standard Circuit",
+  "tacticalBrief": "Short 1-2 sentence comic briefing",
+  "aiAssistantVoice": "Short 1 sentence Spider-Man radio line",
+  "feedbackBanner": "Short HUD header",
+  "difficulty": integer between 1 and 10,
+  "obstacleSpeed": float between 0.65 and 1.85,
+  "spawnRate": float between 0.60 and 1.60,
+  "reactionWindowMs": integer between 280 and 1400,
+  "anchorSize": float between 0.70 and 1.50,
+  "hazardCount": integer between 4 and 36,
+  "patternComplexity": integer between 1 and 10,
+  "collectibleCount": integer between 6 and 45,
+  "spiderSenseRecharge": float between 0.6 and 1.8,
+  "secondChanceBoost": boolean,
+  "bonusLife": integer 0 or 1,
+  "antiFrustrationActive": boolean,
+  "antiBoredomActive": boolean
+}`;
+
+      const aiResponse = await client.models.generateContent({
+        model: 'gemini-3.1-flash-lite',
+        contents: prompt,
+        config: {
+          temperature: 0.4,
+          responseMimeType: 'application/json',
+        },
+      });
+
+      const text = aiResponse.text;
+      if (text && typeof text === 'string') {
+        const parsed = JSON.parse(text);
+        if (parsed && typeof parsed === 'object') {
+          // Strictly clamp and validate all AI numbers
+          const clamped = {
+            ...baselineChallenge,
+            challengeType: parsed.challengeType || baselineChallenge.challengeType,
+            tacticalBrief: String(parsed.tacticalBrief || baselineChallenge.tacticalBrief).trim(),
+            aiAssistantVoice: String(parsed.aiAssistantVoice || baselineChallenge.aiAssistantVoice).trim(),
+            feedbackBanner: String(parsed.feedbackBanner || baselineChallenge.feedbackBanner).trim(),
+            difficulty: Math.max(1, Math.min(10, Math.round(Number(parsed.difficulty) || baselineChallenge.difficulty))),
+            obstacleSpeed: Math.max(0.65, Math.min(1.85, Math.round((Number(parsed.obstacleSpeed) || baselineChallenge.obstacleSpeed) * 100) / 100)),
+            spawnRate: Math.max(0.6, Math.min(1.6, Math.round((Number(parsed.spawnRate) || baselineChallenge.spawnRate) * 100) / 100)),
+            reactionWindowMs: Math.max(280, Math.min(1400, Math.round(Number(parsed.reactionWindowMs) || baselineChallenge.reactionWindowMs))),
+            anchorSize: Math.max(0.7, Math.min(1.5, Math.round((Number(parsed.anchorSize) || baselineChallenge.anchorSize) * 100) / 100)),
+            hazardCount: Math.max(4, Math.min(36, Math.round(Number(parsed.hazardCount) || baselineChallenge.hazardCount))),
+            patternComplexity: Math.max(1, Math.min(10, Math.round(Number(parsed.patternComplexity) || baselineChallenge.patternComplexity))),
+            collectibleCount: Math.max(6, Math.min(45, Math.round(Number(parsed.collectibleCount) || baselineChallenge.collectibleCount))),
+            spiderSenseRecharge: Math.max(0.6, Math.min(1.8, Math.round((Number(parsed.spiderSenseRecharge) || baselineChallenge.spiderSenseRecharge) * 100) / 100)),
+            secondChanceBoost: Boolean(parsed.secondChanceBoost ?? baselineChallenge.secondChanceBoost),
+            bonusLife: Math.max(0, Math.min(1, Math.round(Number(parsed.bonusLife) || baselineChallenge.bonusLife))),
+            antiFrustrationActive: Boolean(parsed.antiFrustrationActive ?? isStruggling),
+            antiBoredomActive: Boolean(parsed.antiBoredomActive ?? isDominating),
+          };
+          return res.json(clamped);
+        }
+      }
+    } catch {
+      // AI unavailable or timeout: fall back gracefully to local deterministic baseline
+    }
+
+    return res.json(baselineChallenge);
+  } catch (err: any) {
+    console.error('[Game Master API] Error in /api/ai-game-master:', err);
+    return res.status(200).json({
+      gameId: req.body?.gameId || 'web_swing',
+      levelId: req.body?.levelId || 1,
+      challengeType: 'Standard Circuit',
+      tacticalBrief: 'Maintain steady web tension and focus.',
+      aiAssistantVoice: 'Spider-Sense active.',
+      feedbackBanner: '🕷️ ADAPTIVE DIFFICULTY ACTIVE',
+      difficulty: 5,
+      obstacleSpeed: 1.0,
+      spawnRate: 1.0,
+      reactionWindowMs: 650,
+      anchorSize: 1.0,
+      hazardCount: 12,
+      patternComplexity: 5,
+      collectibleCount: 20,
+      spiderSenseRecharge: 1.0,
+      secondChanceBoost: false,
+      bonusLife: 0,
+      antiFrustrationActive: false,
+      antiBoredomActive: false,
+    });
+  }
+});
+
 // Production Static Serving vs Development Dynamic Vite Middleware
 async function startServer() {
   const distPath = path.resolve(__dirname, 'dist');

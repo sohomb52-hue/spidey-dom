@@ -465,6 +465,117 @@
   animation: web-strand-dash 1s linear infinite, dimensional-web-pulse 2.5s ease-in-out infinite;
 }
 
+/* =========================================================================
+   GALLOP-INSPIRED SPIDER-VERSE LANDING SYSTEM (SCOPED TO LANDING PAGE)
+   ========================================================================= */
+:root {
+  --spidey-bg: #070707;
+  --spidey-surface: #0e0e12;
+  --spidey-surface-elevated: #14141a;
+  --spidey-fg: #F2EFE6;
+  --spidey-muted: rgba(242, 239, 230, 0.68);
+  --spidey-hairline: rgba(242, 239, 230, 0.14);
+  --spidey-accent: #FF3B2F;
+  --spidey-crimson: #dc2626;
+  --spidey-ink: #070707;
+}
+
+.gallop-landing {
+  background-color: var(--spidey-bg);
+  color: var(--spidey-fg);
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.gallop-display {
+  font-family: 'Anybody', sans-serif;
+}
+
+.gallop-mono {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallop-wordmark-outline {
+  font-family: 'Anybody', sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--spidey-accent);
+  text-shadow: 0 0 36px rgba(255, 59, 47, 0.18);
+}
+
+@media (min-width: 768px) {
+  .gallop-wordmark-outline {
+    -webkit-text-stroke: 2px var(--spidey-accent);
+  }
+}
+
+.spidey-riso-halftone {
+  background-image:
+    radial-gradient(rgba(7, 7, 7, 0.72) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(255, 59, 47, 0.28) 1px, transparent 1px);
+  background-size: 6px 6px, 9px 9px;
+  background-position: 0 0, 3px 3px;
+}
+
+.spidey-riso-photo {
+  filter: grayscale(0.18) contrast(1.22) saturate(1.38);
+}
+
+@keyframes gallop-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallop-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gallop-marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.gallop-marquee-wrap:hover .gallop-marquee-track,
+.gallop-marquee-wrap:focus-within .gallop-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Custom Hairline Range Slider for Gauntlet Builder */
+.gallop-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(242, 239, 230, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.gallop-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #FF3B2F;
+  border: 2px solid #F2EFE6;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.gallop-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.gallop-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: #FF3B2F;
+  border: 2px solid #F2EFE6;
+  cursor: pointer;
+}
+
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-3d,
@@ -483,7 +594,8 @@
   .animate-spidey-perch,
   .animate-impact-pop,
   .animate-bubble-expand,
-  .animate-web-pull {
+  .animate-web-pull,
+  .gallop-marquee-track {
     animation: none !important;
     transform: none !important;
     transition: none !important;

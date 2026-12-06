@@ -17,8 +17,10 @@ export default defineConfig(() => {
     build: {
       target: 'esnext',
       cssCodeSplit: true,
+      reportCompressedSize: false,
       chunkSizeWarningLimit: 1200,
       rollupOptions: {
+        treeshake: true,
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {

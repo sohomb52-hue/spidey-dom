@@ -109,6 +109,12 @@ service cloud.firestore {
         allow create, update: if isOwner(userId) && isValidAchievement(incoming());
         allow delete: if false;
       }
+
+      // AI Game Master adaptive skill profile
+      match /gameMaster/{docId} {
+        allow get, list, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
     }
   }
 }
