@@ -1067,51 +1067,51 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
 
   return (
     <section className="space-y-6" id="spider-sense-danger-game">
-      {/* Dark Crimson Comic Hero Banner */}
-      <div className="border-4 sm:border-6 border-[#1b1b20] bg-gradient-to-r from-[#07070b] via-[#1c102b] to-[#dc2626] text-white p-4 sm:p-6 ink-shadow-red-multi relative overflow-hidden">
-        <div className="comic-dots-red absolute inset-0 opacity-25 pointer-events-none" />
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+      {/* Header Banner */}
+      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md text-white p-5 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="bg-[#facc15] text-[#07070b] font-comic text-xs font-black px-2.5 py-0.5 uppercase border border-white">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
                 3D REFLEX ENGINE #08
               </span>
-              <span className="bg-[#dc2626] text-white font-comic text-xs font-black px-2 py-0.5 uppercase">
+              <span className="text-white/25" aria-hidden="true">/</span>
+              <span className="haplo-mono text-[10px] text-[#ffb02e]">
                 THREE.JS HELIPAD ARENA
               </span>
             </div>
-            <h1 className="font-comic text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">
-              SPIDER-SENSE 3D: DANGER DETECTOR
+            <h1 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
+              Spider-Sense 3D: Danger Detector
             </h1>
-            <p className="font-comic text-xs sm:text-sm font-semibold text-white/90 mt-1 max-w-xl">
-              Dodge 3D charging cabs, Rhino armor rushes, laser sweeps, and Goblin bombs from a dark Manhattan rooftop helipad!
+            <p className="text-xs sm:text-sm font-light text-white/65 mt-1.5 max-w-xl leading-relaxed">
+              Evade 3D charging cabs, Rhino armor rushes, laser sweeps, and Goblin bombs from a nocturnal Manhattan rooftop helipad.
             </p>
           </div>
 
           <button
             type="button"
             onClick={onBackToArcade}
-            className="bg-white hover:bg-[#ffdf9f] text-[#1b1b20] border-2 border-[#1b1b20] px-3.5 py-2 font-comic text-xs font-black uppercase flex items-center gap-1.5 ink-btn ink-shadow-sm cursor-pointer"
+            className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#060b14]/80 text-white px-4 py-2 haplo-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 text-[#8fc3e6]" />
             <span>EXIT TO ARCADE</span>
           </button>
         </div>
       </div>
 
       {inLevelSelect && (
-        <div className="border-4 border-[#1b1b20] bg-[#fffbf0] p-5 sm:p-7 ink-shadow-lg space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b-3 border-[#1b1b20] pb-4">
+        <div className="border border-white/14 bg-[#0a1729]/80 backdrop-blur-md p-5 sm:p-7 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4">
             <div>
-              <h2 className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20]">
-                SELECT REFLEX STAGE & DIFFICULTY
+              <h2 className="text-xl sm:text-2xl font-light text-white">
+                Select Reflex Stage & Difficulty
               </h2>
-              <p className="font-comic text-xs text-[#5b403d] font-bold mt-0.5">
+              <p className="text-xs font-light text-white/60 mt-1">
                 React before 3D incoming threats strike the helipad to earn 3-star mastery.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-white border-2 border-[#1b1b20] p-1 ink-shadow-xs">
+            <div className="flex flex-wrap items-center gap-1 border border-white/18 bg-[#060b14] p-1">
               {['EASY', 'NORMAL', 'HARD', 'SPIDER_SENSE'].map((d) => (
                 <button
                   key={d}
@@ -1120,10 +1120,10 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     playSound('click');
                     setDifficulty(d);
                   }}
-                  className={`px-2.5 py-1 font-comic text-[10px] sm:text-xs font-black uppercase transition-all cursor-pointer ${
+                  className={`min-h-[36px] px-3 py-1.5 haplo-mono text-[10px] cursor-pointer transition-colors ${
                     difficulty === d
-                      ? 'bg-[#dc2626] text-white'
-                      : 'bg-transparent text-[#1b1b20] hover:bg-gray-100'
+                      ? 'bg-[#8fc3e6] text-[#060b14]'
+                      : 'text-white/70 hover:text-white'
                   }`}
                 >
                   {d.replace('_', ' ')}
@@ -1133,58 +1133,58 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
           </div>
 
           {/* AI Game Master Card */}
-          <div className="bg-[#0b0d16] text-white p-4 border-3 border-[#ff3b2f] ink-shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="bg-[#060b14]/85 text-white p-4 border border-[#8fc3e6]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1 max-w-xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#ff3b2f] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase flex items-center gap-1">
-                  <Zap className="w-3 h-3 text-[#facc15]" />
-                  AI GAME MASTER • REFLEX CALIBRATION
+                <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-[#ffb02e]" />
+                  AI GAME MASTER · REFLEX CALIBRATION
                 </span>
-                <span className="bg-[#facc15] text-[#07070b] font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                  RANK: {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
+                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                  RANK {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
                 </span>
                 {adaptiveChallenge?.secondChanceBoost && (
-                  <span className="bg-green-600 text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
+                  <span className="haplo-mono text-[9px] text-[#8fc3e6] border border-[#8fc3e6]/45 px-2 py-0.5">
                     SECOND CHANCE: +1 HEART
                   </span>
                 )}
               </div>
-              <p className="font-comic text-xs text-white/90 font-semibold">
+              <p className="text-xs font-light text-white/70">
                 {adaptiveChallenge?.tacticalBrief ||
                   'Precognitive reflex engine measures your 3D dodge reaction speed in milliseconds.'}
               </p>
               {adaptiveChallenge?.aiAssistantVoice && (
-                <p className="font-comic text-[11px] text-[#facc15] italic">
-                  "{adaptiveChallenge.aiAssistantVoice}"
+                <p className="text-[11px] font-light text-[#ffb02e] italic">
+                  “{adaptiveChallenge.aiAssistantVoice}”
                 </p>
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-3 bg-white/10 p-2.5 border border-white/20 text-center min-w-[240px]">
-              <div>
-                <span className="text-[9px] text-white/70 block font-black uppercase">REACTION</span>
-                <span className="font-mono text-sm font-black text-[#38bdf8]">
+            <div className="grid grid-cols-3 border border-white/14 bg-[#0a1729] divide-x divide-white/10 text-center min-w-[240px]">
+              <div className="px-3 py-2">
+                <span className="haplo-mono text-[9px] text-white/45 block">REACTION</span>
+                <span className="haplo-mono text-sm text-[#8fc3e6]">
                   {skillProfile.reactionSkill}/10
                 </span>
-                <span className="text-[9px] text-white/50 block font-mono">
+                <span className="haplo-mono text-[9px] text-white/40 block">
                   {skillProfile.averageReactionMs}ms
                 </span>
               </div>
-              <div>
-                <span className="text-[9px] text-white/70 block font-black uppercase">WINDOW</span>
-                <span className="font-mono text-sm font-black text-[#facc15]">
+              <div className="px-3 py-2">
+                <span className="haplo-mono text-[9px] text-white/45 block">WINDOW</span>
+                <span className="haplo-mono text-sm text-[#ffb02e]">
                   {adaptiveChallenge
                     ? `${(adaptiveChallenge.reactionWindowMs / 1000).toFixed(2)}s`
                     : '0.95s'}
                 </span>
-                <span className="text-[9px] text-white/50 block font-mono">DODGE TIME</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">DODGE</span>
               </div>
-              <div>
-                <span className="text-[9px] text-white/70 block font-black uppercase">CONSISTENCY</span>
-                <span className="font-mono text-sm font-black text-green-400">
+              <div className="px-3 py-2">
+                <span className="haplo-mono text-[9px] text-white/45 block">CONSISTENCY</span>
+                <span className="haplo-mono text-sm text-white">
                   {skillProfile.consistency}/10
                 </span>
-                <span className="text-[9px] text-white/50 block font-mono">
+                <span className="haplo-mono text-[9px] text-white/40 block">
                   {skillProfile.performanceScore}% ACC
                 </span>
               </div>
@@ -1205,28 +1205,28 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               return (
                 <div
                   key={lvl.id}
-                  className={`border-3 border-[#1b1b20] p-4 flex flex-col justify-between transition-all ${
+                  className={`border p-5 flex flex-col justify-between transition-colors ${
                     isLocked
-                      ? 'bg-gray-100 opacity-60 border-dashed'
-                      : 'bg-white hover:bg-[#fffdf0] ink-shadow-md'
+                      ? 'border-white/10 bg-[#060b14]/50 opacity-55'
+                      : 'border-white/14 hover:border-[#8fc3e6]/60 bg-[#060b14]/85'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="bg-[#1b1b20] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                        STAGE {lvl.id} • {lvl.threatCount} THREATS
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                        STAGE {lvl.id} · {lvl.threatCount} THREATS
                       </span>
                       {isLocked ? (
-                        <span className="flex items-center gap-1 font-comic text-[10px] font-black text-gray-500 uppercase">
+                        <span className="flex items-center gap-1 haplo-mono text-[10px] text-white/45">
                           <Lock className="w-3 h-3" /> LOCKED
                         </span>
                       ) : (
-                        <div className="flex gap-1 text-[#facc15]">
+                        <div className="flex gap-1">
                           {[1, 2, 3].map((star) => (
                             <Star
                               key={star}
                               className={`w-3.5 h-3.5 ${
-                                star <= prog.stars ? 'fill-[#facc15] text-[#facc15]' : 'text-gray-300'
+                                star <= prog.stars ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
                               }`}
                             />
                           ))}
@@ -1234,47 +1234,37 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       )}
                     </div>
 
-                    <h3 className="font-comic text-lg font-black uppercase text-[#1b1b20] leading-tight">
+                    <h3 className="text-lg font-normal text-white leading-snug">
                       {lvl.name}
                     </h3>
-                    <p className="font-comic text-[11px] font-black text-[#dc2626] uppercase">
+                    <p className="haplo-mono text-[10px] text-[#ffb02e] mt-0.5">
                       {lvl.subtitle}
                     </p>
-                    <p className="text-xs text-[#5b403d] font-sans mt-2 line-clamp-2">
+                    <p className="text-xs font-light text-white/60 mt-2 line-clamp-2 leading-relaxed">
                       {lvl.description}
                     </p>
 
-                    <div className="mt-3 pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[10px] font-comic font-bold text-[#1b1b20]">
-                      <div>
-                        WINDOW: <span className="font-black text-[#dc2626]">{lvl.baseReactionWindow}s</span>
-                      </div>
-                      <div>
-                        PERFECT TARGET: <span className="font-black text-[#ca8a04]">{lvl.perfectDodgeTarget}</span>
-                      </div>
-                      <div>
-                        BEST SCORE: <span className="font-black">{prog.bestScore.toLocaleString()}</span>
-                      </div>
-                      <div>
-                        XP REWARD: <span className="font-black text-[#16a34a]">+{lvl.xpReward} XP</span>
-                      </div>
+                    <div className="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 haplo-mono text-[10px] text-white/75">
+                      <div>WINDOW: {lvl.baseReactionWindow}s</div>
+                      <div>PERFECT: {lvl.perfectDodgeTarget}</div>
+                      <div>BEST: {prog.bestScore.toLocaleString()}</div>
+                      <div className="text-[#8fc3e6]">+{lvl.xpReward} XP</div>
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t-2 border-[#1b1b20]">
-                    <button
-                      type="button"
-                      disabled={isLocked}
-                      onClick={() => startLevel(lvl.id)}
-                      className={`w-full py-2 px-3 font-comic text-xs font-black uppercase flex items-center justify-center gap-1.5 ${
-                        isLocked
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                          : 'bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] ink-btn cursor-pointer'
-                      }`}
-                    >
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>{isLocked ? `LOCKED (CLEAR STAGE ${lvl.id - 1})` : 'LAUNCH 3D ARENA'}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => startLevel(lvl.id)}
+                    className={`mt-5 w-full min-h-[44px] py-2.5 px-3 haplo-mono text-[10px] flex items-center justify-center gap-2 transition-colors ${
+                      isLocked
+                        ? 'border border-white/12 text-white/40 cursor-not-allowed'
+                        : 'border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] cursor-pointer'
+                    }`}
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>{isLocked ? `CLEAR STAGE ${lvl.id - 1}` : 'LAUNCH 3D ARENA'}</span>
+                  </button>
                 </div>
               );
             })}
@@ -1283,53 +1273,50 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
       )}
 
       {!inLevelSelect && (
-        <div className="border-4 sm:border-6 border-[#1b1b20] bg-[#07070b] p-2 sm:p-4 ink-shadow-xl space-y-3">
+        <div className="border border-white/14 bg-[#060b14] p-3 sm:p-4 space-y-3">
           {/* HUD Bar */}
-          <div className="bg-[#0e101a] text-white p-2.5 sm:p-3 border-2 border-white/25 flex flex-wrap items-center justify-between gap-3 text-xs font-comic font-black uppercase">
+          <div className="bg-[#0a1729] text-white p-3 border border-white/12 flex flex-wrap items-center justify-between gap-3 haplo-mono text-[10px]">
             <div className="flex items-center gap-3">
-              <span className="bg-[#ff3b2f] px-2 py-0.5 border border-white/40">
+              <span className="text-[#8fc3e6]">
                 STAGE {currentLevelConfig.id}: {currentLevelConfig.name}
               </span>
-              <span className="text-[#facc15]">
-                WAVE:{' '}
-                <span className="text-white font-mono">
-                  {threatsCleared}/{currentLevelConfig.threatCount}
-                </span>
+              <span className="text-[#ffb02e] tabular-nums">
+                WAVE {threatsCleared}/{currentLevelConfig.threatCount}
               </span>
             </div>
 
-            <div className="flex items-center gap-1">
-              <span>LIVES:</span>
-              <div className="flex gap-1 text-[#dc2626]">
+            <div className="flex items-center gap-1.5">
+              <span className="text-white/50">LIVES</span>
+              <div className="flex gap-1 text-[#ef4444]">
                 {Array.from({ length: Math.max(3, lives) }, (_, i) => i + 1).map((l) => (
                   <Heart
                     key={l}
                     className={`w-4 h-4 ${
                       l <= lives
                         ? l > 3
-                          ? 'fill-[#facc15] text-[#facc15]'
-                          : 'fill-[#dc2626]'
-                        : 'text-gray-600'
+                          ? 'fill-[#ffb02e] text-[#ffb02e]'
+                          : 'fill-[#ef4444]'
+                        : 'text-white/15'
                     }`}
                   />
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 tabular-nums">
               <span>
-                SCORE: <span className="text-[#38bdf8] font-mono">{score.toLocaleString()}</span>
+                SCORE <strong className="text-[#8fc3e6]">{score.toLocaleString()}</strong>
               </span>
               <span
                 className={`px-2 py-0.5 border ${
-                  combo > 1 ? 'bg-[#dc2626] text-white border-white/60' : 'bg-white/10 text-white/70 border-white/20'
+                  combo > 1 ? 'border-[#ffb02e] text-[#ffb02e]' : 'border-white/20 text-white/65'
                 }`}
               >
-                {combo}x COMBO
+                {combo}x
               </span>
               {fastestReactionSec !== null && (
-                <span className="hidden sm:inline text-green-400 font-mono">
-                  FASTEST: {fastestReactionSec.toFixed(3)}s
+                <span className="hidden sm:inline text-[#8fc3e6]">
+                  FASTEST {fastestReactionSec.toFixed(3)}s
                 </span>
               )}
             </div>
@@ -1344,7 +1331,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPaused(eng.isPaused);
                   playSound('click');
                 }}
-                className="bg-white hover:bg-gray-200 text-[#07070b] px-2.5 py-1 font-comic text-[11px] font-black cursor-pointer"
+                className="min-h-[36px] border border-white/25 hover:border-[#8fc3e6] text-white px-3 py-1 haplo-mono text-[10px] cursor-pointer"
               >
                 {isPaused ? 'RESUME' : 'PAUSE'}
               </button>
@@ -1354,7 +1341,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                   engineRef.current.isPlaying = false;
                   setInLevelSelect(true);
                 }}
-                className="bg-[#dc2626] hover:bg-[#b8121d] text-white px-2.5 py-1 font-comic text-[11px] font-black cursor-pointer"
+                className="min-h-[36px] border border-[#ef4444]/60 hover:border-[#ef4444] text-[#ef4444] px-3 py-1 haplo-mono text-[10px] cursor-pointer"
               >
                 STAGES
               </button>
@@ -1363,63 +1350,60 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
 
           {/* 3D WebGL Viewport Container */}
           <div
-            className={`relative w-full h-[380px] sm:h-[460px] border-3 border-[#ff3b2f]/60 bg-[#07070b] overflow-hidden select-none ${
+            className={`relative w-full h-[380px] sm:h-[460px] border border-[#8fc3e6]/30 bg-[#060b14] overflow-hidden select-none ${
               screenShake ? 'shake-comic' : ''
             }`}
           >
             <div ref={mountRef} className="w-full h-full" />
 
-            {/* Top Center Feedback Chip */}
             {feedbackText && (
-              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none text-center bg-[#07070b]/95 border-2 border-white/80 px-4 py-1.5 ink-shadow-sm">
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none text-center bg-[#060b14]/95 border border-white/25 px-4 py-1.5">
                 <div
-                  className="font-comic text-sm sm:text-base font-black uppercase"
+                  className="haplo-mono text-xs sm:text-sm"
                   style={{ color: feedbackText.color }}
                 >
                   {feedbackText.text}
                 </div>
                 {feedbackText.sub && (
-                  <div className="font-comic text-[10px] text-white/90 uppercase font-bold">
+                  <div className="haplo-mono text-[9px] text-white/75 mt-0.5">
                     {feedbackText.sub}
                   </div>
                 )}
               </div>
             )}
 
-            {/* Incoming Threat Prompt Banner (Bottom Overlay above buttons, never blocks Spider-Man) */}
             {activeDanger && isPlaying && !isPaused && (
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-md pointer-events-none">
-                <div className="bg-[#07070b]/95 border-2 border-[#facc15] px-4 py-2 text-white ink-shadow-md">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="font-comic text-[11px] font-black uppercase text-[#ff3b2f]">
+                <div className="bg-[#060b14]/92 border border-[#ffb02e]/60 px-4 py-2.5 text-white">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="haplo-mono text-[10px] text-[#ffb02e]">
                       SPIDER-SENSE: {activeDanger.name}
                     </span>
-                    <span className="font-mono text-[11px] font-black text-[#facc15]">
+                    <span className="haplo-mono text-[10px] text-white tabular-nums">
                       {windowPct}%
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-white/15 overflow-hidden mb-1.5">
+                  <div className="w-full h-1.5 bg-white/15 overflow-hidden mb-1.5">
                     <div
                       className="h-full transition-none"
                       style={{
                         width: `${windowPct}%`,
-                        backgroundColor: windowPct < 35 ? '#ff3b2f' : '#facc15',
+                        backgroundColor: windowPct < 35 ? '#ef4444' : '#8fc3e6',
                       }}
                     />
                   </div>
-                  <div className="text-center font-comic text-xs sm:text-sm font-black uppercase text-[#facc15]">
+                  <div className="text-center haplo-mono text-[11px] text-[#8fc3e6]">
                     {activeDanger.actionHint}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Pause Banner */}
             {isPaused && !gameOver && !levelVictory && (
-              <div className="absolute inset-0 bg-[#07070b]/85 flex items-center justify-center z-40">
-                <div className="bg-[#11131e] border-3 border-[#facc15] px-8 py-5 text-center space-y-3">
-                  <h3 className="font-comic text-2xl font-black text-white uppercase">
-                    ARENA PAUSED
+              <div className="absolute inset-0 bg-[#060b14]/88 backdrop-blur-sm flex items-center justify-center z-40">
+                <div className="bg-[#0a1729] border border-white/18 px-8 py-6 text-center space-y-4">
+                  <h3 className="text-2xl font-light text-white">
+                    Arena Paused
                   </h3>
                   <button
                     type="button"
@@ -1428,7 +1412,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       setIsPaused(false);
                       playSound('click');
                     }}
-                    className="bg-[#ff3b2f] text-white px-5 py-2 font-comic text-xs font-black uppercase border-2 border-white cursor-pointer"
+                    className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
                   >
                     RESUME REFLEX TEST
                   </button>
@@ -1436,76 +1420,74 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               </div>
             )}
 
-            {/* Countdown Overlay */}
             {countdown !== null && (
-              <div className="absolute inset-0 bg-[#07070b]/75 flex items-center justify-center pointer-events-none z-40">
-                <div className="text-center font-comic font-black text-white">
-                  <div className="text-7xl sm:text-8xl text-[#facc15] drop-shadow-[0_6px_0_#07070b]">
+              <div className="absolute inset-0 bg-[#060b14]/75 flex items-center justify-center pointer-events-none z-40">
+                <div className="text-center text-white">
+                  <div className="text-7xl sm:text-8xl font-light text-[#ffb02e] tabular-nums">
                     {countdown}
                   </div>
-                  <div className="text-lg sm:text-2xl uppercase tracking-widest text-[#ff3b2f]">
-                    BRACE YOUR SPIDER-SENSE!
+                  <div className="haplo-mono text-xs sm:text-sm tracking-[0.2em] text-[#8fc3e6] mt-2">
+                    BRACE YOUR SPIDER-SENSE
                   </div>
                 </div>
               </div>
             )}
 
-            {/* Level Victory Modal */}
             {levelVictory && (
-              <div className="absolute inset-0 bg-[#07070b]/90 flex items-center justify-center z-50 p-4">
-                <div className="bg-[#fffdf0] border-4 sm:border-6 border-[#1b1b20] p-6 max-w-md w-full text-center ink-shadow-2xl space-y-4">
-                  <div className="bg-[#16a34a] text-white font-comic text-xs font-black px-3 py-1 uppercase inline-block border-2 border-[#1b1b20]">
-                    REFLEX STAGE CLEARED!
-                  </div>
-                  <h3 className="font-comic text-3xl font-black uppercase text-[#1b1b20]">
+              <div className="absolute inset-0 bg-[#060b14]/90 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                <div className="bg-[#0a1729] border border-[#8fc3e6]/45 p-6 max-w-md w-full text-center space-y-4">
+                  <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                    REFLEX STAGE CLEARED
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-light text-white">
                     {currentLevelConfig.name}
                   </h3>
 
-                  <div className="flex justify-center gap-2 text-[#facc15] my-2">
+                  <div className="flex justify-center gap-2 my-2">
                     {[1, 2, 3].map((star) => (
                       <Star
                         key={star}
-                        className={`w-8 h-8 ${
-                          star <= levelStarsWon ? 'fill-[#facc15] text-[#facc15]' : 'text-gray-300'
+                        className={`w-7 h-7 ${
+                          star <= levelStarsWon ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
                         }`}
                       />
                     ))}
                   </div>
 
-                  <div className="bg-white border-2 border-[#1b1b20] p-3 text-left font-comic text-xs font-bold text-[#1b1b20] space-y-1">
+                  <div className="bg-[#060b14] border border-white/14 p-3.5 text-left haplo-mono text-[11px] text-white/80 space-y-1.5">
                     <div className="flex justify-between">
-                      <span>THREATS CLEARED:</span>
-                      <span className="font-black text-[#dc2626]">
+                      <span>THREATS CLEARED</span>
+                      <span className="text-[#8fc3e6]">
                         {threatsCleared}/{currentLevelConfig.threatCount}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>FINAL SCORE:</span>
-                      <span className="font-black text-[#0284c7]">{score.toLocaleString()} PTS</span>
+                      <span>FINAL SCORE</span>
+                      <span className="text-[#ffb02e]">{score.toLocaleString()} PTS</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>PERFECT DODGES:</span>
-                      <span className="font-black text-[#ca8a04]">
+                      <span>PERFECT DODGES</span>
+                      <span>
                         {perfectDodges}/{currentLevelConfig.perfectDodgeTarget}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>FASTEST REACTION:</span>
-                      <span className="font-black text-[#16a34a]">
+                      <span>FASTEST REACTION</span>
+                      <span className="text-[#8fc3e6]">
                         {fastestReactionSec ? `${fastestReactionSec.toFixed(3)}s` : 'N/A'}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-gray-200 pt-1 text-[#16a34a]">
-                      <span>XP REWARD:</span>
-                      <span className="font-black">+{currentLevelConfig.xpReward} XP</span>
+                    <div className="flex justify-between border-t border-white/10 pt-1.5 text-[#8fc3e6]">
+                      <span>XP REWARD</span>
+                      <span>+{currentLevelConfig.xpReward} XP</span>
                     </div>
                   </div>
 
-                  <div className="flex gap-2 justify-center pt-2">
+                  <div className="flex gap-2.5 justify-center pt-2">
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="bg-white text-[#1b1b20] border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs font-black uppercase ink-btn cursor-pointer"
+                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
                     >
                       RETRY
                     </button>
@@ -1513,7 +1495,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => startLevel(selectedLevelId + 1)}
-                        className="bg-[#dc2626] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase ink-btn flex items-center gap-1.5 cursor-pointer"
+                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <span>NEXT STAGE</span>
                         <ArrowRight className="w-4 h-4" />
@@ -1522,7 +1504,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => setInLevelSelect(true)}
-                        className="bg-[#16a34a] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase ink-btn cursor-pointer"
+                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
                       >
                         STAGE SELECT
                       </button>
@@ -1532,27 +1514,24 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
               </div>
             )}
 
-            {/* Game Over Modal */}
             {gameOver && (
-              <div className="absolute inset-0 bg-[#07070b]/90 flex items-center justify-center z-50 p-4">
-                <div className="bg-[#fffdf0] border-4 sm:border-6 border-[#1b1b20] p-6 text-center max-w-sm w-full ink-shadow-2xl space-y-4">
-                  <div className="bg-[#dc2626] text-white font-comic text-xs font-black px-3 py-1 uppercase inline-block border-2 border-[#1b1b20]">
-                    REFLEX OVERLOAD!
-                  </div>
-                  <h3 className="font-comic text-2xl font-black uppercase text-[#1b1b20]">
-                    KNOCKED OUT!
+              <div className="absolute inset-0 bg-[#060b14]/92 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                <div className="bg-[#0a1729] border border-[#ef4444]/50 p-6 text-center max-w-sm w-full space-y-4">
+                  <span className="haplo-mono text-[10px] text-[#ef4444]">
+                    REFLEX OVERLOAD
+                  </span>
+                  <h3 className="text-2xl font-light text-white">
+                    Knocked Out
                   </h3>
-                  <p className="font-comic text-xs font-bold text-[#5b403d]">
-                    Threats Cleared:{' '}
-                    <span className="text-[#dc2626] font-black">{threatsCleared}</span> • Score:{' '}
-                    <span className="text-[#0284c7] font-black">{score.toLocaleString()}</span>
+                  <p className="haplo-mono text-xs text-white/65 tabular-nums">
+                    Threats: {threatsCleared} · Score: {score.toLocaleString()}
                   </p>
 
-                  <div className="flex gap-2 justify-center pt-2">
+                  <div className="flex gap-2.5 justify-center pt-2">
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="bg-[#dc2626] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase ink-btn flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>TRY AGAIN</span>
@@ -1560,7 +1539,7 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => setInLevelSelect(true)}
-                      className="bg-white text-[#1b1b20] border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs font-black uppercase ink-btn cursor-pointer"
+                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
                     >
                       STAGES
                     </button>
@@ -1570,22 +1549,25 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
             )}
           </div>
 
-          {/* Bottom Tactile Action Dock (Mobile & Desktop 44px+ Hit Targets) */}
-          <div className="bg-[#11131e] border-2 border-white/20 p-3 space-y-3 text-white">
-            <div className="flex items-center justify-between gap-3 bg-[#07070b] p-2 border border-white/20">
-              <div className="flex items-center gap-2 flex-1">
-                <div className="w-7 h-7 bg-[#facc15] text-[#07070b] flex items-center justify-center font-black">
+          {/* Bottom Tactile Action Dock */}
+          <div className="bg-[#0a1729] border border-white/12 p-3 space-y-3 text-white">
+            <div className="flex items-center justify-between gap-3 bg-[#060b14] p-2.5 border border-white/12">
+              <div className="flex items-center gap-2.5 flex-1">
+                <div className="w-7 h-7 border border-[#ffb02e]/50 text-[#ffb02e] flex items-center justify-center">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div className="flex-1">
-                  <div className="flex justify-between text-[10px] font-comic font-black uppercase">
+                  <div className="flex justify-between haplo-mono text-[9px] text-white/60 mb-1">
                     <span>SPIDER-SENSE TIME WARP</span>
                     <span>{spiderSenseEnergy}%</span>
                   </div>
-                  <div className="w-full bg-white/15 h-2.5 border border-white/25">
+                  <div className="w-full bg-white/10 h-2 border border-white/10">
                     <div
-                      className="h-full bg-gradient-to-r from-[#facc15] to-[#ff3b2f] transition-all"
-                      style={{ width: `${spiderSenseEnergy}%` }}
+                      className="h-full transition-all"
+                      style={{
+                        width: `${spiderSenseEnergy}%`,
+                        background: 'linear-gradient(90deg, #8fc3e6, #ffb02e)',
+                      }}
                     />
                   </div>
                 </div>
@@ -1595,56 +1577,56 @@ export const SpiderSenseGame = ({ onBackToArcade, onAddScore }) => {
                 type="button"
                 onClick={triggerSpiderSenseSlowMo}
                 disabled={spiderSenseEnergy < 40 || isSlowMoActive}
-                className="bg-[#facc15] hover:bg-[#fde047] disabled:opacity-40 text-[#07070b] border-2 border-white/60 px-3 py-2 min-h-[44px] font-comic text-[10px] font-black uppercase cursor-pointer"
+                className="border border-[#ffb02e]/60 hover:border-[#ffb02e] disabled:opacity-40 text-[#ffb02e] px-3 py-2 min-h-[44px] haplo-mono text-[10px] cursor-pointer"
               >
                 {isSlowMoActive ? 'ACTIVE' : 'SLOW-MO [E]'}
               </button>
             </div>
 
-            <div className="grid grid-cols-5 gap-2 font-comic text-xs font-black uppercase">
+            <div className="grid grid-cols-5 gap-2 haplo-mono text-[10px]">
               <button
                 type="button"
                 onClick={() => handleAction('LEFT')}
-                className="bg-[#1e293b] hover:bg-[#334155] text-white border-2 border-white/30 py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-white/20 hover:border-[#8fc3e6] bg-[#060b14] text-white py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">←</span>
-                <span className="text-[10px] mt-0.5">LEFT [A]</span>
+                <span className="text-[9px] mt-0.5 text-white/65">LEFT [A]</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAction('JUMP')}
-                className="bg-[#0284c7] hover:bg-[#0369a1] text-white border-2 border-white/40 py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#8fc3e6]/45 hover:border-[#8fc3e6] bg-[#060b14] text-[#8fc3e6] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">↑</span>
-                <span className="text-[10px] mt-0.5">JUMP [W]</span>
+                <span className="text-[9px] mt-0.5">JUMP [W]</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAction('WEB')}
-                className="bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-white/60 py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer transition-colors"
               >
-                <span className="text-xs font-black">WEB</span>
-                <span className="text-[10px] mt-0.5">[SPACE]</span>
+                <span className="text-[11px]">WEB</span>
+                <span className="text-[9px] mt-0.5">[SPACE]</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAction('DUCK')}
-                className="bg-[#b45309] hover:bg-[#92400e] text-white border-2 border-white/40 py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-[#ffb02e]/45 hover:border-[#ffb02e] bg-[#060b14] text-[#ffb02e] py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">↓</span>
-                <span className="text-[10px] mt-0.5">DUCK [S]</span>
+                <span className="text-[9px] mt-0.5">DUCK [S]</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleAction('RIGHT')}
-                className="bg-[#1e293b] hover:bg-[#334155] text-white border-2 border-white/30 py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
+                className="border border-white/20 hover:border-[#8fc3e6] bg-[#060b14] text-white py-3 px-1 min-h-[52px] flex flex-col items-center justify-center active:scale-95 cursor-pointer"
               >
                 <span className="text-base">→</span>
-                <span className="text-[10px] mt-0.5">RIGHT [D]</span>
+                <span className="text-[9px] mt-0.5 text-white/65">RIGHT [D]</span>
               </button>
             </div>
           </div>

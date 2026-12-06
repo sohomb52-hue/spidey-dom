@@ -24,70 +24,81 @@ export const RealStoryModal: React.FC<RealStoryModalProps> = ({
   onClose
 }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('modal-open');
-      return () => document.body.classList.remove('modal-open');
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    document.body.classList.add('modal-open');
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('modal-open');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1b1b20]/75 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="comic-halftone absolute inset-0 pointer-events-none" />
-      <div className="relative bg-white border-4 border-[#1b1b20] max-w-xl w-full p-4 sm:p-6 ink-shadow-xl z-10">
-        {/* Header Banner */}
-        <div className="flex items-start justify-between border-b-4 border-[#1b1b20] pb-3 mb-4">
-          <div className="flex flex-wrap items-center gap-2">
+    <div
+      role="dialog"
+      aria-modal="true"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
+    >
+      <div className="relative bg-[#0a1729] border border-white/16 max-w-xl w-full p-6 sm:p-8 shadow-[0_24px_64px_rgba(4,7,13,0.8)] space-y-5">
+        <div className="flex items-start justify-between border-b border-white/12 pb-4">
+          <div className="flex flex-wrap items-center gap-3">
             <span
-              className={`text-white font-comic text-xs sm:text-sm font-black px-2.5 py-1 uppercase border-2 border-[#1b1b20] ${
-                isCorrect ? 'bg-[#b8121d]' : 'bg-[#006398]'
+              className={`haplo-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border ${
+                isCorrect
+                  ? 'border-[#8fc3e6]/60 bg-[#8fc3e6]/12 text-[#8fc3e6]'
+                  : 'border-[#ef4444]/60 bg-[#ef4444]/12 text-[#ef4444]'
               }`}
             >
               {badgeText}
             </span>
-            <span className="text-[#006398] font-comic text-base sm:text-lg font-black">
+            <span className="haplo-mono text-sm text-[#ffb02e]">
               {scoreText}
             </span>
           </div>
           <button
+            type="button"
             onClick={() => {
               playSound('click');
               onClose();
             }}
-            className="w-8 h-8 bg-[#eae7ee] border-2 border-[#1b1b20] flex items-center justify-center font-black text-[#1b1b20] hover:bg-[#b8121d] hover:text-white transition-colors ink-btn"
+            aria-label="Close canon modal"
+            className="min-w-[38px] min-h-[38px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Comic Did You Know Speech Bubble */}
-        <div className="bg-[#ffdf9f] border-3 border-[#1b1b20] p-4 mb-4 relative bubble-bottom ink-shadow-sm">
-          <span className="font-comic text-[10px] sm:text-[11px] font-black text-[#765700] uppercase block">
-            DID YOU KNOW? COMIC HISTORY ARCHIVE:
+        <div className="border-l-2 border-[#ffb02e] bg-[#060b14]/65 p-4 space-y-1">
+          <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+            Canon Verification
           </span>
-          <p className="font-comic text-base sm:text-lg font-black text-[#1b1b20] uppercase leading-tight mt-1">
-            "{title}"
-          </p>
+          <h3 className="text-lg sm:text-xl font-medium text-white leading-snug">
+            {title}
+          </h3>
         </div>
 
-        {/* Canonical Comic Explanations */}
-        <div className="bg-[#f0ecf4]/60 border-3 border-[#1b1b20] p-4 mb-6">
-          <p className="text-sm sm:text-base text-[#1b1b20] font-semibold leading-relaxed">
-            {body}
-          </p>
-        </div>
+        <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+          {body}
+        </p>
 
-        {/* Next Panel Action Button */}
-        <div className="flex justify-end gap-3">
+        <div className="flex justify-end pt-3 border-t border-white/10">
           <button
+            type="button"
             onClick={() => {
               playSound('click');
               onNext();
             }}
-            className="bg-[#b8121d] text-white py-3 px-6 border-3 border-[#1b1b20] ink-shadow-md font-comic text-sm sm:text-base font-black uppercase hover:-translate-x-0.5 hover:-translate-y-0.5 ink-btn flex items-center gap-2"
+            className="min-h-[44px] px-6 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium tracking-wide text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <span>NEXT PANEL</span>
+            <span>Next Panel</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

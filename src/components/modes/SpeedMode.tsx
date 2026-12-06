@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { SpeedQuestion } from '../../types';
 import { playSound } from '../../utils/audio';
 import { Zap } from 'lucide-react';
-import { ComicImpactBurst, ComicPanelWebCorner } from '../ComicActionOverlay';
+import { ComicImpactBurst } from '../ComicActionOverlay';
 
 interface SpeedModeProps {
   question: SpeedQuestion;
@@ -16,7 +16,7 @@ interface SpeedModeProps {
 export const SpeedMode: React.FC<SpeedModeProps> = ({
   question,
   currentIndex,
-  totalQuestions,
+  totalQuestions: _totalQuestions,
   onAnswer,
   onTimeExpired,
   onTriggerWeb
@@ -68,16 +68,16 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
       playSound('bam');
       setImpact({
         type: 'correct',
-        text: 'THWIP!',
-        subtext: 'REFLEX RECORD!',
+        text: 'LOCKED',
+        subtext: 'REFLEX RECORD',
         points: Math.round(100 + timeLeft * 20)
       });
     } else {
       playSound('wrong');
       setImpact({
         type: 'wrong',
-        text: 'WHAM!',
-        subtext: 'OUTPACED!',
+        text: 'MISSED',
+        subtext: 'OUTPACED',
         points: 0
       });
     }
@@ -92,7 +92,7 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
   const percent = (timeLeft / 10.0) * 100;
 
   return (
-    <section className="space-y-4 preserve-3d">
+    <section className="space-y-4 relative" aria-label="Spider-Sense Timed Challenge">
       {impact && (
         <ComicImpactBurst
           type={impact.type}
@@ -104,62 +104,59 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
 
       <div
         key={question.id}
-        className="border-4 sm:border-6 border-[#1b1b20] bg-white p-4 sm:p-6 depth-shadow-comic relative overflow-visible animate-panel-enter animate-web-pull"
-        style={{ transformStyle: 'preserve-3d' }}
+        className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter"
       >
-        <ComicPanelWebCorner position="top-right" variant="web" />
-        <ComicPanelWebCorner position="bottom-left" variant="badge" />
-
-        <div className="flex flex-wrap items-center justify-between border-b-3 border-[#1b1b20] pb-3 mb-4 gap-2">
-          <div className="flex items-center gap-2">
-            <Zap className="text-[#b8121d] w-6 h-6 fill-[#b8121d]" />
-            <h3 className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20]">
-              SPIDER-SENSE TIMED CHALLENGE #{currentIndex + 1}
+        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-5 gap-2">
+          <div className="flex items-center gap-2.5">
+            <Zap className="text-[#ffb02e] w-5 h-5" />
+            <h3 className="text-xl sm:text-2xl font-light text-white">
+              Spider-Sense Timed Challenge #{currentIndex + 1}
             </h3>
           </div>
-          <div className="bg-[#b8121d] text-white px-3 py-1 font-comic text-base sm:text-lg font-black border-2 border-[#1b1b20] ink-shadow-sm">
-            <span>{timeLeft.toFixed(1)}</span>s
+          <div className="border border-[#ffb02e]/45 bg-[#060b14] px-3 py-1 haplo-mono text-base text-[#ffb02e] tabular-nums">
+            {timeLeft.toFixed(1)}s
           </div>
         </div>
 
-        {/* Animated Progress Meter for Timer */}
-        <div className="w-full bg-[#eae7ee] border-3 border-[#1b1b20] h-6 p-0.5 ink-shadow-sm mb-6">
+        {/* Hairline Timer Meter */}
+        <div className="w-full bg-[#060b14] border border-white/14 h-2.5 mb-6 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#f9bd22] via-[#b8121d] to-[#dc3132] transition-all duration-100"
-            style={{ width: `${percent}%` }}
+            className="h-full transition-all duration-100"
+            style={{
+              width: `${percent}%`,
+              background:
+                percent > 35
+                  ? 'linear-gradient(90deg, #8fc3e6, #ffb02e)'
+                  : '#ef4444'
+            }}
           />
         </div>
 
-        {/* Question Prompt */}
-        <div
-          className="bg-[#ffdf9f] border-3 sm:border-4 border-[#1b1b20] p-4 sm:p-6 text-center depth-shadow-floating mb-6 -rotate-0.5 animate-bubble-expand relative"
-          style={{ transform: 'translateZ(14px)' }}
-        >
-          <span className="font-comic text-[11px] font-black text-[#765700] uppercase tracking-wider">
-            RAPID-FIRE REFLEX:
+        <div className="border border-white/14 bg-[#060b14]/85 p-6 text-center mb-6">
+          <span className="haplo-mono text-[10px] text-[#8fc3e6] block mb-2">
+            RAPID-FIRE REFLEX TEST
           </span>
-          <h4 className="font-comic text-xl sm:text-2xl md:text-3xl font-black uppercase text-[#1b1b20] mt-2">
-            "{question.prompt}"
+          <h4 className="text-xl sm:text-2xl font-light text-white leading-snug">
+            {question.prompt}
           </h4>
         </div>
 
-        {/* 3 Options */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 preserve-3d">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {question.options.map((opt, idx) => {
             const isSelected = selectedIdx?.index === idx;
             const isCorrect = selectedIdx?.isCorrect;
             return (
               <button
                 key={idx}
+                type="button"
                 onClick={(e) => handleChoose(idx, e)}
-                className={`border-3 border-[#1b1b20] py-4 px-4 font-comic text-sm sm:text-base font-black uppercase ink-btn text-center transition-all cursor-pointer depth-shadow-comic ${
+                className={`min-h-[56px] border py-4 px-4 text-sm sm:text-base font-normal text-center cursor-pointer transition-colors ${
                   isSelected
                     ? isCorrect
-                      ? 'bg-[#22c55e] text-white animate-answer-forward ring-4 ring-[#22c55e]'
-                      : 'bg-[#dc2626] text-white animate-answer-recoil ring-4 ring-[#1b1b20]'
-                    : 'bg-white hover:bg-[#cce5ff] text-[#1b1b20]'
+                      ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
+                      : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
+                    : 'border-white/18 hover:border-[#8fc3e6] bg-[#060b14]/80 hover:bg-[#0d1f38] text-white'
                 }`}
-                style={{ transform: isSelected ? undefined : 'translateZ(6px)' }}
               >
                 {opt}
               </button>

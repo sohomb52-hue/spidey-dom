@@ -6,7 +6,10 @@ import {
   CHAR_UNCLE_BEN,
   CHAR_MARY_JANE,
   CHAR_MILES_1610,
-  CHAR_JJ_JAMESON
+  CHAR_JJ_JAMESON,
+  CHAR_GWEN_65,
+  CHAR_MIGUEL_928,
+  CHAR_PETER_616
 } from './spiderArtAssets';
 
 export const tfQuestions: TFQuestion[] = [
@@ -272,7 +275,7 @@ export const canonEntries: CanonEntry[] = [
     title: 'The Symbiote Suit Secret',
     description: "Peter first donned the sleek black alien suit in Secret Wars #8 thinking it was self-repairing alien cloth before realizing it was a living Klyntar parasite.",
     keyIssue: 'SECRET WARS #8 (1984)',
-    imageUrl: 'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=600&auto=format&fit=crop&q=80',
+    imageUrl: VILLAIN_VENOM,
     iconType: 'book'
   },
   {
@@ -283,7 +286,7 @@ export const canonEntries: CanonEntry[] = [
     title: "Miles Morales' Genetic Oz Spider",
     description: "Bitten by Oscorp's genetically modified Oz spider #42, Miles developed the unique Venom Strike and optical camouflage before joining Earth-616.",
     keyIssue: 'ULTIMATE FALLOUT #4',
-    imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80',
+    imageUrl: CHAR_MILES_1610,
     iconType: 'bolt'
   },
   {
@@ -294,7 +297,7 @@ export const canonEntries: CanonEntry[] = [
     title: 'Spider-Woman of The Mary Janes',
     description: "In Earth-65, Gwen Stacy is the web-slinger while Peter Parker tragically transformed into the Lizard trying to gain powers to protect himself.",
     keyIssue: 'EDGE OF SPIDER-VERSE #2',
-    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80',
+    imageUrl: CHAR_GWEN_65,
     iconType: 'music'
   },
   {
@@ -305,7 +308,7 @@ export const canonEntries: CanonEntry[] = [
     title: "Miguel O'Hara & Nueva York 2099",
     description: "Geneticist Miguel O'Hara uses accelerated decoys and organic talons to battle the corrupt Alchemax mega-corporation in a cyberpunk future.",
     keyIssue: 'SPIDER-MAN 2099 #1',
-    imageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&auto=format&fit=crop&q=80',
+    imageUrl: CHAR_MIGUEL_928,
     iconType: 'spider'
   },
   {
@@ -316,7 +319,7 @@ export const canonEntries: CanonEntry[] = [
     title: 'The Queens Kid & Stark Technology',
     description: "Recruited in Germany by Tony Stark, Peter Parker upgraded from home-sewn sweatpants to web-wings, instant kill mode, and nanotech armor.",
     keyIssue: 'CAPTAIN AMERICA: CIVIL WAR',
-    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=600&auto=format&fit=crop&q=80',
+    imageUrl: CHAR_PETER_616,
     iconType: 'shield'
   }
 ];

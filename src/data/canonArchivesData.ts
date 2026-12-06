@@ -18,10 +18,14 @@ import {
   CHAR_MIGUEL_928,
   CHAR_UNCLE_BEN,
   CHAR_MARY_JANE,
+  CHAR_SPIDER_PUNK,
+  CHAR_PENI_14512,
   VILLAIN_GREEN_GOBLIN,
   VILLAIN_DOC_OCK,
   VILLAIN_VENOM,
-  GAME_THUMB_SPIDER_ID
+  GAME_THUMB_SPIDER_ID,
+  GAME_THUMB_WEB_SWING,
+  GAME_THUMB_SPIDER_SENSE_ACTION
 } from './spiderArtAssets';
 
 export type CanonCategory =
@@ -551,8 +555,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: true,
     statusBadge: 'CANON_CONFIRMED',
     categories: ['VILLAINS', 'MAJOR_EVENTS'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: VILLAIN_VENOM,
+    panelImageUrl: GAME_THUMB_SPIDER_SENSE_ACTION,
     whatHappened:
       'Deranged serial killer Cletus Kasady bonds with the offspring of the Venom symbiote, becoming the crimson monstrosity Carnage. Escaping Ravencroft Asylum, he unites a psychotic "family" (Shriek, Doppelganger, Demogoblin, Carrion) to paint Manhattan red, forcing Spider-Man into a desperate truce with his hated enemy Venom.',
     canonFact:
@@ -585,8 +589,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: false,
     statusBadge: 'ALTERNATE_UNIVERSE',
     categories: ['LOSS', 'MULTIVERSE', 'LEGACY'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1604200213928-ba3cf4fc8436?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: GAME_THUMB_WEB_SWING,
+    panelImageUrl: CHAR_PETER_616,
     whatHappened:
       'After taking a sniper bullet meant for Captain America, a bleeding 16-year-old Peter Parker rushes to Queens to protect his home from the Sinister Six. He uses his bare hands to crush a burning diesel truck down onto Norman Osborn before succumbing to his wounds in Aunt May’s arms.',
     canonFact:
@@ -619,8 +623,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: true,
     statusBadge: 'CANON_CONFIRMED',
     categories: ['ORIGIN', 'MULTIVERSE', 'LEGACY'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1604200213928-ba3cf4fc8436?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: CHAR_MILES_1610,
+    panelImageUrl: CHAR_MILES_1610,
     whatHappened:
       'Bitten by an escaped Oscorp genetically enhanced Oz spider (Specimen 42) smuggled in his uncle Aaron’s bag, Brooklyn middle-schooler Miles Morales witnesses Peter Parker’s death and is racked with guilt for not intervening. He dons a Halloween costume to save people before Nick Fury grants him his iconic red-and-black suit.',
     canonFact:
@@ -653,8 +657,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: false,
     statusBadge: 'ALTERNATE_UNIVERSE',
     categories: ['ORIGIN', 'MULTIVERSE', 'ALLIES'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: CHAR_GWEN_65,
+    panelImageUrl: CHAR_GWEN_65,
     whatHappened:
       'In a reality where Gwen Stacy was bitten by the radioactive arachnid instead of Peter, high school drummer Gwen becomes Spider-Woman. Tragic irony strikes when an insecure Peter Parker uses genetic chemicals to turn into The Lizard to defend himself, dying in Gwen’s arms during a school dance battle.',
     canonFact:
@@ -687,8 +691,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: true,
     statusBadge: 'CANON_CONFIRMED',
     categories: ['VILLAINS', 'LEGACY', 'MAJOR_EVENTS'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: VILLAIN_DOC_OCK,
+    panelImageUrl: VILLAIN_DOC_OCK,
     whatHappened:
       'Dying of terminal cancer, Doctor Octopus uses an Octo-bot to swap consciousnesses with Peter Parker. But as Peter dies in Otto’s broken body, he floods Otto’s mind with all his memories of love, loss, and responsibility. Overwhelmed, Otto vows to honor Peter’s legacy as a "Superior" Spider-Man with spider-bots and brutal efficiency.',
     canonFact:
@@ -721,8 +725,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: true,
     statusBadge: 'CANON_CONFIRMED',
     categories: ['MULTIVERSE', 'MAJOR_EVENTS', 'LEGACY'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: GAME_THUMB_SPIDER_ID,
+    panelImageUrl: CHAR_SPIDER_PUNK,
     whatHappened:
       'The vampiric family known as The Inheritors, led by Morlun and Lord Solus, hunt and feast upon Spider-Totems across all dimensions. Guided by Madame Web and Master Weaver along the Web of Life and Destiny, Earth-616 Peter Parker is chosen as the supreme field commander to unite hundreds of alternate Spider-Men to survive extinction.',
     canonFact:
@@ -755,8 +759,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: false,
     statusBadge: 'ALTERNATE_UNIVERSE',
     categories: ['ORIGIN', 'MULTIVERSE'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: CHAR_MIGUEL_928,
+    panelImageUrl: CHAR_PENI_14512,
     whatHappened:
       'In dystopian Nueva York in the year 2099, brilliant Alchemax geneticist Miguel O\'Hara is covertly hooked on an addictive corporate narcotic by his boss Tyler Stone. When Miguel tries to rewrite his DNA to cure himself, a jealous rival sabotages the machine, splicing 50% spider genetic code into his system.',
     canonFact:
@@ -789,8 +793,8 @@ export const CANON_EVENTS: CanonEventCaseFile[] = [
     isMainCanon: true,
     statusBadge: 'CANON_CONFIRMED',
     categories: ['LOSS', 'MAJOR_EVENTS'],
-    coverImageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=700&auto=format&fit=crop&q=80',
-    panelImageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=700&auto=format&fit=crop&q=80',
+    coverImageUrl: CHAR_MARY_JANE,
+    panelImageUrl: ART_CANON_06,
     whatHappened:
       'After Peter publicly unmasks during the Superhero Civil War, an assassin hired by the Kingpin shoots Aunt May. Facing her imminent death in the ICU, Peter and Mary Jane are approached by the demon lord Mephisto, who offers to heal Aunt May in exchange for erasing their marriage from history.',
     canonFact:

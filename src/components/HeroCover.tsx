@@ -3,18 +3,16 @@ import {
   ArrowRight,
   ArrowDown,
   Play,
-  Trophy,
-  MessageCircle,
   Minus,
   Plus,
   CheckCircle2,
   AlertCircle,
   Crosshair,
-  Zap,
-  ShieldCheck,
-  BookOpen,
   Gamepad2,
-  Menu,
+  BookOpen,
+  ShieldCheck,
+  Zap,
+  ChevronRight,
   X
 } from 'lucide-react';
 import { playSound } from '../utils/audio';
@@ -53,41 +51,32 @@ interface BuilderModeOption {
 const BUILDER_MODES: BuilderModeOption[] = [
   {
     id: 'web_swing',
-    label: 'Web Swing',
-    shortTag: 'PHYSICS RUN',
+    label: 'Web Swing 3D',
+    shortTag: 'Physics Run',
     baseReflexMs: 240,
-    description: 'Grapple anchor points across Queens rooftops with adaptive wind and obstacle speed.'
+    description: 'Grapple anchor pylons across night rooftops with adaptive wind and obstacle spacing.'
   },
   {
     id: 'spider_sense_reaction',
     label: 'Spider-Sense',
-    shortTag: 'REFLEX DUEL',
+    shortTag: 'Reflex Duel',
     baseReflexMs: 195,
-    description: 'Evade incoming hazards in fractions of a second as the AI Game Master tunes your window.'
+    description: 'Evade incoming threats in fractions of a second as telemetry calibrates your window.'
   },
   {
     id: 'web_thrower',
     label: 'Web Thrower 3D',
-    shortTag: '3D TARGET',
+    shortTag: '3D Sniper',
     baseReflexMs: 260,
-    description: 'Lock crosshairs on Sinister Six threats weaving through high-altitude Manhattan corridors.'
+    description: 'Track Goblin gliders weaving through Manhattan airspace in real-time 3D.'
   },
   {
     id: 'trivia',
     label: 'Fact Attack',
-    shortTag: 'CANON BLITZ',
+    shortTag: 'Canon Blitz',
     baseReflexMs: 320,
-    description: 'Separate verified Marvel Comics history from Mysterio fabrications under streak multipliers.'
+    description: 'Separate verified Marvel Comics history from Mysterio fabrications under combo chains.'
   }
-];
-
-const TICKER_ITEMS = [
-  'EASY SWINGS CRISP',
-  'SUB-250MS REFLEXES',
-  'NO MYSTERIO HOAXES',
-  'TRUST YOUR SPIDER-SENSE',
-  'BEAT YOUR PERSONAL BEST',
-  'SHOW UP QUEENS'
 ];
 
 interface FeatureTab {
@@ -106,59 +95,59 @@ const HUD_FEATURES: FeatureTab[] = [
   {
     id: 'telemetry',
     num: '01',
-    title: 'Live AI Game Master',
-    subtitle: 'Continuous skill calibration across reaction, movement, and consistency',
-    noteFrom: 'SPIDEY BOT // EARTH-616',
-    note: 'Your reaction window dropped to 212ms on Sector 2. I tightened anchor spacing by 8%—keep your swing arc low over Midtown.',
+    title: 'Adaptive AI Game Master',
+    subtitle: 'Continuous calibration across reaction latency, movement arc, and consistency',
+    noteFrom: 'Spidey · Earth-616 Telemetry',
+    note: 'Reaction window narrowed to 212ms on Sector 2. Anchor spacing tightened by 8% — hold your swing apex low across Midtown.',
     page: 'web_swing',
-    ctaLabel: 'Launch Web Swing',
+    ctaLabel: 'Launch Web Swing 3D',
     stats: [
-      { label: 'Reaction Skill', value: 84 },
-      { label: 'Movement Precision', value: 76 },
-      { label: 'Combo Consistency', value: 91 }
+      { label: 'Reaction Precision', value: 84 },
+      { label: 'Movement Arc', value: 76 },
+      { label: 'Streak Consistency', value: 91 }
     ]
   },
   {
     id: 'rooftop3d',
     num: '02',
     title: 'Web Thrower 3D Arena',
-    subtitle: 'Full-screen depth targeting against hovering Goblin gliders',
-    noteFrom: 'SPIDEY BOT // TACTICAL HUD',
-    note: 'Crosshair drift is minimal today. Lead flying targets by half a fuselage and bank consecutive direct hits for x5 score multipliers.',
+    subtitle: 'Raycast targeting against airborne gliders over Manhattan parapets',
+    noteFrom: 'Spidey · Tactical Sight',
+    note: 'Crosshair drift is minimal. Lead lateral targets by half a fuselage and bank direct hits for x5 score multipliers.',
     page: 'web_thrower',
     ctaLabel: 'Launch Web Thrower 3D',
     stats: [
       { label: 'Target Lock Speed', value: 88 },
       { label: 'Web Fluid Efficiency', value: 79 },
-      { label: 'Boss Damage Rate', value: 85 }
+      { label: 'Hit Confirmation', value: 85 }
     ]
   },
   {
     id: 'archives',
     num: '03',
     title: 'Canon Case Files',
-    subtitle: '50+ verified Spider-Man lore records unlocked as you clear challenges',
-    noteFrom: 'PETER PARKER // ARCHIVIST',
-    note: 'Every trivia miss reveals the real issue citation—from Amazing Fantasy #15 to Spider-Verse 2099—so your next streak stays unbroken.',
+    subtitle: '22+ annotated Spider-Man comic milestones verified against print issues',
+    noteFrom: 'Peter Parker · Archivist',
+    note: 'Every trivia miss reveals the primary Marvel issue citation — from Amazing Fantasy #15 to Earth-928 — so your next run holds.',
     page: 'canon',
     ctaLabel: 'Open Canon Archives',
     stats: [
-      { label: 'Earth-616 Accuracy', value: 92 },
+      { label: 'Earth-616 Continuity', value: 92 },
       { label: 'Variant Recognition', value: 74 },
-      { label: 'Quote Recall', value: 86 }
+      { label: 'Quote Attribution', value: 86 }
     ]
   },
   {
     id: 'badges',
     num: '04',
-    title: 'Badges & Multiverse Ranks',
-    subtitle: 'Permanent trophy vault and player dossier synced across sessions',
-    noteFrom: 'MIGUEL O’HARA // HQ 2099',
-    note: 'Maintain a five-answer streak without taking a hit to unlock the Golden Spider-Sense emblem on your permanent multiverse dossier.',
+    title: 'Trophy Vault & Cloud Sync',
+    subtitle: 'Permanent badges and player dossier synchronized with Cloud Firestore',
+    noteFrom: 'Miguel O’Hara · Nueva York',
+    note: 'Hold a five-answer streak without taking a hit to unlock the Golden Spider-Sense crest on your permanent dossier.',
     page: 'vault',
-    ctaLabel: 'Open Badges Vault',
+    ctaLabel: 'Inspect Badges Vault',
     stats: [
-      { label: 'Vault Completion', value: 78 },
+      { label: 'Vault Progress', value: 78 },
       { label: 'Streak Discipline', value: 94 },
       { label: 'Multiverse Standing', value: 89 }
     ]
@@ -176,9 +165,36 @@ interface StagePreview {
 
 const STAGE_SCHEDULE: StagePreview[] = [
   { stage: 'STG 01', name: 'Queens Rooftop Warmup', mode: 'Web Swing', intensity: 'Calibrated', page: 'web_swing', duration: '90s run' },
-  { stage: 'STG 02', name: 'Times Square Crossfire', mode: 'Spider-Sense', intensity: 'Sub-220ms', page: 'spider_sense_reaction', duration: '8 hazards' },
+  { stage: 'STG 02', name: 'Times Square Crossfire', mode: 'Spider-Sense', intensity: 'Sub-220ms', page: 'spider_sense_reaction', duration: '8 waves' },
   { stage: 'STG 03', name: 'Oscorp Tower Defense', mode: 'Web Thrower 3D', intensity: 'Escalating', page: 'web_thrower', duration: '60s blitz' },
-  { stage: 'STG 04', name: 'Daily Bugle Fact Check', mode: 'Fact Attack', intensity: 'x5 Multiplier', page: 'trivia', duration: '10 panels' }
+  { stage: 'STG 04', name: 'Daily Bugle Fact Check', mode: 'Fact Attack', intensity: 'x5 Combo', page: 'trivia', duration: '10 panels' }
+];
+
+const HERO_BEATS = [
+  {
+    index: '01',
+    kicker: 'Multiverse Interactive Web',
+    lines: ['Every strand', 'carries a story.'],
+    sub: 'One living lattice uniting Earth-616, Brooklyn 1610, and Nueva York 2099 — rendered in real-time 3D space.'
+  },
+  {
+    index: '02',
+    kicker: 'Adaptive Game Master',
+    lines: ['Measure the reflex.', 'Calibrate the swing.'],
+    sub: 'Every dodge, grapple, and trivia streak updates your live telemetry profile without breaking momentum.'
+  },
+  {
+    index: '03',
+    kicker: 'Verified Print Canon',
+    lines: ['Sixty years of', 'canon under glass.'],
+    sub: 'Cross-examined case files, issue numbers, and rogue dossiers distilled from primary Marvel continuity.'
+  },
+  {
+    index: '04',
+    kicker: 'Enter the Simulation',
+    lines: ['Choose your', 'frequency below.'],
+    sub: 'Dial in custom gauntlet difficulty, inspect live HUD metrics, or launch straight into the 3D skyline arcade.'
+  }
 ];
 
 export const HeroCover: React.FC<HeroCoverProps> = ({
@@ -194,21 +210,17 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
   isAuthenticated = false,
   onOpenAuth
 }) => {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  // Interactive cursor lens refs (60fps GPU transform, disabled on touch or reduced-motion)
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const heroVisualRef = useRef<HTMLDivElement | null>(null);
-  const lensRef = useRef<HTMLDivElement | null>(null);
-  const [lensEnabled, setLensEnabled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeBeat, setActiveBeat] = useState(0);
+  const [visibleBeats, setVisibleBeats] = useState<Record<number, boolean>>({ 0: true });
+  const beatRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Live Hero Telemetry (single throttled rAF loop paused when offscreen or reduced-motion)
+  // Telemetry values (single throttled interval paused when reduced motion or scrolled far past hero)
   const [telemetry, setTelemetry] = useState({
     pace: 94.2,
     senseBpm: 164,
-    reflexMs: 214,
-    altitude: 142
+    reflexMs: 214
   });
-  const heroVisibleRef = useRef(true);
 
   // Procedural Gauntlet Builder state
   const [selectedMode, setSelectedMode] = useState<BuilderModeId>('web_swing');
@@ -217,694 +229,709 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
   const [targetSpeed, setTargetSpeed] = useState<number>(92);
   const [activeBarIndex, setActiveBarIndex] = useState<number>(3);
 
-  // Daily Bugle Dispatch Form state
+  // Dispatch Email Form
   const [dispatchEmail, setDispatchEmail] = useState('');
   const [dispatchError, setDispatchError] = useState<string | null>(null);
   const [dispatchSuccess, setDispatchSuccess] = useState<string | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
 
-  // HUD Preview interactive state
+  // HUD Feature Inspector
   const [activeFeatureId, setActiveFeatureId] = useState<string>('telemetry');
   const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
 
-  // Check pointer capabilities & reduced motion cleanly
+  // IntersectionObserver for Haplo masked line reveals + scroll progress index (01 / 04)
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!coarse && !reduced) {
-      setLensEnabled(true);
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setVisibleBeats({ 0: true, 1: true, 2: true, 3: true });
+      return;
     }
-  }, []);
 
-  // Single rAF loop for invert cursor lens + subtle parallax on Spider-Man riso hero + telemetry readout
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let rafId = 0;
-    let targetX = -200;
-    let targetY = -200;
-    let curX = -200;
-    let curY = -200;
-    let visible = false;
-    let lastTelemetryTick = 0;
-
-    // Observe hero viewport visibility to avoid animating off-screen
     const observer = new IntersectionObserver(
       (entries) => {
-        heroVisibleRef.current = entries[0]?.isIntersecting ?? true;
+        entries.forEach((entry) => {
+          const idxStr = entry.target.getAttribute('data-beat-idx');
+          if (!idxStr) return;
+          const idx = Number(idxStr);
+          if (entry.isIntersecting) {
+            setVisibleBeats((prev) => ({ ...prev, [idx]: true }));
+            setActiveBeat(idx);
+          }
+        });
       },
-      { threshold: 0.05 }
+      { threshold: 0.35 }
     );
-    if (heroVisualRef.current) {
-      observer.observe(heroVisualRef.current);
-    }
 
-    const handleMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || reduced) return;
-      targetX = e.clientX;
-      targetY = e.clientY;
-      visible = true;
+    beatRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Gentle live telemetry tick
+  useEffect(() => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    let step = 0;
+    const id = setInterval(() => {
+      if (document.hidden) return;
+      step += 0.25;
+      setTelemetry({
+        pace: Number((93.8 + Math.sin(step) * 1.4).toFixed(1)),
+        senseBpm: Math.round(162 + Math.cos(step * 1.3) * 4),
+        reflexMs: Math.round(212 + Math.sin(step * 0.9) * 8)
+      });
+    }, 1200);
+    return () => clearInterval(id);
+  }, []);
+
+  // Close Haplo menu overlay on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
-    const handleLeave = () => {
-      visible = false;
-    };
-
-    const el = containerRef.current;
-    if (el && !reduced) {
-      el.addEventListener('pointermove', handleMove, { passive: true });
-      el.addEventListener('pointerleave', handleLeave, { passive: true });
-    }
-
-    const tick = (now: number) => {
-      if (!document.hidden && heroVisibleRef.current && !reduced) {
-        // Update telemetry every ~850ms for calm readable HUD numbers
-        if (now - lastTelemetryTick > 850) {
-          lastTelemetryTick = now;
-          const wave = Math.sin(now * 0.0018);
-          const wave2 = Math.cos(now * 0.0023);
-          setTelemetry({
-            pace: Number((94.2 + wave * 3.4).toFixed(1)),
-            senseBpm: Math.round(164 + wave2 * 6),
-            reflexMs: Math.round(214 - wave * 11),
-            altitude: Math.round(142 + wave2 * 9)
-          });
-        }
-      }
-
-      if (lensRef.current && lensEnabled && !reduced) {
-        curX += (targetX - curX) * 0.22;
-        curY += (targetY - curY) * 0.22;
-        lensRef.current.style.opacity = visible ? '1' : '0';
-        lensRef.current.style.transform = `translate3d(${curX - 52}px, ${curY - 52}px, 0)`;
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    if (!reduced) {
-      rafId = requestAnimationFrame(tick);
-    }
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      observer.disconnect();
-      if (el) {
-        el.removeEventListener('pointermove', handleMove);
-        el.removeEventListener('pointerleave', handleLeave);
-      }
-    };
-  }, [lensEnabled]);
-
-  // Procedural Gauntlet Calculation
   const activeModeObj = useMemo(
-    () => BUILDER_MODES.find((m) => m.id === selectedMode) ?? BUILDER_MODES[0],
+    () => BUILDER_MODES.find((m) => m.id === selectedMode) || BUILDER_MODES[0],
     [selectedMode]
   );
 
-  const stageBars = useMemo(() => {
-    return Array.from({ length: stagesCount }, (_, idx) => {
-      const ratio = (idx + 1) / stagesCount;
-      const isBoss = idx === stagesCount - 1;
-      const rawIntensity = Math.min(
+  const stageProfile = useMemo(() => {
+    const bars = 6;
+    return Array.from({ length: bars }, (_, idx) => {
+      const ramp = idx / (bars - 1);
+      const val = Math.min(
         100,
-        Math.round(32 + skillDial * 4.4 + (targetSpeed - 60) * 0.35 + ratio * 24 + (isBoss ? 12 : 0))
+        Math.max(
+          28,
+          Math.round(35 + skillDial * 4.8 + ramp * (targetSpeed - 70) * 0.65 + (stagesCount - 3) * 2.5)
+        )
       );
-      const reflexWindow = Math.max(
-        135,
-        Math.round(activeModeObj.baseReflexMs + (6 - skillDial) * 18 - ratio * 42)
-      );
-      const stageXp = Math.round((150 + skillDial * 45 + targetSpeed * 1.8) * (isBoss ? 1.5 : 1 + ratio * 0.3));
-
+      const speedEst = Math.round(targetSpeed * (0.82 + ramp * 0.24));
       return {
-        index: idx,
-        label: `S${idx + 1}`,
-        phase: idx === 0 ? 'Warmup' : isBoss ? 'Boss Climax' : 'Adaptive Build',
-        intensity: rawIntensity,
-        reflexWindow,
-        stageXp,
-        isBoss
+        stage: `S${idx + 1}`,
+        intensity: val,
+        speed: speedEst,
+        label:
+          idx === 0
+            ? 'Opening'
+            : idx === bars - 1
+            ? 'Peak Finale'
+            : `Sector ${idx + 1}`
       };
     });
-  }, [stagesCount, skillDial, targetSpeed, activeModeObj]);
+  }, [skillDial, stagesCount, targetSpeed]);
+
+  const estimatedReactionMs = useMemo(() => {
+    const reduction = (skillDial - 1) * 9 + (targetSpeed - 80) * 0.5;
+    return Math.max(155, Math.round(activeModeObj.baseReflexMs - reduction));
+  }, [activeModeObj.baseReflexMs, skillDial, targetSpeed]);
 
   const totalProjectedXp = useMemo(
-    () => stageBars.reduce((acc, s) => acc + s.stageXp, 0),
-    [stageBars]
+    () => Math.round(stagesCount * 120 * (1 + skillDial * 0.12)),
+    [stagesCount, skillDial]
   );
 
-  const skillBandLabel = useMemo(() => {
-    if (skillDial <= 3) return 'Rookie Patrol';
-    if (skillDial <= 6) return 'Queens Veteran';
-    if (skillDial <= 8) return 'Multiverse Ace';
-    return 'Omega Spider';
-  }, [skillDial]);
-
-  const clampedActiveBar = stageBars[Math.min(activeBarIndex, stageBars.length - 1)] ?? stageBars[0];
-
-  const handleLaunchCustomGauntlet = () => {
+  const goPage = (page: WebPageId) => {
     playSound('thwip');
-    if (selectedMode === 'trivia' && onSelectTriviaMode) {
-      onSelectTriviaMode('tf');
-      return;
-    }
-    if (onNavigatePage) {
-      onNavigatePage(selectedMode);
-    }
+    setMenuOpen(false);
+    if (onNavigatePage) onNavigatePage(page);
   };
 
-  const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  const goTrivia = (mode: GameMode) => {
+    playSound('thwip');
+    setMenuOpen(false);
+    if (onSelectTriviaMode) onSelectTriviaMode(mode);
+  };
+
+  const validateEmail = (value: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 
   const handleDispatchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setDispatchSuccess(null);
+    if (!dispatchEmail.trim()) {
+      playSound('wrong');
+      setDispatchError('Enter a valid email address for the gauntlet code.');
+      emailInputRef.current?.focus();
+      return;
+    }
     if (!validateEmail(dispatchEmail)) {
       playSound('wrong');
-      setDispatchSuccess(null);
-      setDispatchError('That email does not look right. Drop a real address for the Daily Bugle dispatch.');
+      setDispatchError('Please enter a properly formatted email address.');
+      emailInputRef.current?.focus();
       return;
     }
     playSound('correct');
     setDispatchError(null);
+    const seedCode = `SPDR-${activeModeObj.label.slice(0, 3).toUpperCase()}-${skillDial}${stagesCount}`;
     setDispatchSuccess(
-      `Cleared for Earth-616. Your ${stagesCount}-stage ${activeModeObj.label} briefing is armed for ${dispatchEmail.trim()}.`
+      `Locked ${seedCode} for ${dispatchEmail.trim()} (${stagesCount} stages · Level ${skillDial}).`
     );
     setDispatchEmail('');
   };
 
-  const activeFeature = HUD_FEATURES.find((f) => f.id === activeFeatureId) ?? HUD_FEATURES[0];
-  const activeStage = STAGE_SCHEDULE[activeStageIdx] ?? STAGE_SCHEDULE[0];
-
-  const goPage = (page: WebPageId) => {
-    playSound('thwip');
-    if (onNavigatePage) {
-      onNavigatePage(page);
+  const handleLaunchCustomGauntlet = () => {
+    playSound('bam');
+    if (selectedMode === 'trivia') {
+      goTrivia('tf');
+    } else {
+      goPage(selectedMode);
     }
   };
 
-  return (
-    <div ref={containerRef} className="gallop-landing relative w-full overflow-x-clip bg-[#070707] text-[#F2EFE6]">
-      {/* Invert Cursor Lens (Desktop fine pointer only, 60fps transform-only) */}
-      {lensEnabled && (
-        <div
-          ref={lensRef}
-          aria-hidden="true"
-          className="fixed top-0 left-0 w-[104px] h-[104px] rounded-full pointer-events-none z-50 border border-[#FF3B2F]/70 opacity-0 transition-opacity duration-150"
-          style={{
-            backdropFilter: 'invert(1) contrast(1.06)',
-            WebkitBackdropFilter: 'invert(1) contrast(1.06)',
-            willChange: 'transform, opacity'
-          }}
-        />
-      )}
+  const activeFeature =
+    HUD_FEATURES.find((f) => f.id === activeFeatureId) || HUD_FEATURES[0];
+  const activeStage = STAGE_SCHEDULE[activeStageIdx] || STAGE_SCHEDULE[0];
 
-      {/* Clean 3-Zone Editorial Top Bar (Replaces Classic Comic Masthead & HUD on Home Landing) */}
-      <header className="sticky top-0 z-40 border-b border-[#F2EFE6]/15 bg-[#070707]/90 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => {
-              playSound('click');
+  return (
+    <div className="relative text-white overflow-x-clip">
+      {/* =========================================================================
+          HAPLO FIXED MINIMAL HUD BAR (LANDING PAGE CHROME)
+         ========================================================================= */}
+      <header
+        aria-label="Spider-Verse Top Navigation"
+        className="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between bg-gradient-to-b from-[#04070d]/85 via-[#060b14]/55 to-transparent pointer-events-auto"
+      >
+        <div className="flex items-center gap-6">
+          <a
+            href="#beat-01"
+            onClick={(e) => {
+              e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="gallop-display text-base sm:text-lg font-black uppercase tracking-tight text-[#F2EFE6] hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 text-white hover:text-[#8fc3e6] transition-colors min-h-[44px]"
           >
-            SPIDER-VERSE
-          </button>
+            <svg className="w-5 h-5 text-[#8fc3e6]" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" strokeWidth="1.4" strokeOpacity="0.6" />
+              <circle cx="14" cy="14" r="5.5" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
+              <line x1="2" y1="14" x2="26" y2="14" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
+              <circle cx="14" cy="14" r="2" fill="#ffb02e" />
+            </svg>
+            <span className="text-sm font-medium tracking-[0.1em] uppercase">Spider-Verse</span>
+          </a>
 
-          <nav
-            aria-label="Landing Navigation"
-            className="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-[#F2EFE6]/78"
-          >
+          <nav aria-label="Landing quick links" className="hidden lg:flex items-center gap-6 text-[13px] text-white/70">
             <button
               type="button"
               onClick={() => goPage('arcade')}
-              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#8fc3e6] transition-colors cursor-pointer"
             >
               Arcade
             </button>
             <button
               type="button"
+              onClick={() => goTrivia('tf')}
+              className="hover:text-[#8fc3e6] transition-colors cursor-pointer"
+            >
+              Challenges
+            </button>
+            <button
+              type="button"
               onClick={() => goPage('canon')}
-              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Canon
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                playSound('thwip');
-                if (onSelectTriviaMode) onSelectTriviaMode('tf');
-                else goPage('trivia');
-              }}
-              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Trivia
-            </button>
-            <button
-              type="button"
-              onClick={() => goPage('vault')}
-              className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Badges
-            </button>
-            {onOpenSpideyChat && (
-              <button
-                type="button"
-                onClick={() => {
-                  playSound('thwip');
-                  onOpenSpideyChat();
-                }}
-                className="hover:text-[#FF3B2F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Ask Spidey
-              </button>
-            )}
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                playSound('thwip');
-                if (onOpenAuth) onOpenAuth();
-                else goPage(isAuthenticated ? 'profile' : 'auth');
-              }}
-              className="min-h-[40px] px-4 py-2 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] text-xs font-black uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {isAuthenticated ? 'Hero Dossier' : 'Sign In'}
-            </button>
-
-            <button
-              type="button"
-              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="md:hidden min-w-[44px] min-h-[44px] border border-[#F2EFE6]/25 flex items-center justify-center text-[#F2EFE6] cursor-pointer"
-            >
-              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Drawer */}
-        {mobileNavOpen && (
-          <div className="md:hidden border-t border-[#F2EFE6]/15 bg-[#0e0e12] px-4 py-3 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileNavOpen(false);
-                goPage('arcade');
-              }}
-              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
-            >
-              Arcade (8 Games)
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileNavOpen(false);
-                goPage('canon');
-              }}
-              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+              className="hover:text-[#8fc3e6] transition-colors cursor-pointer"
             >
               Canon Archives
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMobileNavOpen(false);
-                if (onSelectTriviaMode) onSelectTriviaMode('tf');
-                else goPage('trivia');
-              }}
-              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+              onClick={() => goPage('vault')}
+              className="hover:text-[#8fc3e6] transition-colors cursor-pointer"
             >
-              Fact Attack
+              Vault
             </button>
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {onOpenAuth && (
             <button
               type="button"
               onClick={() => {
-                setMobileNavOpen(false);
-                goPage('vault');
+                playSound('click');
+                onOpenAuth();
               }}
-              className="min-h-[44px] px-3 border border-[#F2EFE6]/15 text-left text-xs font-bold uppercase tracking-wider text-[#F2EFE6] cursor-pointer"
+              className="hidden sm:inline-flex min-h-[38px] items-center px-3.5 border border-white/15 hover:border-[#8fc3e6] text-xs text-white/80 hover:text-[#8fc3e6] transition-colors cursor-pointer"
             >
-              Badges Vault
+              {isAuthenticated ? 'Hero Dossier' : 'Sign In'}
             </button>
-            {onOpenSpideyChat && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileNavOpen(false);
-                  playSound('thwip');
-                  onOpenSpideyChat();
-                }}
-                className="col-span-2 min-h-[44px] px-3 border border-[#FF3B2F]/50 text-left text-xs font-bold uppercase tracking-wider text-[#FF3B2F] cursor-pointer"
-              >
-                Ask Spidey AI Assistant
-              </button>
-            )}
-          </div>
-        )}
+          )}
+          <button
+            type="button"
+            onClick={(e) => onStartAdventure(e)}
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-4 border border-[#8fc3e6]/55 bg-[#0a1729]/75 hover:bg-[#8fc3e6] text-[#8fc3e6] hover:text-[#060b14] text-xs font-medium tracking-wide transition-colors cursor-pointer"
+          >
+            <span>Enter Arcade</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              playSound(menuOpen ? 'click' : 'thwip');
+              setMenuOpen((prev) => !prev);
+            }}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="min-h-[42px] px-3.5 border border-white/16 hover:border-[#8fc3e6] bg-[#060b14]/65 text-xs tracking-[0.12em] uppercase text-white hover:text-[#8fc3e6] transition-colors cursor-pointer"
+          >
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </header>
 
-      {/* =========================================================================
-          SECTION 1: RED RISO SPIDER-MAN HERO + GIANT OUTLINED WORDMARK + TELEMETRY HUD
-         ========================================================================= */}
-      <section
-        aria-label="Spider-Verse Hero"
-        className="relative border-b border-[#F2EFE6]/15 pt-8 sm:pt-12 pb-12 sm:pb-16"
+      {/* Haplo Full-Screen Directory Overlay */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Multiverse Navigation Overlay"
+        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#060b14]/97 backdrop-blur-xl flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
+          menuOpen ? 'open' : ''
+        }`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setMenuOpen(false);
+        }}
       >
-        {/* Subtle Red Ambient Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"
-          style={{
-            background: 'radial-gradient(circle, rgba(255,59,47,0.55) 0%, rgba(184,18,29,0.18) 45%, transparent 72%)'
-          }}
-        />
+        <div className="max-w-6xl mx-auto w-full flex items-center justify-between border-b border-white/12 pb-5">
+          <span className="haplo-mono text-xs tracking-[0.16em] uppercase text-white/45">
+            Spider-Verse · Index
+          </span>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            className="min-h-[44px] px-3.5 border border-white/16 hover:border-[#8fc3e6] text-white/80 hover:text-[#8fc3e6] flex items-center gap-2 text-xs tracking-widest uppercase cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+            <span>Close</span>
+          </button>
+        </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          {/* Top Utility Ribbon (Preserving Intro & Issue Scorecard triggers cleanly without clutter) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[#F2EFE6]/15">
-            <p className="gallop-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[#F2EFE6]/75">
-              Earth-616 Multiverse Network · Adaptive AI Arcade · Living Comic Issue
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              {onOpenIntro && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound('click');
-                    onOpenIntro();
-                  }}
-                  className="min-h-[40px] px-3.5 py-2 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] text-[#F2EFE6] hover:text-[#FF3B2F] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Play className="w-3.5 h-3.5" />
-                  Cinematic Intro
-                </button>
-              )}
-              {onOpenScorecard && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSound('click');
-                    onOpenScorecard();
-                  }}
-                  className="min-h-[40px] px-3.5 py-2 border border-[#FF3B2F]/60 bg-[#FF3B2F]/10 hover:bg-[#FF3B2F] text-[#F2EFE6] hover:text-[#070707] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  Issue Scorecard
-                </button>
-              )}
-            </div>
-          </div>
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 py-8 my-auto">
+          <nav className="lg:col-span-7 flex flex-col divide-y divide-white/10">
+            {[
+              { num: '01', label: 'Arcade Hub (8 Modes)', action: () => goPage('arcade') },
+              { num: '02', label: 'Fact Attack Trivia', action: () => goTrivia('tf') },
+              { num: '03', label: 'Web Thrower 3D', action: () => goPage('web_thrower') },
+              { num: '04', label: 'Web Swing 3D', action: () => goPage('web_swing') },
+              { num: '05', label: 'Canon Archives', action: () => goPage('canon') },
+              { num: '06', label: 'Badges Vault & Dossier', action: () => goPage('vault') }
+            ].map((item) => (
+              <button
+                key={item.num}
+                type="button"
+                onClick={item.action}
+                className="group py-4 flex items-center justify-between text-left cursor-pointer"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="haplo-mono text-xs text-white/40">{item.num}</span>
+                  <span className="text-2xl sm:text-4xl font-light tracking-tight text-white group-hover:text-[#8fc3e6] transition-colors">
+                    {item.label}
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-white/35 group-hover:text-[#8fc3e6] group-hover:translate-x-1 transition-all" />
+              </button>
+            ))}
+          </nav>
 
-          {/* Giant Stacked Riso Wordmark */}
-          <div className="mb-8 sm:mb-10">
-            <h1 className="gallop-display font-black uppercase tracking-[-0.04em] leading-[0.88] text-[clamp(2.65rem,8.4vw,6.8rem)] text-balance select-none">
-              <span className="block text-[#F2EFE6]">SPIDER-VERSE:</span>
-              <span className="block gallop-wordmark-outline">FACT ATTACK.</span>
-            </h1>
-          </div>
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 lg:border-l lg:border-white/12 lg:pl-10">
+            <div className="space-y-3">
+              <span className="haplo-mono text-[11px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+                Live Dossier &amp; Controls
+              </span>
+              <div className="grid grid-cols-3 gap-3 border border-white/12 bg-[#0a1729]/70 p-4 haplo-mono">
+                <div>
+                  <div className="text-[10px] text-white/45">Score</div>
+                  <div className="text-base text-white mt-0.5">{score.toLocaleString()}</div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-white/45">Canon</div>
+                  <div className="text-base text-[#8fc3e6] mt-0.5">{triviaCleared}/50</div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-white/45">Streak</div>
+                  <div className="text-base text-[#ffb02e] mt-0.5">{streak}</div>
+                </div>
+              </div>
 
-          {/* Main Asymmetric Grid: Editorial Copy Left + Spider-Man Riso Print & Telemetry HUD Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left Copy & Action Block */}
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
-              <div className="space-y-5">
-                <p className="gallop-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#F2EFE6] leading-[1.1] text-balance">
-                  Train your Spider-Sense.
-                  <br />
-                  <span className="text-[#FF3B2F]">Master the multiverse canon.</span>
-                </p>
-
-                <p className="text-base sm:text-lg text-[#F2EFE6]/78 leading-relaxed max-w-xl">
-                  Eight playable comic games—from 3D rooftop web-throwing and sub-250ms Spider-Sense reflex duels to verified Earth-616 canon archives—calibrated live to your skill by an AI Game Master.
-                </p>
-
-                {/* Primary & Secondary Action Buttons */}
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="space-y-2.5 pt-2">
+                {onOpenSpideyChat && (
                   <button
                     type="button"
-                    onClick={(e) => {
-                      playSound('thwip');
-                      onStartAdventure(e);
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenSpideyChat();
                     }}
-                    className="min-h-[48px] px-7 py-3.5 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-sm sm:text-base uppercase tracking-wider flex items-center gap-2.5 border border-[#FF3B2F] transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer"
                   >
-                    Start Playing
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Ask Spidey AI Assistant</span>
+                    <ChevronRight className="w-4 h-4 opacity-55" />
                   </button>
-
-                  <a
-                    href="#gauntlet-builder"
-                    onClick={() => playSound('click')}
-                    className="min-h-[48px] px-6 py-3.5 border border-[#F2EFE6]/30 hover:border-[#FF3B2F] text-[#F2EFE6] font-bold text-sm sm:text-base uppercase tracking-wider flex items-center gap-2 transition-colors"
+                )}
+                {onOpenScorecard && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenScorecard();
+                    }}
+                    className="w-full min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer"
                   >
-                    Build Your Gauntlet
-                    <ArrowDown className="w-4 h-4 text-[#FF3B2F]" />
-                  </a>
-
-                  {onOpenSpideyChat && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playSound('thwip');
-                        onOpenSpideyChat();
-                      }}
-                      className="min-h-[48px] px-5 py-3.5 border border-[#F2EFE6]/20 hover:border-[#F2EFE6] text-[#F2EFE6]/85 hover:text-[#F2EFE6] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <MessageCircle className="w-4 h-4 text-[#FF3B2F]" />
-                      Ask Spidey AI
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Hero Key Metrics & Live Like Counter */}
-              <div className="pt-6 border-t border-[#F2EFE6]/15 space-y-5">
-                <div className="grid grid-cols-3 gap-4 sm:gap-6">
-                  <div>
-                    <div className="gallop-mono text-2xl sm:text-3xl font-bold text-[#FF3B2F]">8</div>
-                    <div className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1">
-                      Playable Arcade &amp; Trivia Engines
-                    </div>
-                  </div>
-                  <div>
-                    <div className="gallop-mono text-2xl sm:text-3xl font-bold text-[#F2EFE6]">50+</div>
-                    <div className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1">
-                      Verified Comic Canon Files
-                    </div>
-                  </div>
-                  <div>
-                    <div className="gallop-mono text-2xl sm:text-3xl font-bold text-[#F2EFE6]">AI</div>
-                    <div className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1">
-                      Adaptive Game Master Loop
-                    </div>
-                  </div>
-                </div>
-
-                {/* Preserved User Dossier Telemetry + Skyline Like Action */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#F2EFE6]/10">
-                  <div className="gallop-mono text-xs text-[#F2EFE6]/65 flex flex-wrap gap-x-4 gap-y-1">
-                    <span>DOSSIER PTS: <strong className="text-[#F2EFE6]">{score.toLocaleString()}</strong></span>
-                    <span>STREAK: <strong className="text-[#FF3B2F]">{streak}x</strong></span>
-                    <span>PANELS CLEARED: <strong className="text-[#F2EFE6]">{triviaCleared}/50</strong></span>
-                  </div>
-                  <div>
-                    <LikeButton id="hero-skyline" initialLikes={1962} label="LIKE ISSUE #01" compact />
-                  </div>
-                </div>
+                    <span>Open Session Scorecard</span>
+                    <ChevronRight className="w-4 h-4 opacity-55" />
+                  </button>
+                )}
+                {onOpenIntro && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenIntro();
+                    }}
+                    className="w-full min-h-[44px] px-4 border border-[#ffb02e]/35 hover:border-[#ffb02e] text-left text-sm text-[#ffb02e] flex items-center justify-between cursor-pointer"
+                  >
+                    <span>Replay Particle Opening</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Right Visual: Red Halftone Spider-Man Riso Print + Live Telemetry HUD */}
-            <div ref={heroVisualRef} className="lg:col-span-6 flex flex-col">
-              <div className="relative flex-1 min-h-[430px] sm:min-h-[500px] border border-[#F2EFE6]/20 bg-[#120406] overflow-hidden flex flex-col justify-between">
-                {/* User-Provided Spider-Man Action Photo with Risograph Red Treatment */}
-                <img
-                  src="/assets/aistudio/images_0b06139e.jpg"
-                  alt="Spider-Man crouched in an action pose shooting a web against a deep red backdrop"
-                  className="absolute inset-0 w-full h-full object-cover object-top spidey-riso-photo"
-                />
+            <div className="pt-4 border-t border-white/10 text-xs text-white/45 flex items-center justify-between">
+              <span>Earth-616 · Interactive Index</span>
+              <span className="haplo-mono">Esc to close</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-                {/* Crimson Risograph Screen & Halftone Ben-Day Dot Grain */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(7,7,7,0.32) 0%, rgba(220,38,38,0.18) 45%, rgba(7,7,7,0.92) 100%)'
-                  }}
-                />
-                <div aria-hidden="true" className="spidey-riso-halftone absolute inset-0 pointer-events-none opacity-65" />
+      {/* Right-hand Haplo 01 / 04 Scroll Progress Indicator */}
+      <aside
+        aria-label="Scroll Chapter Progress"
+        className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3 pointer-events-auto"
+      >
+        <div className="haplo-mono text-[11px] tracking-[0.14em] text-white/60">
+          <span className="text-[#ffb02e]">{String(activeBeat + 1).padStart(2, '0')}</span>
+          <span className="text-white/30"> / 04</span>
+        </div>
+        <div className="flex flex-col gap-2">
+          {HERO_BEATS.map((b, idx) => (
+            <button
+              key={b.index}
+              type="button"
+              onClick={() => {
+                beatRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+              aria-label={`Jump to section ${b.index}: ${b.kicker}`}
+              className="group py-1 pl-4 flex items-center justify-end cursor-pointer"
+            >
+              <span
+                className={`block h-[1.5px] transition-all duration-300 ${
+                  activeBeat === idx
+                    ? 'w-7 bg-[#ffb02e]'
+                    : 'w-3 bg-white/25 group-hover:w-5 group-hover:bg-[#8fc3e6]'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      </aside>
 
-                {/* Print Registration Crosshairs & Frame Specs */}
-                <div className="relative z-10 flex items-center justify-between px-4 py-3 border-b border-[#F2EFE6]/15 bg-[#070707]/60 backdrop-blur-xs">
-                  <span className="gallop-mono text-[11px] uppercase tracking-[0.16em] text-[#FF3B2F]">
-                    + FIG. 616 // RISO PLATE 01
-                  </span>
-                  <span className="gallop-mono text-[11px] uppercase tracking-[0.14em] text-[#F2EFE6]/80">
-                    WEB-SHOOTER PRESSURE: 300 PSI
-                  </span>
-                </div>
+      {/* =========================================================================
+          HAPLO 4 SCROLL-CHOREOGRAPHED 3D STORY BEATS (OVER PINNED WEB HELIX)
+         ========================================================================= */}
+      <div className="relative z-10">
+        {HERO_BEATS.map((beat, idx) => {
+          const isVisible = Boolean(visibleBeats[idx]);
+          const isRight = idx % 2 === 1;
+          return (
+            <section
+              key={beat.index}
+              id={idx === 0 ? 'beat-01' : undefined}
+              ref={(el) => {
+                beatRefs.current[idx] = el as HTMLDivElement | null;
+              }}
+              data-beat-idx={idx}
+              className={`min-h-[82dvh] sm:min-h-[90dvh] flex flex-col justify-center px-4 sm:px-8 py-24 max-w-6xl mx-auto ${
+                isVisible ? 'haplo-beat-visible' : ''
+              }`}
+            >
+              <div
+                className={`max-w-xl ${
+                  isRight ? 'md:ml-auto md:text-right' : 'mr-auto text-left'
+                }`}
+              >
+                <p className="haplo-mono text-[11px] uppercase tracking-[0.2em] text-[#8fc3e6] mb-4">
+                  {beat.index} · {beat.kicker}
+                </p>
 
-                {/* Live Telemetry HUD Overlay at Bottom of Print */}
-                <div className="relative z-10 m-3 sm:m-5 border border-[#F2EFE6]/25 bg-[#070707]/90 backdrop-blur-sm p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F2EFE6]/15 pb-2.5">
-                    <span className="gallop-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF3B2F]">
-                      LIVE · QUEENS ROOFTOP RUN
+                <h1 className="haplo-display text-4xl sm:text-6xl lg:text-[64px] font-light leading-[1.05] text-white tracking-[-0.025em]">
+                  {beat.lines.map((ln) => (
+                    <span key={ln} className="haplo-ln">
+                      <span>{ln}</span>
                     </span>
-                    <span className="gallop-mono text-[11px] text-[#F2EFE6]/70 uppercase">
-                      SUBJECT: PARKER-616
-                    </span>
-                  </div>
+                  ))}
+                </h1>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-[#F2EFE6]/55">Swing Pace</div>
-                      <div className="gallop-mono text-lg sm:text-xl font-bold text-[#F2EFE6]">
-                        {telemetry.pace} <span className="text-xs font-normal text-[#F2EFE6]/60">km/h</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-[#F2EFE6]/55">Spider-Sense</div>
-                      <div className="gallop-mono text-lg sm:text-xl font-bold text-[#FF3B2F]">
-                        {telemetry.senseBpm} <span className="text-xs font-normal text-[#FF3B2F]/75">bpm</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-[#F2EFE6]/55">Reflex Window</div>
-                      <div className="gallop-mono text-lg sm:text-xl font-bold text-[#F2EFE6]">
-                        {telemetry.reflexMs} <span className="text-xs font-normal text-[#F2EFE6]/60">ms</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[10px] uppercase tracking-wider text-[#F2EFE6]/55">Altitude</div>
-                      <div className="gallop-mono text-lg sm:text-xl font-bold text-[#F2EFE6]">
-                        {telemetry.altitude} <span className="text-xs font-normal text-[#F2EFE6]/60">m</span>
-                      </div>
-                    </div>
-                  </div>
+                <p className="mt-5 text-sm sm:text-base text-white/72 leading-relaxed font-normal max-w-md inline-block">
+                  {beat.sub}
+                </p>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#F2EFE6]/10 text-[11px] gallop-mono text-[#F2EFE6]/70">
-                    <span>REFLEX GRADE: UNMATCHED</span>
+                {/* Primary Hero Actions on Beat 01 */}
+                {idx === 0 && (
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={(e) => onStartAdventure(e)}
+                      className="min-h-[46px] px-6 py-3 border border-[#8fc3e6] bg-[#0d1f38]/85 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] text-sm font-medium tracking-wide flex items-center gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <span>Enter Full Arcade</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    {onOpenIntro && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSound('click');
+                          onOpenIntro();
+                        }}
+                        className="group min-h-[46px] inline-flex items-center gap-3 text-sm text-white/80 hover:text-[#8fc3e6] transition-colors cursor-pointer"
+                      >
+                        <span className="w-11 h-11 rounded-full border border-white/25 group-hover:border-[#8fc3e6] flex items-center justify-center transition-colors">
+                          <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                        </span>
+                        <span>Watch Particle Intro</span>
+                      </button>
+                    )}
+
+                    <a
+                      href="#gauntlet-builder"
+                      className="min-h-[46px] inline-flex items-center gap-1.5 px-3 text-xs text-white/60 hover:text-[#ffb02e] transition-colors"
+                    >
+                      <span>Configure Gauntlet</span>
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
+
+                {/* Beat 04 Quick Jump CTA */}
+                {idx === 3 && (
+                  <div
+                    className={`mt-7 flex flex-wrap items-center gap-3 ${
+                      isRight ? 'md:justify-end' : ''
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => goPage('web_swing')}
-                      className="text-[#FF3B2F] hover:text-[#F2EFE6] font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                      className="min-h-[44px] px-5 py-2.5 border border-[#8fc3e6]/60 bg-[#0a1729]/80 hover:border-[#8fc3e6] text-xs tracking-wide text-[#8fc3e6] flex items-center gap-2 transition-colors cursor-pointer"
                     >
-                      ENTER ROOFTOP RUN →
+                      <span>Launch Web Swing 3D</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goPage('canon')}
+                      className="min-h-[44px] px-5 py-2.5 border border-white/14 bg-[#0a1729]/75 hover:border-[#ffb02e] text-xs tracking-wide text-white/85 hover:text-[#ffb02e] transition-colors cursor-pointer"
+                    >
+                      Explore Canon Archives
                     </button>
                   </div>
-                </div>
+                )}
               </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* =========================================================================
+          SECTION: TELEMETRY STRIP & ADAPTIVE ENGINE ARCHITECTURE
+         ========================================================================= */}
+      <section
+        aria-labelledby="how-heading"
+        className="relative z-10 border-t border-white/12 bg-[#060b14]/82 backdrop-blur-md py-16 sm:py-24 px-4 sm:px-8"
+      >
+        <div className="max-w-6xl mx-auto space-y-14">
+          {/* Live Telemetry Hairline Summary Grid */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/12 divide-y sm:divide-y-0 sm:divide-x divide-white/12 bg-[#0a1729]/70">
+            <div className="p-5">
+              <div className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                Live Score
+              </div>
+              <div className="haplo-mono text-2xl sm:text-3xl text-white mt-1.5">
+                {score.toLocaleString()}
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                Canon Cleared
+              </div>
+              <div className="haplo-mono text-2xl sm:text-3xl text-[#8fc3e6] mt-1.5">
+                {triviaCleared}/50
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                Reflex Window
+              </div>
+              <div className="haplo-mono text-2xl sm:text-3xl text-[#ffb02e] mt-1.5">
+                {telemetry.reflexMs}ms
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                Swing Pace / Bpm
+              </div>
+              <div className="haplo-mono text-2xl sm:text-3xl text-white mt-1.5">
+                {telemetry.pace} · {telemetry.senseBpm}
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Step Engine Architecture Table */}
+          <div>
+            <div className="max-w-2xl mb-10">
+              <p className="haplo-mono text-[11px] uppercase tracking-[0.18em] text-[#8fc3e6] mb-3">
+                01 · Adaptive Engine Architecture
+              </p>
+              <h2
+                id="how-heading"
+                className="text-3xl sm:text-5xl font-light tracking-tight text-white leading-[1.1]"
+              >
+                An AI Game Master in your HUD.{' '}
+                <span className="text-white/45">A multiverse at your back.</span>
+              </h2>
+            </div>
+
+            <div className="border-t border-white/12 divide-y divide-white/10">
+              {[
+                {
+                  step: '01',
+                  title: 'Read the baseline',
+                  cadence: 'First 2 Runs',
+                  body: 'Web Swing and Spider-Sense quietly measure your reaction latency, combo streak, and anchor accuracy before altering difficulty.'
+                },
+                {
+                  step: '02',
+                  title: 'Separate reflex from movement',
+                  cadence: 'Real-Time Calibration',
+                  body: 'Struggling with late dodges while holding rooftop rhythm? The engine widens Spider-Sense reaction windows while keeping swing speed crisp.'
+                },
+                {
+                  step: '03',
+                  title: 'Ask Spidey mid-mission',
+                  cadence: 'Live Companion',
+                  body: 'Open the Spidey AI chat drawer anytime for Earth-616 context, tactical breakdowns, or issue citations when patterns escalate.'
+                },
+                {
+                  step: '04',
+                  title: 'Synchronize verified canon',
+                  cadence: 'Cloud Dossier',
+                  body: 'Every Fact Attack answer, Quote Match, and Rogue Dossier write directly into your permanent Canon Archives and Cloud Dossier.'
+                }
+              ].map((row) => (
+                <div
+                  key={row.step}
+                  className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+                >
+                  <div className="md:col-span-2 haplo-mono text-lg text-[#ffb02e]">
+                    {row.step}
+                  </div>
+                  <div className="md:col-span-4">
+                    <h3 className="text-lg sm:text-xl font-normal text-white">
+                      {row.title}
+                    </h3>
+                    <span className="haplo-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+                      {row.cadence}
+                    </span>
+                  </div>
+                  <p className="md:col-span-6 text-sm text-white/70 leading-relaxed">
+                    {row.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 2: PRINCIPLES MARQUEE / TICKER STRIP
-         ========================================================================= */}
-      <div
-        aria-label="Spider-Verse Training Principles"
-        className="gallop-marquee-wrap border-b border-[#F2EFE6]/15 bg-[#0e0e12] py-4 overflow-hidden select-none"
-      >
-        <div className="gallop-marquee-track">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
-            <span
-              key={idx}
-              className="gallop-display text-sm sm:text-base font-black uppercase tracking-[0.12em] text-[#F2EFE6] flex items-center whitespace-nowrap"
-            >
-              <span className="px-5 sm:px-7">{item}</span>
-              <span className="text-[#FF3B2F] font-mono" aria-hidden="true">
-                ///
-              </span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* =========================================================================
-          SECTION 3: PROCEDURAL GAUNTLET BUILDER (ADAPTED FROM PLAN BUILDER)
+          SECTION: PROCEDURAL GAUNTLET BUILDER & DAILY BUGLE DISPATCH FORM
          ========================================================================= */}
       <section
         id="gauntlet-builder"
         aria-labelledby="builder-heading"
-        className="border-b border-[#F2EFE6]/15 py-14 sm:py-20 bg-[#070707]"
+        className="relative z-10 border-t border-white/12 bg-[#04070d]/90 py-16 sm:py-24 px-4 sm:px-8"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#F2EFE6]/15 mb-10">
-            <div>
-              <p className="gallop-mono text-xs uppercase tracking-[0.16em] text-[#FF3B2F] mb-2">
-                01 // PROCEDURAL GAUNTLET BUILDER
-              </p>
-              <h2
-                id="builder-heading"
-                className="gallop-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#F2EFE6] text-balance"
-              >
-                Tune your run before you swing.
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#F2EFE6]/72 max-w-md">
-              Dial in your preferred arcade mode, stage depth, and AI calibration level. Every stage adjusts reaction windows and target speed in real time.
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="haplo-mono text-[11px] uppercase tracking-[0.18em] text-[#8fc3e6] mb-3">
+              02 · Custom Gauntlet Lab
             </p>
+            <h2
+              id="builder-heading"
+              className="text-3xl sm:text-5xl font-light tracking-tight text-white leading-[1.1]"
+            >
+              Tune your gauntlet.{' '}
+              <span className="text-white/45">Inspect the intensity curve.</span>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            {/* Left Column: 4 Interactive Configuration Dials */}
-            <div className="lg:col-span-5 space-y-7 border border-[#F2EFE6]/15 bg-[#0e0e12] p-5 sm:p-7">
-              {/* Dial 1: Target Mode */}
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/75">
-                    01 · Target Mode
-                  </span>
-                  <span className="gallop-mono text-xs text-[#FF3B2F] uppercase">
-                    {activeModeObj.shortTag}
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {BUILDER_MODES.map((mode) => {
-                    const active = selectedMode === mode.id;
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Controls */}
+            <div className="lg:col-span-5 space-y-6 border border-white/12 bg-[#0a1729]/75 p-5 sm:p-7">
+              <div className="space-y-2.5">
+                <span className="haplo-mono text-[11px] uppercase tracking-[0.14em] text-white/55 block">
+                  01 · Select Mission Mode
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {BUILDER_MODES.map((m) => {
+                    const active = m.id === selectedMode;
                     return (
                       <button
-                        key={mode.id}
+                        key={m.id}
                         type="button"
                         onClick={() => {
                           playSound('click');
-                          setSelectedMode(mode.id);
+                          setSelectedMode(m.id);
                         }}
-                        className={`min-h-[44px] px-3 py-2.5 text-left border transition-colors cursor-pointer ${
+                        className={`p-3 border text-left transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#FF3B2F] text-[#070707] border-[#FF3B2F] font-black'
-                            : 'bg-[#070707] text-[#F2EFE6] border-[#F2EFE6]/20 hover:border-[#FF3B2F]/70 font-bold'
+                            ? 'border-[#8fc3e6] bg-[#0d1f38] text-white'
+                            : 'border-white/12 bg-[#060b14]/60 text-white/65 hover:border-white/30 hover:text-white'
                         }`}
                       >
-                        <span className="gallop-display text-xs sm:text-sm uppercase block leading-tight">
-                          {mode.label}
-                        </span>
+                        <div className="haplo-mono text-[10px] text-[#ffb02e] uppercase">
+                          {m.shortTag}
+                        </div>
+                        <div className="text-xs sm:text-sm font-medium mt-0.5">
+                          {m.label}
+                        </div>
                       </button>
                     );
                   })}
                 </div>
-                <p className="text-xs text-[#F2EFE6]/65 mt-2.5 leading-relaxed">
+                <p className="text-xs text-white/60 leading-relaxed pt-1">
                   {activeModeObj.description}
                 </p>
               </div>
 
-              {/* Dial 2: Stages Count */}
-              <div className="pt-5 border-t border-[#F2EFE6]/15">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/75">
-                    02 · Gauntlet Stages
-                  </span>
-                  <span className="gallop-mono text-sm font-bold text-[#F2EFE6]">
-                    {stagesCount} Stages
-                  </span>
+              {/* Stages Counter */}
+              <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                <div>
+                  <div className="text-sm text-white">Gauntlet Length</div>
+                  <div className="haplo-mono text-[11px] text-white/45">
+                    3 to 8 stages
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     aria-label="Decrease stages"
@@ -912,218 +939,157 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       playSound('click');
                       setStagesCount((s) => Math.max(3, s - 1));
                     }}
-                    className="min-w-[44px] min-h-[44px] border border-[#F2EFE6]/25 hover:border-[#FF3B2F] flex items-center justify-center text-[#F2EFE6] cursor-pointer"
+                    className="w-10 h-10 border border-white/15 hover:border-[#8fc3e6] flex items-center justify-center text-white/80 hover:text-[#8fc3e6] cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <div className="flex-1 grid grid-cols-4 gap-1.5" aria-hidden="true">
-                    {[3, 4, 5, 6].map((val) => (
-                      <div
-                        key={val}
-                        className={`h-2 ${
-                          val <= stagesCount ? 'bg-[#FF3B2F]' : 'bg-[#F2EFE6]/15'
-                        }`}
-                      />
-                    ))}
-                  </div>
+                  <span className="haplo-mono text-lg w-10 text-center text-white">
+                    {stagesCount}
+                  </span>
                   <button
                     type="button"
                     aria-label="Increase stages"
                     onClick={() => {
                       playSound('click');
-                      setStagesCount((s) => Math.min(6, s + 1));
+                      setStagesCount((s) => Math.min(8, s + 1));
                     }}
-                    className="min-w-[44px] min-h-[44px] border border-[#F2EFE6]/25 hover:border-[#FF3B2F] flex items-center justify-center text-[#F2EFE6] cursor-pointer"
+                    className="w-10 h-10 border border-white/15 hover:border-[#8fc3e6] flex items-center justify-center text-white/80 hover:text-[#8fc3e6] cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Dial 3: Skill Calibration Slider */}
-              <div className="pt-5 border-t border-[#F2EFE6]/15">
-                <div className="flex items-center justify-between mb-3">
-                  <label htmlFor="skill-dial" className="gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/75">
-                    03 · AI Skill Calibration
-                  </label>
-                  <span className="gallop-mono text-xs font-bold text-[#FF3B2F]">
-                    LVL {skillDial} · {skillBandLabel}
-                  </span>
+              {/* Skill Dial */}
+              <div className="space-y-2 pt-4 border-t border-white/10">
+                <div className="flex justify-between text-xs">
+                  <span className="text-white/75">AI Skill Dial</span>
+                  <span className="haplo-mono text-[#8fc3e6]">Level {skillDial} / 10</span>
                 </div>
                 <input
-                  id="skill-dial"
                   type="range"
                   min={1}
                   max={10}
                   value={skillDial}
                   onChange={(e) => setSkillDial(Number(e.target.value))}
-                  className="gallop-range"
+                  aria-label="AI Skill Level"
+                  className="haplo-range"
                 />
-                <div className="flex justify-between gallop-mono text-[10px] text-[#F2EFE6]/45 mt-2">
-                  <span>1 · ROOKIE</span>
-                  <span>5 · BALANCED</span>
-                  <span>10 · OMEGA</span>
-                </div>
               </div>
 
-              {/* Dial 4: Target Swing Speed Slider */}
-              <div className="pt-5 border-t border-[#F2EFE6]/15">
-                <div className="flex items-center justify-between mb-3">
-                  <label htmlFor="speed-dial" className="gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/75">
-                    04 · Target Velocity
-                  </label>
-                  <span className="gallop-mono text-sm font-bold text-[#F2EFE6]">
-                    {targetSpeed} km/h
-                  </span>
+              {/* Velocity Dial */}
+              <div className="space-y-2 pt-2">
+                <div className="flex justify-between text-xs">
+                  <span className="text-white/75">Target Velocity</span>
+                  <span className="haplo-mono text-[#ffb02e]">{targetSpeed} km/h</span>
                 </div>
                 <input
-                  id="speed-dial"
                   type="range"
-                  min={60}
-                  max={120}
-                  step={2}
+                  min={65}
+                  max={135}
                   value={targetSpeed}
                   onChange={(e) => setTargetSpeed(Number(e.target.value))}
-                  className="gallop-range"
+                  aria-label="Target Velocity"
+                  className="haplo-range"
                 />
-                <div className="flex justify-between gallop-mono text-[10px] text-[#F2EFE6]/45 mt-2">
-                  <span>60 KM/H CRUISE</span>
-                  <span>90 KM/H PATROL</span>
-                  <span>120 KM/H BLITZ</span>
-                </div>
               </div>
             </div>
 
-            {/* Right Column: Live Stage Curve Chart + Action Launch + Validated Dispatch Form */}
-            <div className="lg:col-span-7 flex flex-col justify-between border border-[#F2EFE6]/15 bg-[#0e0e12] p-5 sm:p-7 space-y-6">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            {/* Right Visualization & Dispatch Form */}
+            <div className="lg:col-span-7 border border-white/12 bg-[#0a1729]/75 p-5 sm:p-7 space-y-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b border-white/10">
+                <div>
+                  <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e]">
+                    Projected Telemetry Curve
+                  </span>
+                  <h3 className="text-xl font-normal text-white mt-0.5">
+                    {activeModeObj.label} · Level {skillDial}
+                  </h3>
+                </div>
+                <div className="flex items-center gap-5 haplo-mono text-xs">
                   <div>
-                    <span className="gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/65">
-                      STAGE-BY-STAGE ADAPTIVE CURVE
-                    </span>
-                    <h3 className="gallop-display text-xl font-black uppercase text-[#F2EFE6] mt-0.5">
-                      {activeModeObj.label} · {stagesCount}-Stage Progression
-                    </h3>
+                    <span className="text-white/45 block text-[10px]">Reflex</span>
+                    <span className="text-[#8fc3e6]">{estimatedReactionMs}ms</span>
                   </div>
-                  <div className="gallop-mono text-xs text-[#F2EFE6]/70">
-                    Inspecting:{' '}
-                    <strong className="text-[#FF3B2F]">
-                      {clampedActiveBar.label} ({clampedActiveBar.phase})
-                    </strong>
+                  <div>
+                    <span className="text-white/45 block text-[10px]">Reward</span>
+                    <span className="text-[#ffb02e]">+{totalProjectedXp} XP</span>
                   </div>
                 </div>
+              </div>
 
-                {/* Accessible Interactive Bar Chart */}
-                <div
-                  role="group"
-                  aria-label="Interactive stage intensity chart"
-                  className="h-52 sm:h-60 border border-[#F2EFE6]/15 bg-[#070707] p-4 flex items-end gap-2.5 sm:gap-4"
-                >
-                  {stageBars.map((bar) => {
-                    const selected = clampedActiveBar.index === bar.index;
+              {/* Interactive 6-Bar Curve Chart */}
+              <div>
+                <div className="grid grid-cols-6 gap-3 h-40 items-end pt-4">
+                  {stageProfile.map((bar, idx) => {
+                    const selected = activeBarIndex === idx;
                     return (
                       <button
-                        key={bar.label}
+                        key={bar.stage}
                         type="button"
                         onClick={() => {
                           playSound('click');
-                          setActiveBarIndex(bar.index);
+                          setActiveBarIndex(idx);
                         }}
-                        onFocus={() => setActiveBarIndex(bar.index)}
-                        aria-label={`${bar.label} ${bar.phase}: ${bar.intensity}% intensity, ${bar.reflexWindow}ms window`}
-                        className="flex-1 h-full flex flex-col justify-end items-center group cursor-pointer focus:outline-none"
+                        className="h-full flex flex-col justify-end items-center gap-2 group cursor-pointer"
                       >
-                        <span className="gallop-mono text-[10px] text-[#F2EFE6]/75 mb-1.5">
-                          {bar.intensity}%
-                        </span>
-                        <div className="w-full flex-1 flex items-end">
+                        <div className="w-full flex-1 flex items-end bg-white/[0.04] border border-white/10 p-1">
                           <div
-                            className={`w-full transition-all duration-200 border ${
-                              bar.isBoss
-                                ? 'bg-[#FF3B2F] border-[#F2EFE6]'
-                                : selected
-                                ? 'bg-[#dc2626] border-[#FF3B2F]'
-                                : 'bg-[#F2EFE6]/20 border-[#F2EFE6]/30 group-hover:bg-[#FF3B2F]/60'
+                            className={`w-full transition-all duration-300 ${
+                              selected
+                                ? 'bg-[#ffb02e]'
+                                : 'bg-[#8fc3e6]/55 group-hover:bg-[#8fc3e6]'
                             }`}
                             style={{ height: `${bar.intensity}%` }}
                           />
                         </div>
                         <span
-                          className={`gallop-mono text-xs mt-2 ${
-                            selected ? 'text-[#FF3B2F] font-bold' : 'text-[#F2EFE6]/65'
+                          className={`haplo-mono text-[10px] ${
+                            selected ? 'text-[#ffb02e]' : 'text-white/50'
                           }`}
                         >
-                          {bar.label}
+                          {bar.stage}
                         </span>
                       </button>
                     );
                   })}
                 </div>
-
-                {/* Selected Stage Live Readout */}
-                <div
-                  aria-live="polite"
-                  className="grid grid-cols-3 gap-3 mt-4 p-4 border border-[#F2EFE6]/15 bg-[#070707]"
-                >
-                  <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#F2EFE6]/55">
-                      Stage Reflex Window
-                    </div>
-                    <div className="gallop-mono text-lg sm:text-2xl font-bold text-[#FF3B2F]">
-                      {clampedActiveBar.reflexWindow} ms
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#F2EFE6]/55">
-                      Phase
-                    </div>
-                    <div className="gallop-display text-sm sm:text-lg font-black uppercase text-[#F2EFE6] mt-1">
-                      {clampedActiveBar.phase}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#F2EFE6]/55">
-                      Total Run XP
-                    </div>
-                    <div className="gallop-mono text-lg sm:text-2xl font-bold text-[#F2EFE6]">
-                      +{totalProjectedXp.toLocaleString()}
-                    </div>
-                  </div>
+                <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs text-white/65 haplo-mono">
+                  <span>
+                    Selected: <strong className="text-white font-normal">{stageProfile[activeBarIndex]?.label}</strong>
+                  </span>
+                  <span>
+                    Intensity {stageProfile[activeBarIndex]?.intensity}% · {stageProfile[activeBarIndex]?.speed} km/h
+                  </span>
                 </div>
               </div>
 
-              {/* Action Launch + Daily Dispatch Form */}
-              <div className="space-y-5 pt-4 border-t border-[#F2EFE6]/15">
+              {/* Primary Launch + Dispatch Email Form */}
+              <div className="pt-4 border-t border-white/10 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="text-xs sm:text-sm text-[#F2EFE6]/72">
-                    Ready to lock <strong className="text-[#F2EFE6]">{activeModeObj.label}</strong> at{' '}
-                    <strong className="text-[#FF3B2F]">Level {skillDial}</strong>?
-                  </div>
+                  <span className="text-xs sm:text-sm text-white/70">
+                    Lock <strong className="text-white font-medium">{activeModeObj.label}</strong> at Level {skillDial}.
+                  </span>
                   <button
                     type="button"
                     onClick={handleLaunchCustomGauntlet}
-                    className="min-h-[46px] px-6 py-3 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-[#8fc3e6] hover:text-[#060b14] text-xs font-medium tracking-wide flex items-center gap-2 transition-colors cursor-pointer"
                   >
-                    Launch {activeModeObj.label}
+                    <span>Launch {activeModeObj.label}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
 
-                {/* Inline Validated Dispatch Form */}
-                <form
-                  onSubmit={handleDispatchSubmit}
-                  noValidate
-                  className="pt-4 border-t border-[#F2EFE6]/15 space-y-2.5"
-                >
+                <form onSubmit={handleDispatchSubmit} noValidate className="pt-4 border-t border-white/10 space-y-2.5">
                   <label
                     htmlFor="bugle-dispatch-email"
-                    className="gallop-mono text-[11px] uppercase tracking-wider text-[#F2EFE6]/75 block"
+                    className="haplo-mono text-[10px] uppercase tracking-[0.15em] text-white/60 block"
                   >
-                    Daily Bugle Gauntlet Dispatch — get your custom challenge code
+                    Daily Bugle Gauntlet Dispatch · Receive custom seed code
                   </label>
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
+                      ref={emailInputRef}
                       id="bugle-dispatch-email"
                       type="email"
                       value={dispatchEmail}
@@ -1133,32 +1099,32 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       }}
                       onBlur={() => {
                         if (dispatchEmail.trim() && !validateEmail(dispatchEmail)) {
-                          setDispatchError('That email does not look right. Drop a real address for the Daily Bugle dispatch.');
+                          setDispatchError('Enter a valid email address for the dispatch.');
                         }
                       }}
                       placeholder="peter.parker@dailybugle.nyc"
                       aria-invalid={Boolean(dispatchError)}
-                      className="flex-1 min-h-[46px] px-4 bg-[#070707] border border-[#F2EFE6]/25 focus:border-[#FF3B2F] text-[#F2EFE6] placeholder:text-[#F2EFE6]/35 text-sm outline-none"
+                      className="flex-1 min-h-[44px] px-4 bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] text-white placeholder:text-white/30 text-sm outline-none"
                     />
                     <button
                       type="submit"
-                      className="min-h-[46px] px-5 bg-[#F2EFE6] hover:bg-[#FF3B2F] text-[#070707] font-black text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-5 border border-white/25 hover:border-[#ffb02e] bg-transparent text-xs font-medium tracking-wide text-white hover:text-[#ffb02e] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Arm Briefing
                     </button>
                   </div>
 
-                  <div aria-live="polite" className="min-h-[20px]">
+                  <div aria-live="polite" className="min-h-[18px]">
                     {dispatchError && (
-                      <p className="text-xs text-[#FF3B2F] flex items-center gap-1.5 font-semibold">
+                      <p className="text-xs text-[#ef4444] flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                        {dispatchError}
+                        <span>{dispatchError}</span>
                       </p>
                     )}
                     {dispatchSuccess && (
-                      <p className="text-xs text-[#F2EFE6] flex items-center gap-1.5 font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FF3B2F] shrink-0" />
-                        {dispatchSuccess}
+                      <p className="text-xs text-[#8fc3e6] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#ffb02e] shrink-0" />
+                        <span>{dispatchSuccess}</span>
                       </p>
                     )}
                   </div>
@@ -1170,267 +1136,166 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION 4: HOW THE AI GAME MASTER WORKS (4-STEP CADENCE GRID)
+          SECTION: INTERACTIVE HUD PREVIEW & QUICK-LAUNCH CARDS
          ========================================================================= */}
-      <section aria-labelledby="how-heading" className="border-b border-[#F2EFE6]/15 py-14 sm:py-20 bg-[#070707]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="gallop-mono text-xs uppercase tracking-[0.16em] text-[#FF3B2F] mb-2">
-              02 // ADAPTIVE ENGINE ARCHITECTURE
-            </p>
-            <h2
-              id="how-heading"
-              className="gallop-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#F2EFE6] leading-[1.02] text-balance"
-            >
-              An AI Game Master in your HUD.
-              <br />
-              <span className="text-[#F2EFE6]/60">A multiverse at your back.</span>
-            </h2>
-          </div>
-
-          <div className="border-t border-[#F2EFE6]/15 divide-y divide-[#F2EFE6]/15">
-            {[
-              {
-                step: '01',
-                title: 'Read the baseline',
-                cadence: 'FIRST 2 RUNS',
-                body: 'Web Swing and Spider-Sense quietly measure your reaction latency, combo streak, collision spacing, and anchor accuracy before touching the difficulty dial.'
-              },
-              {
-                step: '02',
-                title: 'Separate reflex from movement',
-                cadence: 'REAL-TIME CALIBRATION',
-                body: 'Struggling with late dodges but nailing rooftops? The AI widens Spider-Sense reaction windows while keeping swing velocity crisp—no clumsy flat difficulty spikes.'
-              },
-              {
-                step: '03',
-                title: 'Ask Spidey mid-mission',
-                cadence: 'EVERY PANEL',
-                body: 'Slide open the Spidey AI chat drawer anytime for Earth-616 comic context, strategy tips, or a tactical breakdown when a villain pattern ramps up.'
-              },
-              {
-                step: '04',
-                title: 'Unlock verified canon',
-                cadence: 'INSTANT FEEDBACK',
-                body: 'Every Fact Attack answer, Quote Detective hit, and Rogue Dossier arrest writes directly to your Canon Archives and Cloud Dossier.'
-              }
-            ].map((row) => (
-              <div
-                key={row.step}
-                className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+      <section
+        aria-labelledby="hud-preview-heading"
+        className="relative z-10 border-t border-white/12 bg-[#060b14]/88 backdrop-blur-md py-16 sm:py-24 px-4 sm:px-8"
+      >
+        <div className="max-w-6xl mx-auto space-y-20">
+          {/* Interactive HUD Inspector */}
+          <div>
+            <div className="max-w-xl mb-10">
+              <p className="haplo-mono text-[11px] uppercase tracking-[0.18em] text-[#8fc3e6] mb-3">
+                03 · In-Universe Telemetry Inspector
+              </p>
+              <h2
+                id="hud-preview-heading"
+                className="text-3xl sm:text-5xl font-light tracking-tight text-white leading-[1.1]"
               >
-                <div className="md:col-span-2 gallop-mono text-2xl sm:text-3xl font-bold text-[#FF3B2F]">
-                  {row.step}
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="gallop-display text-xl sm:text-2xl font-black uppercase text-[#F2EFE6]">
-                    {row.title}
-                  </h3>
-                  <span className="gallop-mono text-[11px] uppercase tracking-[0.14em] text-[#F2EFE6]/50">
-                    {row.cadence}
-                  </span>
-                </div>
-                <p className="md:col-span-6 text-sm sm:text-base text-[#F2EFE6]/78 leading-relaxed">
-                  {row.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 5: ENGINE STATEMENT BLOCK
-         ========================================================================= */}
-      <section aria-label="Design Manifesto" className="border-b border-[#F2EFE6]/15 py-16 sm:py-24 bg-[#0e0e12]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8">
-            <h2 className="gallop-display text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-[-0.03em] leading-[0.94] text-[#F2EFE6] text-balance">
-              NO FILLER <span className="text-[#FF3B2F]">PANELS.</span>
-            </h2>
-            <p className="text-lg sm:text-2xl text-[#F2EFE6]/82 font-semibold mt-5 max-w-2xl leading-snug">
-              Every swing and comic fact earns its place. If it reads like a Mysterio hoax, we cut it.
-            </p>
-          </div>
-          <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-5 border-t lg:border-t-0 lg:border-l border-[#F2EFE6]/15 pt-6 lg:pt-0 lg:pl-8">
-            <div>
-              <div className="gallop-mono text-3xl sm:text-4xl font-bold text-[#FF3B2F]">180ms</div>
-              <div className="text-xs sm:text-sm text-[#F2EFE6]/68 mt-1">
-                Peak Omega Spider-Sense reaction window
-              </div>
+                Today&apos;s mission, in one glance.
+              </h2>
             </div>
-            <div>
-              <div className="gallop-mono text-3xl sm:text-4xl font-bold text-[#F2EFE6]">10</div>
-              <div className="text-xs sm:text-sm text-[#F2EFE6]/68 mt-1">
-                Playable Spider-Verse variants &amp; rogues
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =========================================================================
-          SECTION 6: INTERACTIVE HUD PREVIEW ("TODAY'S MISSION, IN ONE GLANCE")
-         ========================================================================= */}
-      <section aria-labelledby="hud-preview-heading" className="border-b border-[#F2EFE6]/15 py-14 sm:py-20 bg-[#070707]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="gallop-mono text-xs uppercase tracking-[0.16em] text-[#FF3B2F] mb-2">
-              03 // IN-UNIVERSE HUD INSPECTOR
-            </p>
-            <h2
-              id="hud-preview-heading"
-              className="gallop-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#F2EFE6] text-balance"
-            >
-              Today&apos;s mission, in one glance.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Column: 4 Interactive Feature Tabs + Clickable Stage List */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="divide-y divide-[#F2EFE6]/15 border-y border-[#F2EFE6]/15">
-                {HUD_FEATURES.map((feat) => {
-                  const active = feat.id === activeFeatureId;
-                  return (
-                    <button
-                      key={feat.id}
-                      type="button"
-                      onClick={() => {
-                        playSound('click');
-                        setActiveFeatureId(feat.id);
-                      }}
-                      className={`w-full text-left py-4 px-3 flex items-start justify-between gap-4 transition-colors cursor-pointer ${
-                        active ? 'bg-[#121216]' : 'hover:bg-[#0e0e12]'
-                      }`}
-                    >
-                      <div className="flex items-start gap-4">
-                        <span
-                          className={`gallop-mono text-sm font-bold pt-0.5 ${
-                            active ? 'text-[#FF3B2F]' : 'text-[#F2EFE6]/45'
-                          }`}
-                        >
-                          {feat.num}
-                        </span>
-                        <div>
-                          <div className="gallop-display text-base sm:text-lg font-black uppercase text-[#F2EFE6]">
-                            {feat.title}
-                          </div>
-                          <div className="text-xs sm:text-sm text-[#F2EFE6]/65 mt-0.5">
-                            {feat.subtitle}
-                          </div>
-                        </div>
-                      </div>
-                      <ArrowRight
-                        className={`w-4 h-4 shrink-0 mt-1 transition-transform ${
-                          active ? 'text-[#FF3B2F] translate-x-1' : 'text-[#F2EFE6]/30'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Clickable 4-Stage Patrol Schedule */}
-              <div className="space-y-2.5">
-                <span className="gallop-mono text-[11px] uppercase tracking-wider text-[#F2EFE6]/60 block">
-                  Quick Patrol Schedule · Click any stage to inspect or launch
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {STAGE_SCHEDULE.map((stg, idx) => {
-                    const selected = activeStageIdx === idx;
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Feature List & Stage Matrix */}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="divide-y divide-white/10 border-y border-white/12">
+                  {HUD_FEATURES.map((feat) => {
+                    const active = feat.id === activeFeatureId;
                     return (
                       <button
-                        key={stg.stage}
+                        key={feat.id}
                         type="button"
                         onClick={() => {
                           playSound('click');
-                          setActiveStageIdx(idx);
+                          setActiveFeatureId(feat.id);
                         }}
-                        className={`p-3 border text-left transition-colors cursor-pointer ${
-                          selected
-                            ? 'border-[#FF3B2F] bg-[#FF3B2F]/12'
-                            : 'border-[#F2EFE6]/15 bg-[#0e0e12] hover:border-[#F2EFE6]/40'
+                        className={`w-full text-left py-4 px-3 flex items-start justify-between gap-4 transition-colors cursor-pointer ${
+                          active ? 'bg-[#0d1f38]/75' : 'hover:bg-white/[0.03]'
                         }`}
                       >
-                        <div className="flex justify-between items-center gallop-mono text-[11px]">
-                          <span className={selected ? 'text-[#FF3B2F] font-bold' : 'text-[#F2EFE6]/60'}>
-                            {stg.stage}
+                        <div className="flex items-start gap-4">
+                          <span
+                            className={`haplo-mono text-xs pt-1 ${
+                              active ? 'text-[#ffb02e]' : 'text-white/35'
+                            }`}
+                          >
+                            {feat.num}
                           </span>
-                          <span className="text-[#F2EFE6]/55">{stg.duration}</span>
+                          <div>
+                            <div className="text-base font-medium text-white">
+                              {feat.title}
+                            </div>
+                            <div className="text-xs text-white/60 mt-0.5">
+                              {feat.subtitle}
+                            </div>
+                          </div>
                         </div>
-                        <div className="gallop-display text-sm font-black uppercase text-[#F2EFE6] mt-1">
-                          {stg.name}
-                        </div>
-                        <div className="text-xs text-[#F2EFE6]/65 mt-0.5">
-                          {stg.mode} · {stg.intensity}
-                        </div>
+                        <ArrowRight
+                          className={`w-4 h-4 shrink-0 mt-1 transition-transform ${
+                            active ? 'text-[#8fc3e6] translate-x-1' : 'text-white/25'
+                          }`}
+                        />
                       </button>
                     );
                   })}
                 </div>
-              </div>
-            </div>
 
-            {/* Right Column: Interactive Obsidian Device HUD Preview */}
-            <div className="lg:col-span-6">
-              <div className="border-2 border-[#F2EFE6]/25 bg-[#0c0c10] p-5 sm:p-7 space-y-6">
-                {/* HUD Header */}
-                <div className="flex items-center justify-between pb-4 border-b border-[#F2EFE6]/15">
+                <div className="space-y-3">
+                  <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-white/45 block">
+                    Quick Patrol Schedule · Select any stage
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {STAGE_SCHEDULE.map((stg, idx) => {
+                      const selected = activeStageIdx === idx;
+                      return (
+                        <button
+                          key={stg.stage}
+                          type="button"
+                          onClick={() => {
+                            playSound('click');
+                            setActiveStageIdx(idx);
+                          }}
+                          className={`p-3.5 border text-left transition-colors cursor-pointer ${
+                            selected
+                              ? 'border-[#8fc3e6] bg-[#0d1f38]/80'
+                              : 'border-white/12 bg-[#0a1729]/60 hover:border-white/30'
+                          }`}
+                        >
+                          <div className="flex justify-between items-center haplo-mono text-[10px]">
+                            <span className={selected ? 'text-[#ffb02e]' : 'text-white/50'}>
+                              {stg.stage}
+                            </span>
+                            <span className="text-white/45">{stg.duration}</span>
+                          </div>
+                          <div className="text-sm font-medium text-white mt-1">
+                            {stg.name}
+                          </div>
+                          <div className="text-xs text-white/55 mt-0.5">
+                            {stg.mode} · {stg.intensity}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Telemetry Panel */}
+              <div className="lg:col-span-6 border border-white/14 bg-[#0a1729]/85 p-5 sm:p-7 space-y-6">
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <div>
-                    <span className="gallop-mono text-[11px] uppercase tracking-wider text-[#FF3B2F] block">
-                      SPIDER-MASK TELEMETRY // ACTIVE
+                    <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+                      Mask Telemetry · Active
                     </span>
-                    <h3 className="gallop-display text-xl sm:text-2xl font-black uppercase text-[#F2EFE6] mt-1">
+                    <h3 className="text-xl font-normal text-white mt-1">
                       {activeFeature.title}
                     </h3>
                   </div>
-                  <Crosshair className="w-6 h-6 text-[#FF3B2F]" />
+                  <Crosshair className="w-5 h-5 text-[#8fc3e6]" />
                 </div>
 
-                {/* Live Selected Patrol Card */}
-                <div className="border border-[#F2EFE6]/20 bg-[#070707] p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="border border-white/12 bg-[#060b14]/70 p-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="gallop-mono text-[11px] text-[#FF3B2F] uppercase block">
+                    <span className="haplo-mono text-[10px] text-[#8fc3e6] uppercase block">
                       {activeStage.stage} · {activeStage.mode}
                     </span>
-                    <div className="gallop-display text-lg font-black uppercase text-[#F2EFE6] mt-0.5">
+                    <div className="text-base font-medium text-white mt-0.5">
                       {activeStage.name}
                     </div>
-                    <span className="gallop-mono text-xs text-[#F2EFE6]/60">
-                      Target: {activeStage.intensity} · {activeStage.duration}
+                    <span className="haplo-mono text-xs text-white/50">
+                      {activeStage.intensity} · {activeStage.duration}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => goPage(activeStage.page)}
-                    className="min-h-[44px] px-4 py-2 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
+                    className="min-h-[40px] px-4 border border-[#8fc3e6] hover:bg-[#8fc3e6] text-[#8fc3e6] hover:text-[#060b14] text-xs font-medium tracking-wide transition-colors cursor-pointer"
                   >
                     Start Stage →
                   </button>
                 </div>
 
-                {/* Spidey AI Coach / Companion Note */}
-                <div className="border border-[#FF3B2F]/35 bg-[#150809] p-4 space-y-2">
-                  <div className="gallop-mono text-[11px] uppercase tracking-wider text-[#FF3B2F]">
+                <div className="border border-[#ffb02e]/30 bg-[#060b14]/50 p-4 space-y-1.5">
+                  <div className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-[#ffb02e]">
                     {activeFeature.noteFrom}
                   </div>
-                  <p className="text-sm sm:text-base text-[#F2EFE6]/90 leading-relaxed">
+                  <p className="text-sm text-white/85 leading-relaxed">
                     &ldquo;{activeFeature.note}&rdquo;
                   </p>
                 </div>
 
-                {/* Skill Profile Metric Bars */}
                 <div className="space-y-3">
                   {activeFeature.stats.map((stat) => (
                     <div key={stat.label}>
-                      <div className="flex justify-between text-xs mb-1">
-                        <span className="text-[#F2EFE6]/75 font-semibold">{stat.label}</span>
-                        <span className="gallop-mono font-bold text-[#F2EFE6]">{stat.value}/100</span>
+                      <div className="flex justify-between text-xs mb-1.5">
+                        <span className="text-white/70">{stat.label}</span>
+                        <span className="haplo-mono text-white">{stat.value}/100</span>
                       </div>
-                      <div className="w-full h-2 bg-[#F2EFE6]/12">
+                      <div className="w-full h-1 bg-white/10">
                         <div
-                          className="h-full bg-[#FF3B2F] transition-all duration-300"
+                          className="h-full bg-[#8fc3e6] transition-all duration-300"
                           style={{ width: `${stat.value}%` }}
                         />
                       </div>
@@ -1438,14 +1303,14 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-[#F2EFE6]/15 flex items-center justify-between gap-3">
-                  <span className="gallop-mono text-xs text-[#F2EFE6]/55">
-                    SYNCED WITH CLOUD DOSSIER
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                  <span className="haplo-mono text-[11px] text-white/45">
+                    Cloud Dossier Sync Ready
                   </span>
                   <button
                     type="button"
                     onClick={() => goPage(activeFeature.page)}
-                    className="min-h-[44px] px-5 py-2.5 border border-[#F2EFE6]/30 hover:border-[#FF3B2F] text-[#F2EFE6] hover:text-[#FF3B2F] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                    className="min-h-[40px] px-4 border border-white/20 hover:border-[#8fc3e6] text-xs text-white hover:text-[#8fc3e6] transition-colors cursor-pointer"
                   >
                     {activeFeature.ctaLabel} →
                   </button>
@@ -1453,229 +1318,127 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* =========================================================================
-          SECTION 7: FIELD REPORTS + FULL ARCADE QUICK-LAUNCH DECK
-         ========================================================================= */}
-      <section aria-labelledby="results-heading" className="py-14 sm:py-20 bg-[#070707]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-14">
-          {/* Multiverse Field Reports */}
-          <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          {/* Field Reports + Direct Launch Cards */}
+          <div className="pt-14 border-t border-white/12 space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="gallop-mono text-xs uppercase tracking-[0.16em] text-[#FF3B2F] mb-2">
-                  04 // MULTIVERSE FIELD REPORTS
+                <p className="haplo-mono text-[11px] uppercase tracking-[0.18em] text-[#8fc3e6] mb-2">
+                  04 · Featured Missions &amp; Field Reports
                 </p>
-                <h2
-                  id="results-heading"
-                  className="gallop-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#F2EFE6] text-balance"
-                >
-                  Canon doesn&apos;t lie. Neither do we.
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => goPage('arcade')}
-                className="min-h-[46px] px-6 py-3 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 self-start md:self-auto transition-colors cursor-pointer"
-              >
-                <Gamepad2 className="w-4 h-4" />
-                Enter Full 8-Game Arcade
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {[
-                {
-                  hero: 'Peter P. · Earth-616',
-                  stat: '184ms Peak Reflex',
-                  quote:
-                    'Once the AI Game Master locked onto my late left-lane dodges, Spider-Sense trimmed my response lag down to sub-190ms in four rounds.'
-                },
-                {
-                  hero: 'Miles M. · Earth-1610',
-                  stat: '14x Combo Streak',
-                  quote:
-                    'Web Swing does not punish early mistakes with brick-wall resets. It adjusts anchor spacing until your momentum clicks—then turns up the wind.'
-                },
-                {
-                  hero: 'Gwen S. · Earth-65',
-                  stat: '50/50 Canon Cleared',
-                  quote:
-                    'Every wrong answer in Fact Attack drops the exact Marvel issue citation. Zero fluff—just sharp comic history and fast rounds.'
-                }
-              ].map((card) => (
-                <article
-                  key={card.hero}
-                  className="border border-[#F2EFE6]/15 bg-[#0e0e12] p-6 flex flex-col justify-between space-y-5"
-                >
-                  <div className="space-y-3">
-                    <div className="gallop-mono text-lg sm:text-xl font-bold text-[#FF3B2F]">
-                      {card.stat}
-                    </div>
-                    <p className="text-sm sm:text-base text-[#F2EFE6]/82 leading-relaxed">
-                      &ldquo;{card.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#F2EFE6]/10 gallop-mono text-xs uppercase tracking-wider text-[#F2EFE6]/60">
-                    {card.hero}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Direct Quick-Launch Arcade Cards (Preserving Web Thrower 3D, Identify Spiders, Fact Attack & Arcade) */}
-          <div className="pt-10 border-t border-[#F2EFE6]/15 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="gallop-mono text-xs uppercase tracking-[0.16em] text-[#FF3B2F]">
-                  JUMP STRAIGHT IN // FEATURED MISSIONS
-                </span>
-                <h3 className="gallop-display text-2xl sm:text-3xl font-black uppercase text-[#F2EFE6] mt-1">
+                <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-white">
                   Pick a mode and press thwip.
-                </h3>
+                </h2>
               </div>
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => goPage('web_swing')}
-                  className="min-h-[44px] px-4 py-2 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] text-xs font-bold uppercase tracking-wider text-[#F2EFE6] flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3.5 border border-white/15 hover:border-[#8fc3e6] text-xs text-white/80 hover:text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Zap className="w-3.5 h-3.5 text-[#FF3B2F]" />
-                  Web Swing
+                  <Zap className="w-3.5 h-3.5 text-[#ffb02e]" />
+                  <span>Web Swing</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => goPage('spider_sense_reaction')}
-                  className="min-h-[44px] px-4 py-2 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] text-xs font-bold uppercase tracking-wider text-[#F2EFE6] flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3.5 border border-white/15 hover:border-[#8fc3e6] text-xs text-white/80 hover:text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#FF3B2F]" />
-                  Spider-Sense
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#8fc3e6]" />
+                  <span>Spider-Sense</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => goPage('canon')}
-                  className="min-h-[44px] px-4 py-2 border border-[#F2EFE6]/25 hover:border-[#FF3B2F] text-xs font-bold uppercase tracking-wider text-[#F2EFE6] flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3.5 border border-white/15 hover:border-[#8fc3e6] text-xs text-white/80 hover:text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#FF3B2F]" />
-                  Canon Archives
+                  <BookOpen className="w-3.5 h-3.5 text-[#8fc3e6]" />
+                  <span>Canon Archives</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goPage('arcade')}
+                  className="min-h-[40px] px-4 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <span>Full 8-Game Arcade</span>
                 </button>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {/* Card 1: Web Thrower 3D */}
-              <div className="border border-[#F2EFE6]/20 bg-[#0e0e12] flex flex-col justify-between group hover:border-[#FF3B2F] transition-colors">
-                <div>
-                  <div className="px-4 py-2.5 border-b border-[#F2EFE6]/15 flex items-center justify-between gallop-mono text-[11px]">
-                    <span className="text-[#FF3B2F]">GAME #01 · 3D ROOFTOP</span>
-                    <span className="text-[#F2EFE6]/60">MEDIUM</span>
+              {[
+                {
+                  id: 'cover-web-thrower',
+                  tag: '01 · 3D Rooftop',
+                  diff: 'Medium',
+                  title: 'Web Thrower 3D',
+                  desc: 'Sling pressurized webs at flying Goblin gliders over dark NYC rooftops.',
+                  img: GAME_THUMB_WEB_THROWER,
+                  likes: 940,
+                  cta: 'Play 3D',
+                  action: () => goPage('web_thrower')
+                },
+                {
+                  id: 'cover-spider-id',
+                  tag: '02 · Detective',
+                  diff: 'Hard',
+                  title: 'Identify Spiders',
+                  desc: 'Inspect multiverse dossiers and match heroes from Earth-616 to 2099.',
+                  img: GAME_THUMB_SPIDER_ID,
+                  likes: 780,
+                  cta: 'Play Match',
+                  action: () => goPage('spider_id')
+                },
+                {
+                  id: 'cover-arcade-hub',
+                  tag: '03 · Adaptive Hub',
+                  diff: 'All Modes',
+                  title: 'Fact Attack & Arcade',
+                  desc: 'Rapid-fire canon truths, quote sleuthing, Web Swing 3D, and Spider-Sense duels.',
+                  img: GAME_THUMB_FACT_ATTACK,
+                  likes: 1250,
+                  cta: 'All Games',
+                  action: () => goPage('arcade')
+                }
+              ].map((card) => (
+                <article
+                  key={card.id}
+                  className="haplo-card flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between haplo-mono text-[10px] text-white/50">
+                      <span className="text-[#ffb02e]">{card.tag}</span>
+                      <span>{card.diff}</span>
+                    </div>
+                    <div className="h-44 overflow-hidden bg-[#04070d] border-b border-white/10">
+                      <img
+                        src={card.img}
+                        alt={card.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="text-lg font-medium text-white">{card.title}</h3>
+                      <p className="text-xs sm:text-sm text-white/65 mt-1.5 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="h-40 overflow-hidden bg-black border-b border-[#F2EFE6]/15">
-                    <img
-                      src={GAME_THUMB_WEB_THROWER}
-                      alt="Web Thrower 3D Rooftop Target Action"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                  <div className="px-4 py-3 border-t border-white/10 flex items-center justify-between">
+                    <LikeButton id={card.id} initialLikes={card.likes} label="Endorse" compact />
+                    <button
+                      type="button"
+                      onClick={card.action}
+                      className="min-h-[38px] px-4 border border-[#8fc3e6]/60 hover:bg-[#8fc3e6] text-xs text-[#8fc3e6] hover:text-[#060b14] transition-colors cursor-pointer"
+                    >
+                      {card.cta} →
+                    </button>
                   </div>
-                  <div className="p-4">
-                    <h4 className="gallop-display text-lg font-black uppercase text-[#F2EFE6]">
-                      Web Thrower 3D
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1.5 leading-relaxed">
-                      Sling pressurized webs at flying Green Goblin gliders over NYC rooftops in full 3D depth.
-                    </p>
-                  </div>
-                </div>
-                <div className="p-3.5 border-t border-[#F2EFE6]/15 flex items-center justify-between bg-[#070707]">
-                  <LikeButton id="cover-web-thrower" initialLikes={940} label="LIKE" compact />
-                  <button
-                    type="button"
-                    onClick={() => goPage('web_thrower')}
-                    className="min-h-[40px] px-4 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
-                  >
-                    Play 3D →
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 2: Identify Spiders */}
-              <div className="border border-[#F2EFE6]/20 bg-[#0e0e12] flex flex-col justify-between group hover:border-[#FF3B2F] transition-colors">
-                <div>
-                  <div className="px-4 py-2.5 border-b border-[#F2EFE6]/15 flex items-center justify-between gallop-mono text-[11px]">
-                    <span className="text-[#FF3B2F]">GAME #02 · DETECTIVE</span>
-                    <span className="text-[#F2EFE6]/60">HARD</span>
-                  </div>
-                  <div className="h-40 overflow-hidden bg-black border-b border-[#F2EFE6]/15">
-                    <img
-                      src={GAME_THUMB_SPIDER_ID}
-                      alt="Multiverse Identi-Match Lineup"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h4 className="gallop-display text-lg font-black uppercase text-[#F2EFE6]">
-                      Identify Spiders
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1.5 leading-relaxed">
-                      Inspect multiverse dossiers, match suit traits, and identify heroes from Earth-616 to 2099.
-                    </p>
-                  </div>
-                </div>
-                <div className="p-3.5 border-t border-[#F2EFE6]/15 flex items-center justify-between bg-[#070707]">
-                  <LikeButton id="cover-spider-id" initialLikes={780} label="LIKE" compact />
-                  <button
-                    type="button"
-                    onClick={() => goPage('spider_id')}
-                    className="min-h-[40px] px-4 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
-                  >
-                    Play Match →
-                  </button>
-                </div>
-              </div>
-
-              {/* Card 3: Fact Attack / Full Arcade */}
-              <div className="border border-[#F2EFE6]/20 bg-[#0e0e12] flex flex-col justify-between group hover:border-[#FF3B2F] transition-colors">
-                <div>
-                  <div className="px-4 py-2.5 border-b border-[#F2EFE6]/15 flex items-center justify-between gallop-mono text-[11px]">
-                    <span className="text-[#FF3B2F]">ARCADE HUB · ALL 8 MODES</span>
-                    <span className="text-[#F2EFE6]/60">ADAPTIVE AI</span>
-                  </div>
-                  <div className="h-40 overflow-hidden bg-black border-b border-[#F2EFE6]/15">
-                    <img
-                      src={GAME_THUMB_FACT_ATTACK}
-                      alt="Spider-Verse Arcade Hub and Fact Attack"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h4 className="gallop-display text-lg font-black uppercase text-[#F2EFE6]">
-                      Fact Attack &amp; Arcade
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#F2EFE6]/70 mt-1.5 leading-relaxed">
-                      Rapid-fire comic canon truths, Who Said It quotes, AI Web Swing, and Spider-Sense reflex duels.
-                    </p>
-                  </div>
-                </div>
-                <div className="p-3.5 border-t border-[#F2EFE6]/15 flex items-center justify-between bg-[#070707]">
-                  <LikeButton id="cover-arcade-hub" initialLikes={1250} label="LIKE" compact />
-                  <button
-                    type="button"
-                    onClick={() => goPage('arcade')}
-                    className="min-h-[40px] px-4 bg-[#FF3B2F] hover:bg-[#dc2626] text-[#070707] hover:text-[#F2EFE6] font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
-                  >
-                    All Games →
-                  </button>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>

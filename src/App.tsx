@@ -15,7 +15,6 @@ import {
 } from './data/triviaData';
 import { playSound, setSfxMuted } from './utils/audio';
 
-import { ComicHeader } from './components/ComicHeader';
 import { PersistentNavBar } from './components/PersistentNavBar';
 import { AboutModal } from './components/AboutModal';
 import { ContactModal } from './components/ContactModal';
@@ -576,9 +575,19 @@ export default function App() {
   }
 
   const hideClassicHeaderAndHud = currentPage === 'cover';
+  const is3DArcadeRunning =
+    currentPage === 'web_thrower' ||
+    currentPage === 'web_swing' ||
+    currentPage === 'spider_sense_reaction' ||
+    currentPage === 'spider_id';
+
+  if (authLoading) {
+    return <SpiderLoadingWeb message="Calibrating Multiverse Identity..." />;
+  }
 
   return (
     <ComicEnvironment25D
+      suspended3D={is3DArcadeRunning}
       header={
         hideClassicHeaderAndHud ? undefined : (
           <PersistentNavBar
@@ -640,7 +649,7 @@ export default function App() {
             : 'max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8 relative'
         }
       >
-        {/* PAGE 1: COVER SPLASH (REDESIGNED GALLOP-INSPIRED LANDING PAGE) */}
+        {/* PAGE 1: COVER SPLASH (HAPLO-INSPIRED SPIDER-VERSE LANDING PAGE) */}
         {currentPage === 'cover' && (
           <HeroCover
             onStartAdventure={handleStartAdventure}
@@ -657,6 +666,16 @@ export default function App() {
             triviaCleared={triviaCleared}
             isAuthenticated={Boolean(user)}
             onOpenAuth={() => navigateToPage(user ? 'profile' : 'auth')}
+          />
+        )}
+
+        {/* PAGE: AUTHENTICATION & HERO IDENTITY */}
+        {currentPage === 'auth' && (
+          <SpiderAuthPage
+            onSuccessNavigate={() => navigateToPage('profile')}
+            onExploreAsGuest={() => {
+              setGuestPromptOpen(true);
+            }}
           />
         )}
 
@@ -870,6 +889,22 @@ export default function App() {
       <ContactModal
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
+      />
+      <SpiderGuestPromptModal
+        isOpen={guestPromptOpen}
+        onClose={() => setGuestPromptOpen(false)}
+        onGoToLogin={() => {
+          setGuestPromptOpen(false);
+          navigateToPage('auth');
+        }}
+        onGoToRegister={() => {
+          setGuestPromptOpen(false);
+          navigateToPage('auth');
+        }}
+        onContinueAsGuest={() => {
+          setGuestPromptOpen(false);
+          navigateToPage('arcade');
+        }}
       />
     </ComicEnvironment25D>
   );

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, Send, Newspaper, CheckCircle, AlertTriangle } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface ContactModalProps {
@@ -12,26 +12,64 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [email, setEmail] = useState('');
   const [category, setCategory] = useState('Scoop / Sighting');
   const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  const nameRef = useRef<HTMLInputElement | null>(null);
+  const emailRef = useRef<HTMLInputElement | null>(null);
+  const msgRef = useRef<HTMLTextAreaElement | null>(null);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('modal-open');
-      return () => document.body.classList.remove('modal-open');
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    document.body.classList.add('modal-open');
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('modal-open');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
+  const validateField = (field: 'name' | 'email' | 'message', val: string) => {
+    if (field === 'name' && !val.trim()) return 'Enter your name or hero alias.';
+    if (field === 'email' && val.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim())) {
+      return 'Enter a valid email address or leave blank.';
+    }
+    if (field === 'message' && !val.trim()) return 'Enter your dispatch message before sending.';
+    return undefined;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    const nextErrors = {
+      name: validateField('name', name),
+      email: validateField('email', email),
+      message: validateField('message', message)
+    };
+    setErrors(nextErrors);
+
+    if (nextErrors.name) {
+      playSound('wrong');
+      nameRef.current?.focus();
+      return;
+    }
+    if (nextErrors.email) {
+      playSound('wrong');
+      emailRef.current?.focus();
+      return;
+    }
+    if (nextErrors.message) {
+      playSound('wrong');
+      msgRef.current?.focus();
+      return;
+    }
 
     playSound('bam');
     setIsSubmitted(true);
-    setTimeout(() => {
-      // Keep submitted message for visual delight
-    }, 300);
   };
 
   const handleReset = () => {
@@ -39,6 +77,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     setName('');
     setEmail('');
     setMessage('');
+    setErrors({});
     onClose();
   };
 
@@ -47,28 +86,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1b1b20]/80 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleReset();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
     >
-      <div className="comic-halftone absolute inset-0 pointer-events-none" />
-
-      <div className="relative bg-[#fffbf0] border-4 sm:border-6 border-[#1b1b20] max-w-xl w-full p-5 sm:p-7 ink-shadow-red-multi z-10 max-h-[90vh] overflow-y-auto">
-        {/* Top Header Banner */}
-        <div className="flex items-center justify-between border-b-4 border-[#1b1b20] pb-3 mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 bg-[#dc2626] text-white flex items-center justify-center border-2 border-[#1b1b20] font-comic font-black text-xl">
-              📰
-            </div>
-            <div>
-              <span className="bg-[#f9bd22] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                THE DAILY BUGLE WIRE
-              </span>
-              <h2
-                id="contact-modal-title"
-                className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20] leading-none mt-1"
-              >
-                CONTACT THE BUGLE NEWS DESK
-              </h2>
-            </div>
+      <div className="relative bg-[#0a1729] border border-white/16 max-w-xl w-full p-6 sm:p-8 shadow-[0_24px_64px_rgba(4,7,13,0.8)] max-h-[90dvh] overflow-y-auto space-y-5">
+        <div className="flex items-start justify-between border-b border-white/12 pb-4">
+          <div>
+            <span className="haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#ffb02e] block">
+              Daily Bugle Wire · Dispatch Desk
+            </span>
+            <h2
+              id="contact-modal-title"
+              className="text-2xl font-light tracking-tight text-white mt-1"
+            >
+              Contact the Editorial Desk
+            </h2>
           </div>
           <button
             type="button"
@@ -76,7 +110,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               playSound('click');
               handleReset();
             }}
-            className="w-8 h-8 bg-[#eae7ee] hover:bg-[#dc2626] hover:text-white border-2 border-[#1b1b20] flex items-center justify-center font-black text-[#1b1b20] transition-colors ink-btn cursor-pointer"
+            className="min-w-[40px] min-h-[40px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close contact modal"
           >
             <X className="w-4 h-4" />
@@ -84,106 +118,140 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {isSubmitted ? (
-          <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 bg-[#22c55e] text-white mx-auto flex items-center justify-center border-3 border-[#1b1b20] ink-shadow-sm rounded-full">
-              <CheckCircle className="w-10 h-10" />
+          <div className="text-center py-6 space-y-5">
+            <div className="w-14 h-14 border border-[#8fc3e6]/50 bg-[#8fc3e6]/10 text-[#8fc3e6] mx-auto flex items-center justify-center rounded-full">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-            <div className="bg-[#fff0f0] border-3 border-[#1b1b20] p-4 max-w-md mx-auto bubble-bottom ink-shadow-sm">
-              <span className="font-comic text-xs font-black text-[#dc2626] uppercase block">
-                J. JONAH JAMESON TELEGRAM:
+            <div className="border border-white/12 bg-[#060b14]/65 p-4 max-w-md mx-auto">
+              <span className="haplo-mono text-[10px] uppercase tracking-wider text-[#ffb02e] block">
+                J. Jonah Jameson · News Wire
               </span>
-              <p className="font-comic text-base font-black text-[#1b1b20] uppercase mt-1">
-                "TELEGRAM RECEIVED, {name.toUpperCase()}! PARKER, GET OVER HERE AND CHECK THIS SCOOP! FRONT PAGE MATERIAL!"
+              <p className="text-sm text-white/90 mt-1.5 leading-relaxed">
+                &ldquo;Telegram received, {name}. Parker, verify this scoop immediately.&rdquo;
               </p>
             </div>
-            <p className="text-xs text-[#5b403d] font-semibold">
-              Your message was filed under "{category}". The Daily Bugle investigative bureau thanks you!
+            <p className="text-xs text-white/55">
+              Filed under {category}. Thank you for your report.
             </p>
             <button
               type="button"
               onClick={handleReset}
-              className="bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-sm font-black px-6 py-2.5 border-2 border-[#1b1b20] uppercase ink-btn ink-shadow-sm cursor-pointer"
+              className="min-h-[42px] px-6 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] transition-colors cursor-pointer"
             >
-              DONE • RETURN TO ACTION
+              Done
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="bg-[#ffdf9f] border-2 border-[#1b1b20] p-3 text-xs font-comic font-black text-[#261a00] uppercase leading-tight">
-              ⚡ GOT A SCOOP, TRIVIA CORRECTION, OR MULTIVERSE REPORT? WIRE THE EDITORIAL TEAM DIRECTLY!
-            </div>
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <p className="text-xs text-white/65 leading-relaxed">
+              Submit a canon correction, supervillain sighting, or arcade suggestion directly to the Daily Bugle bureau.
+            </p>
 
             <div>
-              <label htmlFor="contact-name" className="block font-comic text-xs font-black uppercase text-[#1b1b20] mb-1">
-                YOUR ALIAS / NAME <span className="text-[#dc2626]">*</span>
+              <label htmlFor="contact-name" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+                Alias / Name <span className="text-[#ffb02e]">*</span>
               </label>
               <input
+                ref={nameRef}
                 id="contact-name"
                 type="text"
-                required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Peter Parker, Gwen Stacy, or your secret hero alias"
-                className="w-full bg-white border-2 border-[#1b1b20] p-2 text-sm font-semibold text-[#1b1b20] focus:outline-hidden focus:ring-2 focus:ring-[#dc2626]"
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                }}
+                onBlur={() => setErrors((prev) => ({ ...prev, name: validateField('name', name) }))}
+                aria-invalid={Boolean(errors.name)}
+                placeholder="Peter Parker or Gwen Stacy"
+                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white placeholder:text-white/30 outline-none"
               />
+              {errors.name && (
+                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{errors.name}</span>
+                </p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block font-comic text-xs font-black uppercase text-[#1b1b20] mb-1">
-                ELECTRONIC MAIL / COMMS
+              <label htmlFor="contact-email" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+                Email Address (Optional)
               </label>
               <input
+                ref={emailRef}
                 id="contact-email"
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="hero.alias@dailybugle.ny"
-                className="w-full bg-white border-2 border-[#1b1b20] p-2 text-sm font-semibold text-[#1b1b20] focus:outline-hidden focus:ring-2 focus:ring-[#dc2626]"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                }}
+                onBlur={() => setErrors((prev) => ({ ...prev, email: validateField('email', email) }))}
+                aria-invalid={Boolean(errors.email)}
+                placeholder="hero@dailybugle.nyc"
+                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white placeholder:text-white/30 outline-none"
               />
+              {errors.email && (
+                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{errors.email}</span>
+                </p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="contact-category" className="block font-comic text-xs font-black uppercase text-[#1b1b20] mb-1">
-                TOPIC CATEGORY
+              <label htmlFor="contact-category" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+                Category
               </label>
               <select
                 id="contact-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-white border-2 border-[#1b1b20] p-2 text-sm font-comic font-black uppercase text-[#1b1b20] focus:outline-hidden focus:ring-2 focus:ring-[#dc2626]"
+                className="w-full min-h-[42px] bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3.5 text-sm text-white outline-none"
               >
-                <option value="Scoop / Sighting">Supervillain Sighting / Breaking Scoop</option>
-                <option value="Trivia Correction">Canon Fact Verification / Correction</option>
+                <option value="Scoop / Sighting">Supervillain Sighting / Scoop</option>
+                <option value="Trivia Correction">Canon Fact Verification</option>
                 <option value="Game Feedback">Spider-Arcade Suggestion</option>
-                <option value="Fan Mail">Fan Mail to Spidey & Web-Warriors</option>
+                <option value="Fan Mail">Message to Web-Warriors</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="block font-comic text-xs font-black uppercase text-[#1b1b20] mb-1">
-                THE SCOOP / MESSAGE <span className="text-[#dc2626]">*</span>
+              <label htmlFor="contact-message" className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-white/65 block mb-1.5">
+                Message <span className="text-[#ffb02e]">*</span>
               </label>
               <textarea
+                ref={msgRef}
                 id="contact-message"
-                required
                 rows={3}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Type your eyewitness account, canon question, or scoop for the Bugle editorial desk..."
-                className="w-full bg-white border-2 border-[#1b1b20] p-2 text-sm font-semibold text-[#1b1b20] focus:outline-hidden focus:ring-2 focus:ring-[#dc2626]"
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                }}
+                onBlur={() => setErrors((prev) => ({ ...prev, message: validateField('message', message) }))}
+                aria-invalid={Boolean(errors.message)}
+                placeholder="Type your eyewitness dispatch or canon inquiry..."
+                className="w-full bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] p-3.5 text-sm text-white placeholder:text-white/30 outline-none"
               />
+              {errors.message && (
+                <p className="text-xs text-[#ef4444] mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  <span>{errors.message}</span>
+                </p>
+              )}
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t-2 border-[#1b1b20]">
-              <span className="text-[11px] font-comic font-bold text-[#5b403d] uppercase">
-                CONFIDENTIALITY GUARANTEED BY THE BUGLE
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/12">
+              <span className="haplo-mono text-[10px] text-white/45 uppercase">
+                Encrypted Bugle Wire
               </span>
               <button
                 type="submit"
-                className="bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-xs sm:text-sm font-black py-2.5 px-5 border-2 border-[#1b1b20] uppercase flex items-center gap-2 ink-btn ink-shadow-sm cursor-pointer"
+                className="min-h-[42px] px-5 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                <span>SEND SCOOP TO BUGLE</span>
+                <Send className="w-3.5 h-3.5" />
+                <span>Send Dispatch</span>
               </button>
             </div>
           </form>

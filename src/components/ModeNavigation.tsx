@@ -7,39 +7,40 @@ interface ModeNavigationProps {
 }
 
 export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onSelectMode }) => {
-  const tabs: { id: GameMode; label: string; icon: string; isVault?: boolean }[] = [
-    { id: 'tf', label: '1. FACT ATTACK', icon: '⚡' },
-    { id: 'mcq', label: '2. WEB OF KNOWLEDGE', icon: '🕸️' },
-    { id: 'clues', label: '3. WHO IS IT?', icon: '🎭' },
-    { id: 'who_said_it', label: '4. WHO SAID IT?', icon: '💬' },
-    { id: 'speed', label: '5. SPIDER-SENSE', icon: '⏱️' },
-    { id: 'canon', label: '6. COMIC CANON', icon: '📚' },
-    { id: 'badges', label: 'VAULT', icon: '🏆' },
-    { id: 'profile', label: 'DOSSIER', icon: '👤', isVault: true }
+  const tabs: { id: GameMode; num: string; label: string; isVault?: boolean }[] = [
+    { id: 'tf', num: '01', label: 'Fact Attack' },
+    { id: 'mcq', num: '02', label: 'Web of Knowledge' },
+    { id: 'clues', num: '03', label: 'Who Is It?' },
+    { id: 'who_said_it', num: '04', label: 'Who Said It?' },
+    { id: 'speed', num: '05', label: 'Spider-Sense' },
+    { id: 'canon', num: '06', label: 'Comic Canon' },
+    { id: 'badges', num: '07', label: 'Vault', isVault: true },
+    { id: 'profile', num: '08', label: 'Dossier', isVault: true }
   ];
 
   return (
-    <nav aria-label="Game Mode Tabs" className="flex flex-wrap gap-2 border-b-4 border-[#1b1b20] pb-3">
+    <nav
+      aria-label="Game Mode Tabs"
+      className="flex flex-wrap items-center gap-1.5 border-b border-white/12 pb-3"
+    >
       {tabs.map((tab) => {
         const isActive = currentMode === tab.id;
-        const baseClass = tab.isVault ? 'ml-auto' : '';
-
-        let colorClass = 'bg-[#eae7ee] text-[#1b1b20] hover:bg-[#cce5ff]';
-        if (tab.isVault) {
-          colorClass = isActive
-            ? 'bg-[#f9bd22] text-[#261a00]'
-            : 'bg-[#ffdf9f] text-[#261a00] hover:bg-[#f9bd22]';
-        } else if (isActive) {
-          colorClass = 'bg-[#b8121d] text-white';
-        }
-
         return (
           <button
             key={tab.id}
+            type="button"
             onClick={() => onSelectMode(tab.id)}
-            className={`font-comic text-xs sm:text-sm uppercase px-3 py-1.5 border-3 border-[#1b1b20] ink-shadow-sm font-black ink-btn flex items-center gap-1.5 ${colorClass} ${baseClass}`}
+            className={`min-h-[38px] px-3 py-1.5 text-xs tracking-wide border transition-colors flex items-center gap-2 cursor-pointer ${
+              tab.isVault && tab.id === 'badges' ? 'lg:ml-auto' : ''
+            } ${
+              isActive
+                ? 'border-[#8fc3e6] bg-[#0d1f38] text-[#8fc3e6]'
+                : 'border-white/12 bg-[#0a1729]/60 text-white/70 hover:border-white/30 hover:text-white'
+            }`}
           >
-            <span>{tab.icon}</span>
+            <span className={`haplo-mono text-[10px] ${isActive ? 'text-[#ffb02e]' : 'text-white/35'}`}>
+              {tab.num}
+            </span>
             <span>{tab.label}</span>
           </button>
         );

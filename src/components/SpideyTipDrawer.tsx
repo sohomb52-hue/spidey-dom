@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
-import { SpiderSenseRadarBadge, SpiderBotGuide, SpideyWithMic } from './icons/SpiderVerseBadges';
+import React, { useEffect, useState } from 'react';
 import { spideyQuotes } from '../data/triviaData';
 import { playSound } from '../utils/audio';
-import { X, Sparkles } from 'lucide-react';
+import { X, RefreshCw, Sparkles } from 'lucide-react';
 
 interface SpideyTipDrawerProps {
   isOpen: boolean;
@@ -17,6 +16,15 @@ export const SpideyTipDrawer: React.FC<SpideyTipDrawerProps> = ({
 }) => {
   const [quoteIndex, setQuoteIndex] = useState(0);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   const nextTip = () => {
     playSound('thwip');
     setQuoteIndex((prev) => (prev + 1) % spideyQuotes.length);
@@ -24,72 +32,66 @@ export const SpideyTipDrawer: React.FC<SpideyTipDrawerProps> = ({
 
   return (
     <>
-      {/* Floating Bottom-Right Pill for Lore Tips (stacked above AI Chat) */}
-      <div className="fixed bottom-20 right-4 z-40">
+      {/* Subtle bottom-left secondary Lore Tips trigger on desktop */}
+      <div className="fixed bottom-4 left-36 z-30 hidden md:block">
         <button
           type="button"
           onClick={() => {
             playSound('click');
             onOpen();
           }}
-          className="bg-white border-3 border-[#1b1b20] p-1.5 pr-3 rounded-full ink-shadow-md flex items-center gap-2 hover:bg-[#ffdf9f] transition-all ink-btn touch-manipulation select-none cursor-pointer"
+          className="min-h-[38px] px-3.5 bg-[#0a1729]/85 hover:bg-[#0d1f38] border border-white/14 hover:border-[#ffb02e] text-xs text-white/75 hover:text-[#ffb02e] flex items-center gap-2 transition-colors cursor-pointer"
           title="Open Spidey's Multiverse Lore Tips"
         >
-          <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
-            <SpiderSenseRadarBadge className="w-8 h-8" />
-          </div>
-          <div className="text-left">
-            <div className="font-comic text-[9px] font-black text-[#b8121d] uppercase leading-none">
-              SPIDEY'S MULTIVERSE TIP:
-            </div>
-            <div className="font-comic text-[11px] font-black text-[#1b1b20] uppercase leading-tight">
-              "CLICK ME FOR LORE TIPS!"
-            </div>
-          </div>
+          <Sparkles className="w-3.5 h-3.5 text-[#ffb02e]" />
+          <span>Lore Tips</span>
         </button>
       </div>
 
-      {/* Modal / Overlay when opened */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1b1b20]/60 backdrop-blur-xs">
-          <div className="relative bg-white border-4 border-[#1b1b20] max-w-md w-full p-5 ink-shadow-xl animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b-3 border-[#1b1b20] pb-3 mb-3">
-              <div className="flex items-center gap-2">
-                <SpiderBotGuide className="w-7 h-7" />
-                <h3 className="font-comic text-base sm:text-lg font-black uppercase text-[#1b1b20]">
-                  SPIDEY'S MULTIVERSE BROADCAST
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
+        >
+          <div className="relative bg-[#0a1729] border border-white/16 max-w-md w-full p-6 shadow-[0_24px_64px_rgba(4,7,13,0.85)] space-y-5">
+            <div className="flex items-start justify-between border-b border-white/12 pb-3">
+              <div>
+                <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+                  Webhead Radio · Tip {quoteIndex + 1}/{spideyQuotes.length}
+                </span>
+                <h3 className="text-xl font-light text-white mt-0.5">
+                  Field Lore Dispatch
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => {
                   playSound('click');
                   onClose();
                 }}
-                className="w-7 h-7 bg-[#eae7ee] border-2 border-[#1b1b20] flex items-center justify-center font-black hover:bg-[#b8121d] hover:text-white transition-colors ink-btn"
+                aria-label="Close tips drawer"
+                className="min-w-[36px] min-h-[36px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex flex-col items-center text-center my-3">
-              <SpideyWithMic className="w-32 h-32" text='"WEBHEAD RADIO!"' />
-              <div className="bg-[#ffdf9f] border-3 border-[#1b1b20] p-4 mt-3 w-full ink-shadow-sm relative bubble-bottom">
-                <p className="font-comic text-sm sm:text-base font-black text-[#1b1b20] uppercase leading-snug">
-                  "{spideyQuotes[quoteIndex]}"
-                </p>
-              </div>
-            </div>
+            <blockquote className="border-l-2 border-[#8fc3e6] bg-[#060b14]/65 p-4 text-sm sm:text-base text-white/90 leading-relaxed">
+              &ldquo;{spideyQuotes[quoteIndex]}&rdquo;
+            </blockquote>
 
-            <div className="flex justify-between items-center mt-6 pt-3 border-t-2 border-[#1b1b20]">
-              <span className="text-xs font-comic font-black text-[#5b403d]">
-                TIP #{quoteIndex + 1} OF {spideyQuotes.length}
-              </span>
+            <div className="flex justify-end pt-2 border-t border-white/10">
               <button
+                type="button"
                 onClick={nextTip}
-                className="bg-[#b8121d] text-white py-2 px-4 border-2 border-[#1b1b20] font-comic text-xs font-black uppercase ink-shadow-sm hover:bg-[#991b1b] ink-btn flex items-center gap-1.5"
+                className="min-h-[42px] px-5 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>ANOTHER SPIDEY GEM!</span>
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Next Lore Tip</span>
               </button>
             </div>
           </div>

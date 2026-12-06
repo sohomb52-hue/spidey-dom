@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { CheckCircle2, AlertTriangle, X, Radio, Sparkles } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, X, Sparkles } from 'lucide-react';
 import { playSound } from '../../utils/audio';
 
 export interface ComicToast {
@@ -32,42 +32,42 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
     <aside
       role="status"
       aria-live="polite"
-      className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] pointer-events-auto animate-in slide-in-from-bottom-4 duration-200"
+      className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] pointer-events-auto"
     >
       <div
-        className={`border-3 sm:border-4 border-[#1b1b20] p-3 sm:p-4 ink-shadow-md flex items-center justify-between gap-3 ${
+        className={`border bg-[#0a1729]/95 backdrop-blur-md p-3.5 sm:p-4 shadow-[0_20px_50px_rgba(4,7,13,0.75)] flex items-center justify-between gap-3 transition-all ${
           isSuccess
-            ? 'bg-[#22c55e] text-white'
+            ? 'border-[#8fc3e6]/60 text-white'
             : isError
-            ? 'bg-[#dc2626] text-white'
-            : 'bg-[#f9bd22] text-[#1b1b20]'
+            ? 'border-[#ef4444]/65 text-white'
+            : 'border-[#ffb02e]/55 text-white'
         }`}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-9 h-9 border-2 border-[#1b1b20] flex items-center justify-center font-comic font-black text-lg flex-shrink-0 ${
+            className={`w-8 h-8 border flex items-center justify-center flex-shrink-0 ${
               isSuccess
-                ? 'bg-white text-[#22c55e]'
+                ? 'border-[#8fc3e6]/50 bg-[#8fc3e6]/15 text-[#8fc3e6]'
                 : isError
-                ? 'bg-white text-[#dc2626]'
-                : 'bg-[#1b1b20] text-[#f9bd22]'
+                ? 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
+                : 'border-[#ffb02e]/50 bg-[#ffb02e]/15 text-[#ffb02e]'
             }`}
           >
             {isSuccess ? (
-              <CheckCircle2 className="w-5 h-5 stroke-[2.5]" />
+              <CheckCircle2 className="w-4 h-4" />
             ) : isError ? (
-              <AlertTriangle className="w-5 h-5 stroke-[2.5]" />
+              <AlertTriangle className="w-4 h-4" />
             ) : (
-              <Sparkles className="w-5 h-5" />
+              <Sparkles className="w-4 h-4" />
             )}
           </div>
 
-          <div>
-            <span className="font-comic text-xs sm:text-sm font-black uppercase tracking-wider block leading-tight">
+          <div className="min-w-0">
+            <span className="text-xs sm:text-sm font-medium tracking-tight block leading-tight text-white truncate">
               {toast.title}
             </span>
             {toast.message && (
-              <span className="font-sans text-[11px] sm:text-xs font-bold opacity-90 block leading-tight mt-0.5">
+              <span className="text-xs text-white/70 block leading-snug mt-0.5 truncate">
                 {toast.message}
               </span>
             )}
@@ -80,7 +80,7 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
             playSound('click');
             onDismiss();
           }}
-          className="p-1 bg-[#1b1b20] text-white hover:bg-black border border-white/40 ink-btn cursor-pointer flex-shrink-0"
+          className="min-w-[34px] min-h-[34px] flex items-center justify-center border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] transition-colors cursor-pointer flex-shrink-0"
           aria-label="Dismiss notification"
         >
           <X className="w-4 h-4" />

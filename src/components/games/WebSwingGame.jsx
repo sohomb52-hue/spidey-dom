@@ -1099,30 +1099,31 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
   return (
     <section className="space-y-5" id="web-swing-arcade-game">
       {/* Header Banner */}
-      <div className="border-4 border-[#1b1b20] bg-[#07070b] text-[#F2EFE6] p-4 sm:p-6 ink-shadow-red-multi">
+      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md text-white p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="bg-[#ff3b2f] text-[#07070b] font-mono text-xs font-bold px-2.5 py-0.5 uppercase">
-                ARCADE #07 • THREE.JS 3D
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                ARCADE #07 · THREE.JS 3D
               </span>
-              <span className="border border-[#ff3b2f]/60 text-[#F2EFE6] font-mono text-xs px-2 py-0.5 uppercase">
+              <span className="text-white/25" aria-hidden="true">/</span>
+              <span className="haplo-mono text-[10px] text-[#ffb02e]">
                 3D PENDULUM SKYLINE
               </span>
             </div>
-            <h1 className="font-comic text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#F2EFE6]">
-              WEB SWING: NEW YORK 3D
+            <h1 className="text-2xl sm:text-4xl font-light text-white tracking-tight">
+              Web Swing: New York 3D
             </h1>
-            <p className="font-sans text-xs sm:text-sm text-[#F2EFE6]/75 mt-1 max-w-xl">
-              Swing through an endless 3D dark Manhattan corridor. Latch elevated rooftop pylons, nail bottom-arc apex slingshots, and dodge Oscorp hazards.
+            <p className="text-xs sm:text-sm font-light text-white/65 mt-1.5 max-w-xl leading-relaxed">
+              Swing through an endless 3D dark Manhattan corridor. Latch rooftop pylons, nail bottom-arc apex slingshots, and evade Oscorp hazards.
             </p>
           </div>
           <button
             type="button"
             onClick={onBackToArcade}
-            className="bg-[#F2EFE6] hover:bg-[#facc15] text-[#07070b] border-2 border-[#1b1b20] px-3.5 py-2 font-comic text-xs font-black uppercase flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#060b14]/80 text-white px-4 py-2 haplo-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 text-[#8fc3e6]" />
             <span>EXIT TO ARCADE</span>
           </button>
         </div>
@@ -1130,17 +1131,17 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
 
       {/* Stage Selector */}
       {inLevelSelect && (
-        <div className="border-4 border-[#1b1b20] bg-[#fffbf0] p-5 sm:p-7 ink-shadow-lg space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b-3 border-[#1b1b20] pb-4">
+        <div className="border border-white/14 bg-[#0a1729]/80 backdrop-blur-md p-5 sm:p-7 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-4">
             <div>
-              <h2 className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20]">
-                SELECT 3D SWING SECTOR & DIFFICULTY
+              <h2 className="text-xl sm:text-2xl font-light text-white">
+                Select 3D Swing Sector & Difficulty
               </h2>
-              <p className="font-comic text-xs text-[#5b403d] font-bold mt-0.5">
+              <p className="text-xs font-light text-white/60 mt-1">
                 Reach target distance and collect tokens across 3D Manhattan skylines.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 bg-white border-2 border-[#1b1b20] p-1">
+            <div className="flex flex-wrap items-center gap-1 border border-white/18 bg-[#060b14] p-1">
               {['EASY', 'NORMAL', 'HARD', 'SPIDER_SENSE'].map((d) => (
                 <button
                   key={d}
@@ -1149,10 +1150,10 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                     playSound('click');
                     setDifficulty(d);
                   }}
-                  className={`px-2.5 py-1.5 font-comic text-[10px] sm:text-xs font-black uppercase cursor-pointer ${
+                  className={`min-h-[36px] px-3 py-1.5 haplo-mono text-[10px] cursor-pointer transition-colors ${
                     difficulty === d
-                      ? 'bg-[#dc2626] text-white'
-                      : 'bg-transparent text-[#1b1b20] hover:bg-gray-100'
+                      ? 'bg-[#8fc3e6] text-[#060b14]'
+                      : 'text-white/70 hover:text-white'
                   }`}
                 >
                   {d.replace('_', ' ')}
@@ -1161,36 +1162,36 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
             </div>
           </div>
 
-          <div className="bg-[#1b1b20] text-white p-4 border-3 border-[#dc2626] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="bg-[#060b14]/85 text-white p-4 border border-[#8fc3e6]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase flex items-center gap-1">
-                  <Zap className="w-3 h-3 text-[#facc15]" />
-                  AI GAME MASTER • {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
+                <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-[#ffb02e]" />
+                  AI GAME MASTER · {skillProfile.adaptiveRank.toUpperCase()} (LVL {skillProfile.skillLevel}/10)
                 </span>
                 {adaptiveChallenge?.secondChanceBoost && (
-                  <span className="bg-[#16a34a] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
+                  <span className="haplo-mono text-[9px] text-[#8fc3e6] border border-[#8fc3e6]/45 px-2 py-0.5">
                     SECOND CHANCE SHIELD ACTIVE
                   </span>
                 )}
               </div>
-              <p className="font-sans text-xs text-white/85">
+              <p className="text-xs font-light text-white/70">
                 {adaptiveChallenge?.tacticalBrief ||
                   'AI Game Master dynamically tunes rooftop anchor spacing and hazard speed.'}
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-3 bg-white/10 p-2.5 text-center font-mono text-xs min-w-[220px]">
-              <div>
-                <div className="text-[9px] text-white/60">MOVEMENT</div>
-                <div className="text-[#facc15] font-bold">{skillProfile.movementSkill}/10</div>
+            <div className="grid grid-cols-3 border border-white/14 bg-[#0a1729] divide-x divide-white/10 text-center haplo-mono text-[10px] min-w-[230px]">
+              <div className="px-3 py-2">
+                <div className="text-[9px] text-white/45">MOVEMENT</div>
+                <div className="text-[#ffb02e] mt-0.5">{skillProfile.movementSkill}/10</div>
               </div>
-              <div>
-                <div className="text-[9px] text-white/60">REACTION</div>
-                <div className="text-[#38bdf8] font-bold">{skillProfile.reactionSkill}/10</div>
+              <div className="px-3 py-2">
+                <div className="text-[9px] text-white/45">REACTION</div>
+                <div className="text-[#8fc3e6] mt-0.5">{skillProfile.reactionSkill}/10</div>
               </div>
-              <div>
-                <div className="text-[9px] text-white/60">RATE</div>
-                <div className="text-green-400 font-bold">{skillProfile.performanceScore}%</div>
+              <div className="px-3 py-2">
+                <div className="text-[9px] text-white/45">RATE</div>
+                <div className="text-white mt-0.5">{skillProfile.performanceScore}%</div>
               </div>
             </div>
           </div>
@@ -1207,17 +1208,19 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
               return (
                 <div
                   key={lvl.id}
-                  className={`border-3 border-[#1b1b20] p-4 flex flex-col justify-between ${
-                    isLocked ? 'bg-gray-100 opacity-60 border-dashed' : 'bg-white ink-shadow-md'
+                  className={`border p-5 flex flex-col justify-between transition-colors ${
+                    isLocked
+                      ? 'border-white/10 bg-[#060b14]/50 opacity-55'
+                      : 'border-white/14 hover:border-[#8fc3e6]/60 bg-[#060b14]/85'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="bg-[#1b1b20] text-white font-mono text-[10px] font-bold px-2 py-0.5 uppercase">
-                        STAGE {lvl.id} • {lvl.targetDistance}M
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                        STAGE {lvl.id} · {lvl.targetDistance}M
                       </span>
                       {isLocked ? (
-                        <span className="flex items-center gap-1 font-comic text-[10px] font-black text-gray-500 uppercase">
+                        <span className="flex items-center gap-1 haplo-mono text-[10px] text-white/45">
                           <Lock className="w-3 h-3" /> LOCKED
                         </span>
                       ) : (
@@ -1226,35 +1229,37 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                             <Star
                               key={s}
                               className={`w-3.5 h-3.5 ${
-                                s <= prog.stars ? 'fill-[#facc15] text-[#facc15]' : 'text-gray-300'
+                                s <= prog.stars ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
                               }`}
                             />
                           ))}
                         </div>
                       )}
                     </div>
-                    <h3 className="font-comic text-lg font-black uppercase text-[#1b1b20]">
+                    <h3 className="text-lg font-normal text-white">
                       {lvl.name}
                     </h3>
-                    <p className="font-comic text-[11px] font-black text-[#dc2626] uppercase">
+                    <p className="haplo-mono text-[10px] text-[#ffb02e] mt-0.5">
                       {lvl.subtitle}
                     </p>
-                    <p className="text-xs text-[#5b403d] mt-2">{lvl.description}</p>
-                    <div className="mt-3 pt-2 border-t border-gray-200 grid grid-cols-2 gap-2 text-[10px] font-mono font-bold text-[#1b1b20]">
+                    <p className="text-xs font-light text-white/60 mt-2 leading-relaxed">
+                      {lvl.description}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 haplo-mono text-[10px] text-white/75">
                       <div>DIST: {lvl.targetDistance}M</div>
                       <div>TOKENS: {lvl.tokenTarget}</div>
                       <div>BEST: {prog.bestScore.toLocaleString()}</div>
-                      <div className="text-[#16a34a]">+{lvl.xpReward} XP</div>
+                      <div className="text-[#8fc3e6]">+{lvl.xpReward} XP</div>
                     </div>
                   </div>
                   <button
                     type="button"
                     disabled={isLocked}
                     onClick={() => startLevel(lvl.id)}
-                    className={`mt-4 w-full py-2.5 px-3 font-comic text-xs font-black uppercase flex items-center justify-center gap-1.5 ${
+                    className={`mt-5 w-full min-h-[44px] py-2.5 px-3 haplo-mono text-[10px] flex items-center justify-center gap-2 transition-colors ${
                       isLocked
-                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                        : 'bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] ink-btn cursor-pointer'
+                        ? 'border border-white/12 text-white/40 cursor-not-allowed'
+                        : 'border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] cursor-pointer'
                     }`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
@@ -1269,28 +1274,28 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
 
       {/* Playable 3D Swing Viewport */}
       {!inLevelSelect && (
-        <div className="border-4 border-[#1b1b20] bg-[#07070b] p-2 sm:p-4 ink-shadow-xl space-y-3">
+        <div className="border border-white/14 bg-[#060b14] p-3 sm:p-4 space-y-3">
           {/* Top Telemetry Bar */}
-          <div className="bg-[#111218] text-[#F2EFE6] p-2.5 sm:p-3 border border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold uppercase">
+          <div className="bg-[#0a1729] text-white p-3 border border-white/12 flex flex-wrap items-center justify-between gap-2 haplo-mono text-[10px]">
             <div className="flex items-center gap-3">
-              <span className="bg-[#ff3b2f] text-[#07070b] px-2 py-0.5 font-black">
+              <span className="text-[#8fc3e6]">
                 S{currentLevelConfig.id}: {currentLevelConfig.name}
               </span>
-              <span className="text-[#facc15]">
+              <span className="text-[#ffb02e] tabular-nums">
                 {distance}m / {currentLevelConfig.targetDistance}m
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 tabular-nums">
               <span>
-                SCORE <span className="text-[#38bdf8]">{score.toLocaleString()}</span>
+                SCORE <strong className="text-[#8fc3e6]">{score.toLocaleString()}</strong>
               </span>
               <span>
-                TOKENS <span className="text-[#facc15]">{tokensCount}/{currentLevelConfig.tokenTarget}</span>
+                TOKENS <strong className="text-[#ffb02e]">{tokensCount}/{currentLevelConfig.tokenTarget}</strong>
               </span>
-              <span className="text-green-400 hidden sm:inline">{speedKmh} KM/H</span>
-              <span className="text-[#facc15] hidden md:inline">{gForce}G</span>
-              <span className="px-2 py-0.5 border border-white/25">{combo}x</span>
+              <span className="text-[#8fc3e6] hidden sm:inline">{speedKmh} KM/H</span>
+              <span className="text-[#ffb02e] hidden md:inline">{gForce}G</span>
+              <span className="px-2 py-0.5 border border-white/20">{combo}x</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -1300,7 +1305,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPaused((prev) => !prev);
                   playSound('click');
                 }}
-                className="bg-[#F2EFE6] text-[#07070b] px-3 py-1 font-comic text-[11px] font-black cursor-pointer"
+                className="min-h-[36px] border border-white/25 hover:border-[#8fc3e6] text-white px-3 py-1 haplo-mono text-[10px] cursor-pointer transition-colors"
               >
                 {isPaused ? 'RESUME' : 'PAUSE'}
               </button>
@@ -1310,7 +1315,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPlaying(false);
                   setInLevelSelect(true);
                 }}
-                className="bg-[#dc2626] text-white px-3 py-1 font-comic text-[11px] font-black cursor-pointer"
+                className="min-h-[36px] border border-[#ef4444]/60 hover:border-[#ef4444] text-[#ef4444] px-3 py-1 haplo-mono text-[10px] cursor-pointer transition-colors"
               >
                 STAGES
               </button>
@@ -1319,7 +1324,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
 
           {/* 3D Canvas Viewport */}
           <div
-            className={`relative w-full h-[380px] sm:h-[480px] border-2 border-[#ff3b2f]/40 overflow-hidden select-none bg-[#07070b] cursor-pointer ${
+            className={`relative w-full h-[380px] sm:h-[480px] border border-[#8fc3e6]/30 overflow-hidden select-none bg-[#060b14] cursor-pointer ${
               screenShake ? 'shake-comic' : ''
             }`}
             style={{ touchAction: 'none' }}
@@ -1335,9 +1340,9 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
           >
             <div ref={mountRef} className="w-full h-full" />
 
-            <div className="absolute top-3 left-3 bg-[#07070b]/90 border border-white/30 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F2EFE6] uppercase flex items-center gap-1.5 pointer-events-none">
+            <div className="absolute top-3 left-3 bg-[#060b14]/90 border border-white/20 px-2.5 py-1 haplo-mono text-[10px] text-white/85 flex items-center gap-1.5 pointer-events-none">
               <Target
-                className={`w-3.5 h-3.5 ${hasTargetedAnchor ? 'text-[#facc15]' : 'text-gray-400'}`}
+                className={`w-3.5 h-3.5 ${hasTargetedAnchor ? 'text-[#ffb02e]' : 'text-white/40'}`}
               />
               <span>
                 {hasTargetedAnchor
@@ -1348,7 +1353,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
 
             {statusCallout && (
               <div
-                className="absolute top-3 right-3 bg-[#07070b]/95 border border-white/30 px-3 py-1 font-mono text-xs font-bold uppercase pointer-events-none"
+                className="absolute top-3 right-3 bg-[#060b14]/95 border border-white/25 px-3 py-1 haplo-mono text-[10px] pointer-events-none"
                 style={{ color: statusCallout.color }}
               >
                 {statusCallout.text}
@@ -1356,10 +1361,10 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {countdown !== null && (
-              <div className="absolute inset-0 bg-[#07070b]/80 flex items-center justify-center pointer-events-none z-30">
-                <div className="text-center font-comic font-black">
-                  <div className="text-7xl sm:text-9xl text-[#facc15]">{countdown}</div>
-                  <div className="text-lg sm:text-2xl uppercase tracking-widest text-[#ff3b2f]">
+              <div className="absolute inset-0 bg-[#060b14]/80 flex items-center justify-center pointer-events-none z-30">
+                <div className="text-center">
+                  <div className="text-7xl sm:text-9xl font-light text-[#ffb02e] tabular-nums">{countdown}</div>
+                  <div className="haplo-mono text-xs sm:text-sm tracking-[0.2em] text-[#8fc3e6] mt-2">
                     READY TO SWING
                   </div>
                 </div>
@@ -1367,26 +1372,26 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {isPaused && (
-              <div className="absolute inset-0 bg-[#07070b]/90 flex items-center justify-center z-30 p-4">
-                <div className="bg-[#fffdf0] border-4 border-[#1b1b20] p-6 text-center max-w-sm w-full space-y-4">
-                  <h3 className="font-comic text-2xl font-black uppercase text-[#1b1b20]">
-                    PAUSED
+              <div className="absolute inset-0 bg-[#060b14]/88 backdrop-blur-sm flex items-center justify-center z-30 p-4">
+                <div className="bg-[#0a1729] border border-white/18 p-6 text-center max-w-sm w-full space-y-4">
+                  <h3 className="text-2xl font-light text-white">
+                    Paused
                   </h3>
-                  <p className="font-sans text-xs font-semibold text-[#5b403d]">
-                    Hold SPACE, mouse button, or touch screen to attach web line. Release near bottom of swing for Apex Slingshot boost.
+                  <p className="text-xs font-light text-white/70 leading-relaxed">
+                    Hold SPACE, mouse button, or touch screen to attach web line. Release near the bottom of your arc for Apex Slingshot boost.
                   </p>
-                  <div className="flex justify-center gap-2">
+                  <div className="flex justify-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setIsPaused(false)}
-                      className="bg-[#dc2626] text-white px-4 py-2 border-2 border-[#1b1b20] font-comic text-xs font-black uppercase cursor-pointer"
+                      className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-4 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
                     >
                       RESUME
                     </button>
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="bg-white text-[#1b1b20] px-4 py-2 border-2 border-[#1b1b20] font-comic text-xs font-black uppercase cursor-pointer"
+                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
                     >
                       RESTART
                     </button>
@@ -1396,45 +1401,45 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {levelVictory && (
-              <div className="absolute inset-0 bg-[#07070b]/90 flex items-center justify-center z-40 p-4">
-                <div className="bg-[#fffdf0] border-4 border-[#1b1b20] p-6 max-w-md w-full text-center space-y-4">
-                  <div className="bg-[#16a34a] text-white font-comic text-xs font-black px-3 py-1 uppercase inline-block">
+              <div className="absolute inset-0 bg-[#060b14]/90 backdrop-blur-sm flex items-center justify-center z-40 p-4">
+                <div className="bg-[#0a1729] border border-[#8fc3e6]/45 p-6 max-w-md w-full text-center space-y-4">
+                  <span className="haplo-mono text-[10px] text-[#8fc3e6]">
                     SKYLINE CLEARED
-                  </div>
-                  <h3 className="font-comic text-2xl sm:text-3xl font-black uppercase text-[#1b1b20]">
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-light text-white">
                     {currentLevelConfig.name}
                   </h3>
                   <div className="flex justify-center gap-2">
                     {[1, 2, 3].map((s) => (
                       <Star
                         key={s}
-                        className={`w-7 h-7 ${
-                          s <= levelStarsWon ? 'fill-[#facc15] text-[#facc15]' : 'text-gray-300'
+                        className={`w-6 h-6 ${
+                          s <= levelStarsWon ? 'fill-[#ffb02e] text-[#ffb02e]' : 'text-white/20'
                         }`}
                       />
                     ))}
                   </div>
-                  <div className="bg-white border-2 border-[#1b1b20] p-3 text-left font-mono text-xs text-[#1b1b20] space-y-1">
+                  <div className="bg-[#060b14] border border-white/14 p-3.5 text-left haplo-mono text-[11px] text-white/80 space-y-1.5">
                     <div className="flex justify-between">
-                      <span>DISTANCE:</span>
-                      <span className="font-bold">{distance}m</span>
+                      <span>DISTANCE</span>
+                      <span className="text-[#8fc3e6]">{distance}m</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>SCORE:</span>
-                      <span className="font-bold">{score.toLocaleString()} PTS</span>
+                      <span>SCORE</span>
+                      <span className="text-[#ffb02e]">{score.toLocaleString()} PTS</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>TOKENS:</span>
-                      <span className="font-bold">
+                      <span>TOKENS</span>
+                      <span>
                         {tokensCount}/{currentLevelConfig.tokenTarget}
                       </span>
                     </div>
                   </div>
-                  <div className="flex gap-2 justify-center">
+                  <div className="flex gap-2.5 justify-center">
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="bg-white text-[#1b1b20] border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
                     >
                       RETRY
                     </button>
@@ -1442,7 +1447,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => startLevel(selectedLevelId + 1)}
-                        className="bg-[#dc2626] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase flex items-center gap-1 cursor-pointer"
+                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <span>NEXT STAGE</span>
                         <ArrowRight className="w-4 h-4" />
@@ -1451,7 +1456,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                       <button
                         type="button"
                         onClick={() => setInLevelSelect(true)}
-                        className="bg-[#16a34a] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                        className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
                       >
                         STAGE SELECT
                       </button>
@@ -1462,22 +1467,22 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {gameOver && (
-              <div className="absolute inset-0 bg-[#07070b]/92 flex items-center justify-center z-40 p-4">
-                <div className="bg-[#fffdf0] border-4 border-[#1b1b20] p-6 text-center max-w-sm w-full space-y-4">
-                  <div className="bg-[#dc2626] text-white font-comic text-xs font-black px-3 py-1 uppercase inline-block">
+              <div className="absolute inset-0 bg-[#060b14]/92 backdrop-blur-sm flex items-center justify-center z-40 p-4">
+                <div className="bg-[#0a1729] border border-[#ef4444]/50 p-6 text-center max-w-sm w-full space-y-4">
+                  <span className="haplo-mono text-[10px] text-[#ef4444]">
                     WIPEOUT
-                  </div>
-                  <h3 className="font-comic text-2xl font-black uppercase text-[#1b1b20]">
-                    CRASHED IN MANHATTAN
+                  </span>
+                  <h3 className="text-2xl font-light text-white">
+                    Crashed in Manhattan
                   </h3>
-                  <p className="font-mono text-xs font-bold text-[#5b403d]">
-                    {distance}m • {score.toLocaleString()} PTS
+                  <p className="haplo-mono text-xs text-white/65 tabular-nums">
+                    {distance}m · {score.toLocaleString()} PTS
                   </p>
-                  <div className="flex gap-2 justify-center">
+                  <div className="flex gap-2.5 justify-center">
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="bg-[#dc2626] text-white border-2 border-[#1b1b20] px-5 py-2 font-comic text-xs font-black uppercase flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[42px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>TRY AGAIN</span>
@@ -1485,7 +1490,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => setInLevelSelect(true)}
-                      className="bg-white text-[#1b1b20] border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                      className="min-h-[42px] border border-white/25 hover:border-white text-white px-4 py-2 haplo-mono text-[10px] cursor-pointer"
                     >
                       STAGES
                     </button>
@@ -1496,7 +1501,7 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
           </div>
 
           {/* Mobile & Desktop Tactile Action Dock */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#111218] border border-white/15 p-3 text-xs font-mono text-[#F2EFE6]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#0a1729] border border-white/12 p-3 haplo-mono text-[10px] text-white">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -1509,47 +1514,47 @@ export const WebSwingGame = ({ onBackToArcade, onAddScore }) => {
                   handleWebRelease();
                 }}
                 onPointerCancel={handleWebRelease}
-                className="min-h-[44px] flex-1 bg-[#ff3b2f] active:bg-[#dc2626] text-[#07070b] px-4 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                className="min-h-[44px] flex-1 border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-4 py-2 cursor-pointer transition-colors"
               >
                 HOLD TO SWING [SPACE]
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <div className="flex-1">
-                <div className="flex justify-between text-[10px] mb-1">
+                <div className="flex justify-between text-[9px] text-white/60 mb-1">
                   <span>WEB BOOST</span>
                   <span>{boostEnergy}%</span>
                 </div>
-                <div className="w-full bg-white/10 h-2.5">
-                  <div className="h-full bg-[#38bdf8]" style={{ width: `${boostEnergy}%` }} />
+                <div className="w-full bg-[#060b14] h-2 border border-white/10">
+                  <div className="h-full bg-[#8fc3e6]" style={{ width: `${boostEnergy}%` }} />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={triggerBoost}
                 disabled={boostEnergy < 25}
-                className="min-h-[44px] bg-[#38bdf8] disabled:opacity-40 text-[#07070b] px-3 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                className="min-h-[44px] border border-[#8fc3e6]/60 hover:border-[#8fc3e6] disabled:opacity-40 text-[#8fc3e6] px-3 py-2 cursor-pointer"
               >
                 BOOST [SHIFT]
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <div className="flex-1">
-                <div className="flex justify-between text-[10px] mb-1">
+                <div className="flex justify-between text-[9px] text-white/60 mb-1">
                   <span>SLOW-MO</span>
                   <span>{spiderSenseEnergy}%</span>
                 </div>
-                <div className="w-full bg-white/10 h-2.5">
-                  <div className="h-full bg-[#facc15]" style={{ width: `${spiderSenseEnergy}%` }} />
+                <div className="w-full bg-[#060b14] h-2 border border-white/10">
+                  <div className="h-full bg-[#ffb02e]" style={{ width: `${spiderSenseEnergy}%` }} />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={triggerSpiderSenseSlowMo}
                 disabled={spiderSenseEnergy < 40 || isSlowMoActive}
-                className="min-h-[44px] bg-[#facc15] disabled:opacity-40 text-[#07070b] px-3 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                className="min-h-[44px] border border-[#ffb02e]/60 hover:border-[#ffb02e] disabled:opacity-40 text-[#ffb02e] px-3 py-2 cursor-pointer"
               >
                 SLOW-MO [E]
               </button>

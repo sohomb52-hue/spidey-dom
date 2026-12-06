@@ -28,7 +28,10 @@ export const WebCanvas: React.FC<{
     handleResize();
     window.addEventListener('resize', handleResize);
 
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
     const shootWeb = (sx: number, sy: number, tx: number, ty: number) => {
+      if (reducedMotion) return;
       webLinesRef.current.push({
         sx,
         sy,
@@ -50,26 +53,27 @@ export const WebCanvas: React.FC<{
 
       for (let i = lines.length - 1; i >= 0; i--) {
         const w = lines[i];
-        w.progress += 0.09;
+        w.progress += 0.1;
         if (w.progress >= 1) {
-          w.alpha -= 0.04;
+          w.alpha -= 0.045;
         }
 
         const currentX = w.sx + (w.tx - w.sx) * Math.min(w.progress, 1);
         const currentY = w.sy + (w.ty - w.sy) * Math.min(w.progress, 1);
+        const a = Math.max(w.alpha, 0);
 
-        // White web core
+        // Soft Haplo cyan glow outer filament
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.max(w.alpha, 0)})`;
+        ctx.strokeStyle = `rgba(143, 195, 230, ${a * 0.45})`;
         ctx.lineWidth = 4;
         ctx.moveTo(w.sx, w.sy);
         ctx.lineTo(currentX, currentY);
         ctx.stroke();
 
-        // Ink outline for comic style
+        // Crisp bone-white silk filament core
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(27, 27, 32, ${Math.max(w.alpha, 0)})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${a * 0.9})`;
+        ctx.lineWidth = 1.4;
         ctx.moveTo(w.sx, w.sy);
         ctx.lineTo(currentX, currentY);
         ctx.stroke();
@@ -82,7 +86,7 @@ export const WebCanvas: React.FC<{
       animationId = requestAnimationFrame(render);
     };
 
-    render();
+    animationId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', handleResize);

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MCQQuestion } from '../../types';
 import { playSound } from '../../utils/audio';
-import { ComicImpactBurst, ComicPanelWebCorner, ComicPanelForegroundPerch } from '../ComicActionOverlay';
+import { ComicImpactBurst } from '../ComicActionOverlay';
 
 interface WebOfKnowledgeModeProps {
   question: MCQQuestion;
@@ -37,21 +37,20 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
       playSound('bam');
       setImpact({
         type: 'correct',
-        text: 'BAM!',
-        subtext: 'LORE MASTER!',
+        text: 'MATCHED',
+        subtext: 'ARCHIVE CONFIRMED',
         points: 300
       });
     } else {
       playSound('wrong');
       setImpact({
         type: 'wrong',
-        text: 'OOF!',
-        subtext: 'ARCHIVE MISMATCH!',
+        text: 'MISMATCH',
+        subtext: 'CONTINUITY ERROR',
         points: 0
       });
     }
 
-    // Cinematic Pause for Comic Impact
     setTimeout(() => {
       setImpact(null);
       setSelectedIdx(null);
@@ -60,7 +59,7 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
   };
 
   return (
-    <section className="space-y-4 preserve-3d" aria-label="Web of Knowledge Challenge">
+    <section className="space-y-4 relative" aria-label="Web of Knowledge Challenge">
       {impact && (
         <ComicImpactBurst
           type={impact.type}
@@ -72,70 +71,58 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
 
       <div
         key={question.id}
-        className="border-4 sm:border-6 border-[#1b1b20] bg-white p-4 sm:p-6 depth-shadow-comic relative overflow-visible animate-panel-enter animate-web-pull"
-        style={{ transformStyle: 'preserve-3d' }}
+        className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 animate-panel-enter"
       >
-        {/* Layered Foreground Element */}
-        <ComicPanelForegroundPerch
-          senseActive={currentIndex % 2 === 1}
-          mood={selectedIdx ? (selectedIdx.isCorrect ? 'victory' : 'warning') : 'curious'}
-        />
-        <ComicPanelWebCorner position="top-right" variant="web" />
-        <ComicPanelWebCorner position="bottom-left" variant="badge" />
-
-        <div className="bg-[#006398] text-white border-b-3 border-r-3 border-[#1b1b20] absolute top-0 left-0 px-4 py-1 font-comic text-xs font-black uppercase ink-shadow-sm z-10">
-          PANEL 02: THE DAILY BUGLE QUESTIONNAIRE
+        <div className="flex flex-wrap justify-between items-center pb-4 border-b border-white/10 gap-2">
+          <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+            WEB OF KNOWLEDGE · QUESTION #{currentIndex + 1} OF {totalQuestions}
+          </span>
+          <span className="haplo-mono text-[10px] text-[#ffb02e]">
+            {question.archiveRef}
+          </span>
         </div>
 
-        <div className="pt-6">
-          <div className="flex justify-between items-center mb-2">
-            <span className="font-comic text-[11px] font-black text-[#006398] uppercase bg-[#cce5ff] px-2 py-0.5 border border-[#1b1b20] ink-shadow-sm">
-              QUESTION #{currentIndex + 1} OF {totalQuestions}
-            </span>
-          </div>
+        <div className="my-6 border border-white/14 bg-[#060b14]/85 p-5 sm:p-7">
+          <span className="haplo-mono text-[10px] text-white/45 block mb-2">
+            DAILY BUGLE ARCHIVE INQUIRY
+          </span>
+          <h3 className="text-xl sm:text-2xl lg:text-3xl font-light text-white leading-snug">
+            {question.question}
+          </h3>
+        </div>
 
-          <div
-            className="bg-[#ffdf9f] border-3 sm:border-4 border-[#1b1b20] p-4 sm:p-5 mb-6 depth-shadow-comic -rotate-0.5 animate-bubble-expand relative"
-            style={{ transform: 'translateZ(12px)' }}
-          >
-            <span className="font-comic text-[11px] font-black text-[#765700] uppercase block">
-              {question.archiveRef}:
-            </span>
-            <h3 className="font-comic text-lg sm:text-xl md:text-2xl font-black uppercase text-[#1b1b20] leading-tight mt-1">
-              "{question.question}"
-            </h3>
-          </div>
-
-          {/* 4 Grid Options with Comic Letter Labels & 3D forward/recoil */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 preserve-3d">
-            {question.options.map((opt, idx) => {
-              const isChosen = selectedIdx?.index === idx;
-              const isCorrect = selectedIdx?.isCorrect;
-              return (
-                <button
-                  key={idx}
-                  onClick={(e) => handleClick(idx, e)}
-                  className={`border-3 border-[#1b1b20] p-4 text-left depth-shadow-comic transition-all ink-btn flex items-center gap-3 cursor-pointer ${
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {question.options.map((opt, idx) => {
+            const isChosen = selectedIdx?.index === idx;
+            const isCorrect = selectedIdx?.isCorrect;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={(e) => handleClick(idx, e)}
+                className={`min-h-[56px] border p-4 text-left flex items-center gap-3.5 cursor-pointer transition-colors ${
+                  isChosen
+                    ? isCorrect
+                      ? 'border-[#8fc3e6] bg-[#8fc3e6]/20 text-white'
+                      : 'border-[#ef4444] bg-[#ef4444]/20 text-white'
+                    : 'border-white/16 hover:border-[#8fc3e6] bg-[#060b14]/80 hover:bg-[#0d1f38] text-white'
+                }`}
+              >
+                <span
+                  className={`w-8 h-8 flex items-center justify-center haplo-mono text-xs flex-shrink-0 border ${
                     isChosen
-                      ? isCorrect
-                        ? 'bg-[#22c55e] text-white animate-answer-forward ring-4 ring-[#22c55e]'
-                        : 'bg-[#dc2626] text-white animate-answer-recoil ring-4 ring-[#1b1b20]'
-                      : 'bg-[#f0ecf4] hover:bg-[#cce5ff] text-[#1b1b20]'
+                      ? 'border-white/60 bg-white/10 text-white'
+                      : 'border-white/20 text-[#8fc3e6]'
                   }`}
-                  style={{ transform: isChosen ? undefined : 'translateZ(6px)' }}
                 >
-                  <span className={`w-8 h-8 rounded-none flex items-center justify-center font-comic font-black text-sm flex-shrink-0 border border-[#1b1b20] ${
-                    isChosen ? 'bg-white text-[#1b1b20]' : 'bg-[#1b1b20] text-white'
-                  }`}>
-                    {letters[idx]}
-                  </span>
-                  <span className="font-comic text-sm sm:text-base font-black uppercase leading-snug">
-                    {opt}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  {letters[idx]}
+                </span>
+                <span className="text-sm sm:text-base font-light leading-snug">
+                  {opt}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

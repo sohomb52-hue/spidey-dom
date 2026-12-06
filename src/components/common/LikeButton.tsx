@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { playSound } from '../../utils/audio';
 
 interface LikeButtonProps {
@@ -13,11 +13,10 @@ interface LikeButtonProps {
 export const LikeButton: React.FC<LikeButtonProps> = ({
   id,
   initialLikes = 616,
-  label = 'LIKE',
+  label = 'Endorse',
   className = '',
   compact = false
 }) => {
-  // Load initial like state from localStorage if available
   const [liked, setLiked] = useState<boolean>(() => {
     try {
       return localStorage.getItem(`spidey_like_${id}`) === 'true';
@@ -37,8 +36,6 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
     }
   });
 
-  const [popping, setPopping] = useState<boolean>(false);
-
   const handleToggleLike = (e: React.MouseEvent) => {
     e.stopPropagation();
     const newLiked = !liked;
@@ -46,14 +43,8 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
 
     setLiked(newLiked);
     setLikesCount(newCount);
-    setPopping(true);
-    setTimeout(() => setPopping(false), 400);
 
-    if (newLiked) {
-      playSound('correct');
-    } else {
-      playSound('click');
-    }
+    playSound(newLiked ? 'correct' : 'click');
 
     try {
       localStorage.setItem(`spidey_like_${id}`, String(newLiked));
@@ -64,40 +55,31 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
   };
 
   return (
-    <div className={`inline-flex items-center gap-1.5 select-none ${className}`}>
+    <div className={`inline-flex items-center gap-2 select-none ${className}`}>
       <button
         type="button"
         id={`like-btn-${id}`}
         onClick={handleToggleLike}
-        title={liked ? 'Unlike this comic illustration' : 'Like this comic illustration'}
-        className={`font-comic font-black uppercase text-xs tracking-wider border-2 border-[#1b1b20] ink-btn flex items-center gap-1.5 transition-all duration-150 ${
-          compact ? 'px-2 py-1 text-[11px]' : 'px-3 py-1.5'
+        aria-pressed={liked}
+        title={liked ? 'Remove endorsement' : 'Endorse this entry'}
+        className={`inline-flex items-center gap-2 border transition-colors duration-150 cursor-pointer ${
+          compact ? 'px-3 py-1.5 text-xs min-h-[34px]' : 'px-3.5 py-2 text-xs min-h-[40px]'
         } ${
           liked
-            ? 'bg-[#b8121d] text-white ink-shadow-sm border-[#1b1b20]'
-            : 'bg-white text-[#1b1b20] hover:bg-[#ffdf9f] ink-shadow-sm'
-        } ${popping ? 'scale-110' : ''}`}
+            ? 'border-[#ffb02e] bg-[#ffb02e]/12 text-[#ffb02e]'
+            : 'border-white/14 bg-[#0a1729]/70 text-white/72 hover:border-[#8fc3e6] hover:text-[#8fc3e6]'
+        }`}
       >
         <Heart
           className={`w-3.5 h-3.5 transition-transform ${
-            liked ? 'fill-white text-white scale-110' : 'text-[#b8121d] fill-none'
-          } ${popping ? 'animate-bounce' : ''}`}
-        />
-        <span>{liked ? 'LIKED!' : label}</span>
-        <span
-          className={`px-1.5 py-0.2 rounded-none font-mono text-[11px] font-black border border-[#1b1b20] ${
-            liked ? 'bg-white text-[#b8121d]' : 'bg-[#eae7ee] text-[#1b1b20]'
+            liked ? 'fill-[#ffb02e] text-[#ffb02e] scale-110' : 'text-current fill-none'
           }`}
-        >
+        />
+        <span className="font-medium tracking-wide">{liked ? 'Liked' : label}</span>
+        <span className="haplo-mono text-[11px] opacity-80">
           {likesCount.toLocaleString()}
         </span>
       </button>
-
-      {liked && (
-        <span className="text-[10px] font-comic font-bold text-[#b8121d] hidden sm:inline animate-pulse">
-          ★ TRUE FAN!
-        </span>
-      )}
     </div>
   );
 };

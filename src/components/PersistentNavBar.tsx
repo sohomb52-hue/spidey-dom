@@ -3,28 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WebPageId } from '../types';
 import { playSound } from '../utils/audio';
-import { ComicsCodeSeal, SpiderBotGuide } from './icons/SpiderVerseBadges';
 import { useSpiderAuth } from '../context/AuthContext';
 import {
-  Home,
-  Info,
-  Mail,
-  Gamepad2,
-  BookOpen,
-  Sparkles,
-  Trophy,
   Volume2,
   VolumeX,
-  Menu,
-  X,
-  Film,
   User,
-  Zap,
   LogIn,
-  LogOut
+  LogOut,
+  ChevronRight,
+  X
 } from 'lucide-react';
 
 interface PersistentNavBarProps {
@@ -50,540 +40,354 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
   onOpenBotGuide,
   onOpenSpideyChat
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { user, userProfile, logOut } = useSpiderAuth();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const handleNavClick = (page: WebPageId) => {
     playSound('thwip');
     onNavigatePage(page);
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
   };
 
-  const handleLogoClick = () => {
-    playSound('thwip');
-    onNavigatePage('cover');
-    setMobileMenuOpen(false);
-  };
+  const navItems: { id: WebPageId; label: string; activeMatch?: WebPageId[] }[] = [
+    { id: 'cover', label: 'Home' },
+    {
+      id: 'arcade',
+      label: 'Play',
+      activeMatch: ['arcade', 'web_thrower', 'spider_id', 'web_swing', 'spider_sense_reaction']
+    },
+    { id: 'canon', label: 'Canon' },
+    { id: 'trivia', label: 'Challenges' },
+    { id: 'vault', label: 'Vault' },
+    { id: 'profile', label: 'Dossier' }
+  ];
 
-  const toggleMobileMenu = () => {
-    playSound(mobileMenuOpen ? 'click' : 'thwip');
-    setMobileMenuOpen(!mobileMenuOpen);
+  const isNavActive = (item: (typeof navItems)[number]) => {
+    if (item.activeMatch) return item.activeMatch.includes(currentPage);
+    return currentPage === item.id;
   };
 
   return (
-    <aside
-      aria-label="Global Navigation Bar"
-      className="sticky top-0 z-40 w-full bg-white border-b-4 border-[#1b1b20] shadow-[0_4px_0_0_#dc2626]"
-    >
-      {/* Top Marvel Comics Crimson Ribbon */}
-      <div className="w-full bg-gradient-to-r from-[#dc2626] via-[#b8121d] to-[#991b1b] text-white py-1 px-3 sm:px-6 border-b-2 border-[#1b1b20] flex justify-between items-center text-[11px] font-comic uppercase tracking-wider">
-        <div className="flex items-center gap-2">
-          <span className="bg-white px-2 py-0.5 text-[#dc2626] font-black border border-[#1b1b20]">
-            MARVEL COMICS GROUP
-          </span>
-          <span className="hidden sm:inline text-white/90 font-bold">
-            SPIDER-VERSE MULTIVERSE HUB • ISSUE #1962
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              playSound('click');
-              onReplayIntro();
-            }}
-            className="hover:underline flex items-center gap-1 text-[#f9bd22] font-black cursor-pointer"
-            title="Play the cinematic opening again"
-            aria-label="Play the cinematic opening again"
-          >
-            <Film className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline">REPLAY INTRO</span>
-          </button>
-          <span className="hidden md:inline font-mono text-white/80">
-            APPROVED BY THE COMICS CODE AUTHORITY
-          </span>
-        </div>
-      </div>
-
-      {/* Main Persistent Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
-        {/* Clickable Spider-Man Logo (Requirement 17) */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleLogoClick}
-            aria-label="Return to Spider-Verse home"
-            title="Return to Spider-Verse home"
-            className="flex items-center gap-2 text-left cursor-pointer group focus:outline-hidden focus:ring-2 focus:ring-[#dc2626] transition-transform active:scale-95"
-          >
-            <div className="relative">
-              <ComicsCodeSeal className="w-7 h-9 hidden sm:flex flex-shrink-0 group-hover:rotate-3 group-hover:scale-105 transition-transform" />
-              {/* Subtle spider web accent icon */}
-              <div className="absolute -top-1 -right-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px]">🕸️</span>
-              </div>
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 leading-none">
-                <span className="font-comic text-xl sm:text-2xl font-black uppercase text-[#dc2626] tracking-tight group-hover:text-[#b8121d] transition-colors">
-                  SPIDER-VERSE
-                </span>
-                <span className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20] tracking-tight">
-                  FACT ATTACK
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="bg-[#dc2626] text-white font-comic text-[9px] font-black px-1.5 py-0.5 uppercase border border-[#1b1b20]">
-                  ARCADE & TRIVIA
-                </span>
-                <span className="text-[10px] text-[#5b403d] font-bold hidden md:inline">
-                  THE DEFINITIVE MULTIVERSE COMPENDIUM
-                </span>
-              </div>
-            </div>
-          </button>
-        </div>
-
-        {/* Center: Desktop Navigation Links (Focused Structure: HOME, PLAY, FACTS, CHALLENGES, ACHIEVEMENTS, ABOUT, CONTACT) */}
-        <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1.5">
-          {/* HOME */}
+    <>
+      <header
+        aria-label="Global Navigation Bar"
+        className="sticky top-0 z-40 w-full bg-[#060b14]/88 backdrop-blur-md border-b border-white/12"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Left: Minimalist Brand Mark */}
           <button
             type="button"
             onClick={() => handleNavClick('cover')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'cover'
-                ? 'bg-[#1b1b20] text-white border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20] hover:bg-[#fff0f0]'
-            }`}
+            aria-label="Return to Spider-Verse home"
+            className="flex items-center gap-3 text-left cursor-pointer group min-h-[44px]"
           >
-            <Home className="w-3.5 h-3.5" />
-            <span>HOME</span>
-          </button>
-
-          {/* PLAY (Arcade & mini-games) */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('arcade')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'arcade' || currentPage === 'web_thrower' || currentPage === 'spider_id'
-                ? 'bg-[#dc2626] text-white border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#dc2626] border-transparent hover:border-[#dc2626] hover:bg-[#fff0f0]'
-            }`}
-          >
-            <Gamepad2 className="w-3.5 h-3.5" />
-            <span>PLAY</span>
-          </button>
-
-          {/* CANON ARCHIVES */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('canon')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'canon'
-                ? 'bg-[#1b1b20] text-white border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20] hover:bg-[#fff0f0]'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5 text-[#dc2626]" />
-            <span>CANON ARCHIVES</span>
-          </button>
-
-          {/* CHALLENGES (Trivia modes) */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('trivia')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'trivia'
-                ? 'bg-[#1b1b20] text-white border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20] hover:bg-[#fff0f0]'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#f9bd22]" />
-            <span>CHALLENGES</span>
-          </button>
-
-          {/* ACHIEVEMENTS (Vault) */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('vault')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'vault'
-                ? 'bg-[#f9bd22] text-[#1b1b20] border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20] hover:bg-[#fffdf0]'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5 text-[#b45309]" />
-            <span>ACHIEVEMENTS</span>
-          </button>
-
-          {/* DOSSIER (Profile) */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('profile')}
-            className={`font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 transition-all flex items-center gap-1.5 cursor-pointer ink-btn ${
-              currentPage === 'profile'
-                ? 'bg-[#1b1b20] text-white border-[#1b1b20] ink-shadow-sm'
-                : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20] hover:bg-[#fff0f0]'
-            }`}
-          >
-            <User className="w-3.5 h-3.5 text-[#006398]" />
-            <span>DOSSIER</span>
-          </button>
-
-          {/* Divider */}
-          <div className="h-5 w-0.5 bg-[#1b1b20]/30 mx-1" aria-hidden="true" />
-
-          {/* ABOUT / CREATOR */}
-          <button
-            type="button"
-            onClick={() => {
-              playSound('click');
-              onOpenAbout();
-            }}
-            className="font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 border-transparent hover:border-[#1b1b20] text-[#1b1b20] hover:bg-[#ffdf9f] transition-all flex items-center gap-1.5 cursor-pointer ink-btn"
-          >
-            <Info className="w-3.5 h-3.5 text-[#006398]" />
-            <span>ABOUT / CREATOR</span>
-          </button>
-
-          {/* CONTACT */}
-          <button
-            type="button"
-            onClick={() => {
-              playSound('click');
-              onOpenContact();
-            }}
-            className="font-comic uppercase text-xs tracking-wider px-2.5 py-1.5 font-black border-2 border-transparent hover:border-[#1b1b20] text-[#1b1b20] hover:bg-[#ffdf9f] transition-all flex items-center gap-1.5 cursor-pointer ink-btn"
-          >
-            <Mail className="w-3.5 h-3.5 text-[#dc2626]" />
-            <span>CONTACT</span>
-          </button>
-        </nav>
-
-        {/* Right Actions: Auth Status, Spidey Bot, Audio Toggle, Mobile Burger */}
-        <div className="flex items-center gap-2">
-          {/* Dedicated Firebase Authentication / Hero Codename Button */}
-          {user ? (
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => handleNavClick('profile')}
-                className="bg-[#dcfce7] hover:bg-[#bbf7d0] border-2 border-[#1b1b20] px-2.5 py-1 flex items-center gap-1.5 ink-shadow-sm font-comic text-xs font-black uppercase text-[#15803d] cursor-pointer min-h-[36px]"
-                title="View Hero Dossier & Cloud Stats"
-              >
-                <User className="w-3.5 h-3.5 flex-shrink-0" />
-                <span className="max-w-[110px] truncate hidden sm:inline">
-                  {userProfile?.displayName || user.displayName || 'HERO'}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  playSound('thwip');
-                  await logOut();
-                  handleNavClick('cover');
-                }}
-                className="bg-[#fee2e2] hover:bg-[#fecaca] border-2 border-[#1b1b20] p-1.5 ink-shadow-sm text-[#b8121d] cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
-                title="Exit the Spider-Verse (Log out)"
-                aria-label="Exit the Spider-Verse"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => handleNavClick('auth')}
-              className="bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] px-2.5 py-1 flex items-center gap-1.5 ink-shadow-sm font-comic text-xs font-black uppercase ink-btn cursor-pointer min-h-[36px]"
-              title="Log in to save your Spider-Verse progress"
+            <svg
+              className="w-6 h-6 text-[#8fc3e6] group-hover:text-[#ffb02e] transition-colors shrink-0"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
             >
-              <LogIn className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">LOG IN</span>
-            </button>
-          )}
-
-          {/* Spidey AI Fact Checker Chatbot Button */}
-          {onOpenSpideyChat && (
-            <button
-              type="button"
-              onClick={onOpenSpideyChat}
-              className="bg-[#ffdf9f] hover:bg-[#facc15] border-2 border-[#1b1b20] px-2.5 py-1 flex items-center gap-1.5 ink-shadow-sm font-comic text-[11px] font-black uppercase text-[#1b1b20] ink-btn cursor-pointer min-h-[36px]"
-              title="Chat with Spidey - Your Friendly Neighborhood Fact Checker"
-              aria-label="Open Spidey AI Chatbot"
-            >
-              <span className="text-xs">🕷️</span>
-              <span className="hidden sm:inline">ASK SPIDEY</span>
-            </button>
-          )}
-
-          {/* Spidey Bot Guide (Lore Tips) */}
-          <button
-            type="button"
-            onClick={onOpenBotGuide}
-            className="bg-[#fee2e2] hover:bg-[#fecaca] border-2 border-[#1b1b20] px-2 py-1 flex items-center gap-1 ink-shadow-sm font-comic text-[11px] font-black uppercase text-[#991b1b] ink-btn cursor-pointer min-h-[36px]"
-            title="Open Spidey Lore Tips Drawer"
-            aria-label="Open Spidey Lore Tips Drawer"
-          >
-            <SpiderBotGuide className="w-4 h-4" />
-            <span className="hidden md:inline">TIPS</span>
-          </button>
-
-          {/* SFX Mute/Unmute */}
-          <button
-            type="button"
-            onClick={onToggleSFX}
-            className="bg-[#eae7ee] border-2 border-[#1b1b20] px-2.5 py-1 flex items-center gap-1.5 ink-shadow-sm font-comic text-xs uppercase ink-btn cursor-pointer min-h-[36px]"
-            title={sfxEnabled ? 'Mute Sound Effects' : 'Enable Sound Effects'}
-            aria-label={sfxEnabled ? 'Mute Sound Effects' : 'Enable Sound Effects'}
-          >
-            {sfxEnabled ? (
-              <Volume2 className="w-3.5 h-3.5 text-[#dc2626]" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5 text-gray-500" />
-            )}
-            <span className="font-bold hidden xs:inline">{sfxEnabled ? 'SFX ON' : 'SFX OFF'}</span>
-          </button>
-
-          {/* Polished Spider-Man Comic Mobile Menu Toggle Button (Requirement 3) */}
-          <button
-            type="button"
-            onClick={toggleMobileMenu}
-            className="lg:hidden min-h-[44px] min-w-[44px] p-2 bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] ink-shadow-sm ink-btn cursor-pointer flex items-center justify-center gap-1 font-comic text-xs font-black uppercase"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-comic-menu"
-          >
-            {mobileMenuOpen ? (
-              <>
-                <X className="w-5 h-5" />
-                <span className="hidden xs:inline">CLOSE</span>
-              </>
-            ) : (
-              <>
-                <Menu className="w-5 h-5" />
-                <span className="hidden xs:inline">MENU</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Comic-Panel Mobile Navigation Menu (Requirement 3 & 16) */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-comic-menu"
-          role="navigation"
-          aria-label="Mobile Navigation Menu"
-          className="lg:hidden bg-[#fffbf0] border-t-4 border-b-4 border-[#1b1b20] p-4 ink-shadow-xl animate-in slide-in-from-top-3 fade-in duration-200 relative overflow-hidden"
-        >
-          {/* Halftone pattern & web graphic overlay */}
-          <div className="comic-halftone absolute inset-0 opacity-15 pointer-events-none" />
-
-          {/* Mobile Menu Dispatch Header */}
-          <div className="flex items-center justify-between pb-3 mb-3 border-b-2 border-[#1b1b20]/30 relative z-10">
-            <div className="flex items-center gap-2">
-              <span className="bg-[#dc2626] text-white text-[10px] font-comic font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                DISPATCH
+              <circle cx="14" cy="14" r="11" stroke="currentColor" strokeWidth="1.3" strokeOpacity="0.55" />
+              <circle cx="14" cy="14" r="6" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.8" />
+              <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.45" />
+              <line x1="2" y1="14" x2="26" y2="14" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.45" />
+              <line x1="5.5" y1="5.5" x2="22.5" y2="22.5" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.45" />
+              <line x1="22.5" y1="5.5" x2="5.5" y2="22.5" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.45" />
+              <circle cx="14" cy="14" r="2.1" fill="#ffb02e" />
+            </svg>
+            <div className="flex flex-col leading-none">
+              <span className="text-sm sm:text-base font-medium tracking-[0.06em] uppercase text-white group-hover:text-[#8fc3e6] transition-colors">
+                Spider-Verse
               </span>
-              <span className="font-comic text-xs font-black uppercase text-[#1b1b20]">
-                SPIDER-VERSE ISSUES & SECTIONS
+              <span className="haplo-mono text-[10px] tracking-[0.14em] uppercase text-white/45 mt-1 hidden sm:block">
+                Multiverse Compendium · 616
               </span>
             </div>
+          </button>
+
+          {/* Center: Clean Single-Row Desktop Navigation */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-6">
+            {navItems.map((item) => {
+              const active = isNavActive(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavClick(item.id)}
+                  className={`relative py-2 text-[13px] tracking-wide transition-colors cursor-pointer ${
+                    active ? 'text-[#8fc3e6] font-medium' : 'text-white/70 hover:text-white font-normal'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#8fc3e6]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right: Clean Actions + Haplo Menu Toggle */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {onOpenSpideyChat && (
+              <button
+                type="button"
+                onClick={onOpenSpideyChat}
+                className="min-h-[38px] px-3 border border-white/14 hover:border-[#8fc3e6] text-xs text-white/85 hover:text-[#8fc3e6] transition-colors cursor-pointer hidden sm:inline-flex items-center gap-1.5"
+                title="Open Spidey AI Fact Checker"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ffb02e]" aria-hidden="true" />
+                <span>Ask Spidey</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs font-comic font-black text-[#dc2626] uppercase hover:underline cursor-pointer"
+              onClick={onToggleSFX}
+              className="min-h-[38px] min-w-[38px] px-2.5 border border-white/14 hover:border-[#8fc3e6] text-xs text-white/75 hover:text-white transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+              title={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             >
-              ✕ DISMISS
+              {sfxEnabled ? (
+                <Volume2 className="w-3.5 h-3.5 text-[#8fc3e6]" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5 text-white/40" />
+              )}
+              <span className="hidden xl:inline haplo-mono text-[11px]">
+                {sfxEnabled ? 'SFX' : 'MUTED'}
+              </span>
             </button>
-          </div>
 
-          {/* Mobile Auth Banner */}
-          <div className="mb-3 p-3 bg-white border-2 border-[#1b1b20] ink-shadow-sm flex items-center justify-between relative z-10">
             {user ? (
-              <>
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-8 rounded-full bg-[#dcfce7] border-2 border-[#1b1b20] flex items-center justify-center font-comic font-black text-xs text-[#15803d] flex-shrink-0">
-                    🕷️
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-comic text-xs font-black uppercase text-[#1b1b20] truncate">
-                      {userProfile?.displayName || user.displayName || 'HERO'}
-                    </div>
-                    <div className="font-mono text-[9px] text-[#15803d] font-bold">
-                      FIRESTORE CLOUD SYNC
-                    </div>
-                  </div>
-                </div>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('profile')}
+                  className="min-h-[38px] px-3 border border-[#8fc3e6]/35 bg-[#0d1f38]/60 hover:border-[#8fc3e6] text-xs text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  <span className="max-w-[100px] truncate">
+                    {userProfile?.displayName || user.displayName || 'Hero'}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={async () => {
-                    setMobileMenuOpen(false);
                     playSound('thwip');
                     await logOut();
                     handleNavClick('cover');
                   }}
-                  className="px-2.5 py-1 bg-[#fee2e2] border border-[#1b1b20] font-comic text-[11px] font-black uppercase text-[#b8121d] cursor-pointer"
+                  className="min-h-[38px] min-w-[38px] border border-white/14 hover:border-[#ef4444] text-white/60 hover:text-[#ef4444] flex items-center justify-center cursor-pointer transition-colors"
+                  title="Sign out"
+                  aria-label="Sign out"
                 >
-                  EXIT
+                  <LogOut className="w-3.5 h-3.5" />
                 </button>
-              </>
+              </div>
             ) : (
-              <>
-                <div>
-                  <div className="font-comic text-xs font-black uppercase text-[#dc2626]">
-                    GUEST WEBSLINGER
-                  </div>
-                  <div className="font-mono text-[9px] text-[#5b403d]">
-                    Connect ID to save scores & discoveries
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('auth')}
-                  className="px-3 py-1.5 bg-[#dc2626] text-white border-2 border-[#1b1b20] font-comic text-xs font-black uppercase ink-shadow-sm cursor-pointer"
-                >
-                  LOG IN
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Primary Navigation Grid with Large Touch Targets (min-h-[48px]) */}
-          <div className="grid grid-cols-2 gap-2 relative z-10">
-            {/* HOME */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('cover')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'cover' ? 'bg-[#1b1b20] text-white' : 'bg-white text-[#1b1b20] hover:bg-[#fff0f0]'
-              }`}
-            >
-              <Home className="w-4 h-4 text-[#f9bd22] flex-shrink-0" />
-              <span>HOME</span>
-            </button>
-
-            {/* PLAY (Arcade) */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('arcade')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'arcade' ? 'bg-[#dc2626] text-white' : 'bg-white text-[#dc2626] hover:bg-[#fff0f0]'
-              }`}
-            >
-              <Gamepad2 className="w-4 h-4 text-[#dc2626] flex-shrink-0" />
-              <span>PLAY (ARCADE)</span>
-            </button>
-
-            {/* CANON ARCHIVES */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('canon')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'canon' ? 'bg-[#1b1b20] text-white' : 'bg-white text-[#1b1b20] hover:bg-[#fff0f0]'
-              }`}
-            >
-              <BookOpen className="w-4 h-4 text-[#dc2626] flex-shrink-0" />
-              <span>CANON ARCHIVES</span>
-            </button>
-
-            {/* CHALLENGES (Trivia) */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('trivia')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'trivia' ? 'bg-[#1b1b20] text-white' : 'bg-white text-[#1b1b20] hover:bg-[#fff0f0]'
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-[#f9bd22] flex-shrink-0" />
-              <span>CHALLENGES</span>
-            </button>
-
-            {/* ACHIEVEMENTS (Vault) */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('vault')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'vault' ? 'bg-[#f9bd22] text-[#1b1b20]' : 'bg-white text-[#1b1b20] hover:bg-[#fffdf0]'
-              }`}
-            >
-              <Trophy className="w-4 h-4 text-[#b45309] flex-shrink-0" />
-              <span>ACHIEVEMENTS</span>
-            </button>
-
-            {/* DOSSIER (Profile) */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('profile')}
-              className={`p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm ${
-                currentPage === 'profile' ? 'bg-[#1b1b20] text-white' : 'bg-white text-[#1b1b20] hover:bg-[#fff0f0]'
-              }`}
-            >
-              <User className="w-4 h-4 text-[#006398] flex-shrink-0" />
-              <span>HERO DOSSIER</span>
-            </button>
-
-            {/* SPIDEY AI CHATBOT (Mobile) */}
-            {onOpenSpideyChat && (
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  playSound('thwip');
-                  onOpenSpideyChat();
-                }}
-                className="p-3 min-h-[48px] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2.5 cursor-pointer ink-btn ink-shadow-sm bg-[#ffdf9f] text-[#1b1b20]"
+                onClick={() => handleNavClick('auth')}
+                className="min-h-[38px] px-3 border border-[#8fc3e6]/40 hover:border-[#8fc3e6] text-xs text-[#8fc3e6] hover:bg-[#8fc3e6]/10 transition-colors cursor-pointer hidden sm:inline-flex items-center gap-1.5"
               >
-                <span className="text-base">🕷️</span>
-                <span>ASK SPIDEY (AI FACT CHECKER)</span>
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
               </button>
             )}
-          </div>
 
-          {/* Secondary Options: About, Contact, Cinematic Intro */}
-          <div className="grid grid-cols-2 gap-2 pt-3 mt-3 border-t-2 border-[#1b1b20]/20 relative z-10">
+            {/* Haplo signature minimalist menu trigger */}
             <button
               type="button"
               onClick={() => {
-                setMobileMenuOpen(false);
-                playSound('click');
-                onOpenAbout();
+                playSound(menuOpen ? 'click' : 'thwip');
+                setMenuOpen((prev) => !prev);
               }}
-              className="p-3 min-h-[48px] bg-white border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2 text-[#1b1b20] hover:bg-[#ffdf9f] cursor-pointer ink-btn ink-shadow-sm"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="haplo-full-menu"
+              className="min-h-[42px] px-3.5 border border-white/16 hover:border-[#8fc3e6] text-xs tracking-[0.12em] uppercase text-white hover:text-[#8fc3e6] flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <Info className="w-4 h-4 text-[#006398] flex-shrink-0" />
-              <span>ABOUT / CREATOR</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                playSound('click');
-                onOpenContact();
-              }}
-              className="p-3 min-h-[48px] bg-white border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center gap-2 text-[#1b1b20] hover:bg-[#ffdf9f] cursor-pointer ink-btn ink-shadow-sm"
-            >
-              <Mail className="w-4 h-4 text-[#dc2626] flex-shrink-0" />
-              <span>BUGLE CONTACT</span>
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
             </button>
           </div>
+        </div>
+      </header>
 
-          {/* Replay Cinematic Intro Full-width CTA */}
+      {/* Haplo Full-Screen Clip-Path Overlay Menu */}
+      <div
+        id="haplo-full-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site Directory"
+        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#060b14]/97 backdrop-blur-xl flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
+          menuOpen ? 'open' : ''
+        }`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setMenuOpen(false);
+        }}
+      >
+        <div className="max-w-6xl mx-auto w-full flex items-center justify-between border-b border-white/12 pb-5">
+          <span className="haplo-mono text-xs tracking-[0.16em] uppercase text-white/45">
+            Spider-Verse · Directory
+          </span>
           <button
             type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              playSound('click');
-              onReplayIntro();
-            }}
-            className="w-full mt-3 p-3 min-h-[48px] bg-[#f9bd22] hover:bg-[#e0a618] text-[#1b1b20] border-2 border-[#1b1b20] font-comic text-xs font-black uppercase flex items-center justify-center gap-2 cursor-pointer ink-btn ink-shadow-sm relative z-10"
+            onClick={() => setMenuOpen(false)}
+            className="min-h-[44px] min-w-[44px] px-3 border border-white/16 hover:border-[#8fc3e6] text-white/80 hover:text-[#8fc3e6] flex items-center gap-2 text-xs tracking-widest uppercase cursor-pointer"
           >
-            <Film className="w-4 h-4 text-[#1b1b20]" />
-            <span>PLAY CINEMATIC OPENING INTRO</span>
+            <X className="w-4 h-4" />
+            <span>Close</span>
           </button>
         </div>
-      )}
-    </aside>
+
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 py-8 my-auto">
+          <nav className="lg:col-span-7 flex flex-col divide-y divide-white/10" aria-label="Full directory">
+            {navItems.map((item, idx) => {
+              const active = isNavActive(item);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavClick(item.id)}
+                  className="group py-4 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span className="haplo-mono text-xs text-white/40">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={`text-2xl sm:text-4xl font-light tracking-tight transition-colors ${
+                        active ? 'text-[#8fc3e6]' : 'text-white group-hover:text-[#8fc3e6]'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-white/35 group-hover:text-[#8fc3e6] group-hover:translate-x-1 transition-all" />
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 lg:border-l lg:border-white/12 lg:pl-10">
+            <div className="space-y-3">
+              <span className="haplo-mono text-[11px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+                Tools &amp; Identity
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                {onOpenSpideyChat && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenSpideyChat();
+                    }}
+                    className="min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer transition-colors"
+                  >
+                    <span>Ask Spidey AI Assistant</span>
+                    <ChevronRight className="w-4 h-4 opacity-50" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenBotGuide();
+                  }}
+                  className="min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer transition-colors"
+                >
+                  <span>Field Lore Tips</span>
+                  <ChevronRight className="w-4 h-4 opacity-50" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenAbout();
+                  }}
+                  className="min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer transition-colors"
+                >
+                  <span>About &amp; Creator</span>
+                  <ChevronRight className="w-4 h-4 opacity-50" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenContact();
+                  }}
+                  className="min-h-[44px] px-4 border border-white/14 hover:border-[#8fc3e6] text-left text-sm text-white/85 hover:text-[#8fc3e6] flex items-center justify-between cursor-pointer transition-colors"
+                >
+                  <span>Daily Bugle Contact</span>
+                  <ChevronRight className="w-4 h-4 opacity-50" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onReplayIntro();
+                  }}
+                  className="min-h-[44px] px-4 border border-[#ffb02e]/35 hover:border-[#ffb02e] text-left text-sm text-[#ffb02e] flex items-center justify-between cursor-pointer transition-colors"
+                >
+                  <span>Replay Particle Opening</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/12 flex items-center justify-between gap-3">
+              {user ? (
+                <>
+                  <div className="text-xs text-white/75 truncate">
+                    Signed in as <strong className="text-white">{userProfile?.displayName || user.displayName || 'Hero'}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMenuOpen(false);
+                      await logOut();
+                      handleNavClick('cover');
+                    }}
+                    className="min-h-[40px] px-3.5 border border-white/16 hover:border-[#ef4444] text-xs text-white/75 hover:text-[#ef4444] cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <span className="text-xs text-white/55">Guest telemetry active</span>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('auth')}
+                    className="min-h-[40px] px-4 border border-[#8fc3e6] text-xs text-[#8fc3e6] hover:bg-[#8fc3e6] hover:text-[#060b14] transition-colors cursor-pointer"
+                  >
+                    Sign In / Sync Cloud
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto w-full border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-white/40">
+          <span>Earth-616 · Multiverse Archive</span>
+          <span className="haplo-mono">Press Esc to close</span>
+        </div>
+      </div>
+    </>
   );
 };

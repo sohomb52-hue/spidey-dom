@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, BookOpen, Award, Sparkles, Shield, Heart } from 'lucide-react';
-import { ComicsCodeSeal } from './icons/SpiderVerseBadges';
+import { X, Award, Sparkles, Shield, ArrowUpRight } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface AboutModalProps {
@@ -15,11 +14,17 @@ export const AboutModal: React.FC<AboutModalProps> = ({
   onReplayIntro
 }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('modal-open');
-      return () => document.body.classList.remove('modal-open');
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    document.body.classList.add('modal-open');
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('modal-open');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -28,26 +33,23 @@ export const AboutModal: React.FC<AboutModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1b1b20]/80 backdrop-blur-xs animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070d]/85 backdrop-blur-md"
     >
-      <div className="comic-halftone absolute inset-0 pointer-events-none" />
-
-      <div className="relative bg-[#fffbf0] border-4 sm:border-6 border-[#1b1b20] max-w-2xl w-full p-5 sm:p-7 ink-shadow-red-multi z-10 max-h-[90vh] overflow-y-auto">
-        {/* Top Header Banner */}
-        <div className="flex items-center justify-between border-b-4 border-[#1b1b20] pb-3 mb-4">
-          <div className="flex items-center gap-2.5">
-            <ComicsCodeSeal className="w-8 h-10 flex-shrink-0" />
-            <div>
-              <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                ORIGIN STORY & CREDITS
-              </span>
-              <h2
-                id="about-modal-title"
-                className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20] leading-none mt-1"
-              >
-                ABOUT SPIDER-VERSE: FACT ATTACK
-              </h2>
-            </div>
+      <div className="relative bg-[#0a1729] border border-white/16 max-w-2xl w-full p-6 sm:p-8 shadow-[0_24px_64px_rgba(4,7,13,0.8)] max-h-[90dvh] overflow-y-auto space-y-6">
+        <div className="flex items-start justify-between border-b border-white/12 pb-4">
+          <div>
+            <span className="haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#8fc3e6] block">
+              Origin &amp; Credits · Issue #1962
+            </span>
+            <h2
+              id="about-modal-title"
+              className="text-2xl sm:text-3xl font-light tracking-tight text-white mt-1"
+            >
+              About Spider-Verse: Fact Attack
+            </h2>
           </div>
           <button
             type="button"
@@ -55,108 +57,90 @@ export const AboutModal: React.FC<AboutModalProps> = ({
               playSound('click');
               onClose();
             }}
-            className="w-8 h-8 bg-[#eae7ee] hover:bg-[#dc2626] hover:text-white border-2 border-[#1b1b20] flex items-center justify-center font-black text-[#1b1b20] transition-colors ink-btn cursor-pointer"
+            className="min-w-[40px] min-h-[40px] border border-white/15 hover:border-[#8fc3e6] text-white/75 hover:text-[#8fc3e6] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Narrative Stan Lee Homage Box */}
-        <div className="bg-[#ffdf9f] border-3 border-[#1b1b20] p-4 mb-4 bubble-bottom ink-shadow-sm">
-          <span className="font-comic text-[10px] sm:text-[11px] font-black text-[#765700] uppercase block">
-            STAN LEE & STEVE DITKO TRIBUTE • ISSUE #1962
+        <blockquote className="border-l-2 border-[#ffb02e] bg-[#060b14]/65 p-4 space-y-1.5">
+          <span className="haplo-mono text-[10px] uppercase tracking-[0.14em] text-[#ffb02e] block">
+            Stan Lee &amp; Steve Ditko Homage
           </span>
-          <p className="font-comic text-sm sm:text-base font-black text-[#1b1b20] uppercase leading-tight mt-1">
-            "THAT PERSON WHO HELPS OTHERS SIMPLY BECAUSE IT SHOULD OR MUST BE DONE, AND BECAUSE IT IS THE RIGHT THING TO DO, IS INDEED WITHOUT A DOUBT, A REAL SUPERHERO!"
+          <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+            &ldquo;That person who helps others simply because it should or must be done, and because it is the right thing to do, is indeed without a doubt, a real superhero.&rdquo;
           </p>
-        </div>
+        </blockquote>
 
-        {/* Core Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-          <div className="bg-white border-2 border-[#1b1b20] p-3 ink-shadow-sm">
-            <div className="flex items-center gap-1.5 text-[#dc2626] mb-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="border border-white/12 bg-[#060b14]/55 p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#8fc3e6] text-xs font-medium">
               <Award className="w-4 h-4" />
-              <span className="font-comic text-xs font-black uppercase">100% CANON</span>
+              <span>Verified Canon</span>
             </div>
-            <p className="text-xs text-[#5b403d] font-semibold leading-relaxed">
-              Researched directly from Amazing Fantasy #15 through Edge of Spider-Verse and modern crossover lore.
+            <p className="text-xs text-white/65 leading-relaxed">
+              Sourced directly from Amazing Fantasy #15 through modern multiverse print continuity.
             </p>
           </div>
 
-          <div className="bg-white border-2 border-[#1b1b20] p-3 ink-shadow-sm">
-            <div className="flex items-center gap-1.5 text-[#006398] mb-1">
+          <div className="border border-white/12 bg-[#060b14]/55 p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#ffb02e] text-xs font-medium">
               <Sparkles className="w-4 h-4" />
-              <span className="font-comic text-xs font-black uppercase">6 MINI-GAMES</span>
+              <span>8 Interactive Modes</span>
             </div>
-            <p className="text-xs text-[#5b403d] font-semibold leading-relaxed">
-              3D Web Thrower, Ident-a-Spidey, Rogue Dossiers, Quote Detectives, and Speed Reflexes.
+            <p className="text-xs text-white/65 leading-relaxed">
+              Three.js 3D rooftop games, rogue detective dossiers, quote challenges, and reflex duels.
             </p>
           </div>
 
-          <div className="bg-white border-2 border-[#1b1b20] p-3 ink-shadow-sm">
-            <div className="flex items-center gap-1.5 text-[#22c55e] mb-1">
+          <div className="border border-white/12 bg-[#060b14]/55 p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-[#8fc3e6] text-xs font-medium">
               <Shield className="w-4 h-4" />
-              <span className="font-comic text-xs font-black uppercase">COMICS CODE</span>
+              <span>Cloud Sync</span>
             </div>
-            <p className="text-xs text-[#5b403d] font-semibold leading-relaxed">
-              Crafted with authentic hand-inked borders, halftone Ben-Day dots, sound typography, and classic Marvel aesthetic.
+            <p className="text-xs text-white/65 leading-relaxed">
+              Persistent XP, combo records, badges, and canon discoveries stored via Cloud Firestore.
             </p>
           </div>
         </div>
 
-        {/* Lore & Instructions */}
-        <div className="bg-[#f0ecf4]/80 border-3 border-[#1b1b20] p-4 mb-5 text-xs sm:text-sm text-[#1b1b20] font-semibold space-y-2">
-          <p>
-            Welcome to the definitive Spider-Man Multiverse interactive trivia experience! Test your knowledge across Earth-616, Earth-65 (Spider-Gwen), Earth-1610 (Miles Morales), Earth-928 (Spider-Man 2099), Earth-90214 (Spider-Man Noir), and beyond.
-          </p>
-          <p>
-            Earn score combos, unlock collectible Multiverse Badges, explore the verified Comic Canon Archives, and test your web-slinging aim on the rooftop water towers.
-          </p>
-        </div>
+        <div className="border border-white/12 bg-[#060b14]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span className="haplo-mono text-[10px] uppercase tracking-[0.16em] text-[#ffb02e] block">
+              Creator
+            </span>
+            <h3 className="text-xl font-light text-white mt-0.5">Sohom Banerjee</h3>
+            <p className="text-xs text-white/55 mt-0.5">
+              Built with curiosity. Powered by the Spider-Sense.
+            </p>
+          </div>
 
-        {/* Creator Section Badge */}
-        <div className="bg-[#0c0d14] text-[#fffbf0] border-3 border-[#1b1b20] p-4 mb-5 ink-shadow-md">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <span className="font-comic text-[10px] font-black uppercase tracking-wider text-[#ffdf9f] bg-[#dc2626] px-2 py-0.5 border border-[#1b1b20] inline-block mb-1">
-                BEHIND THE MASK • CREATOR
-              </span>
-              <h3 className="font-comic text-xl sm:text-2xl font-black uppercase text-white tracking-wide leading-none">
-                SOHOM BANERJEE
-              </h3>
-              <p className="font-comic text-xs text-[#ffdf9f] uppercase tracking-wide mt-1">
-                Built with curiosity. Powered by the Spider-Sense.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <a
-                href="https://github.com/sohomb52-hue"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playSound('thwip')}
-                aria-label="Visit Sohom Banerjee's GitHub profile github.com/sohomb52-hue (opens in a new tab)"
-                className="bg-[#1b1b20] hover:bg-[#2b2d3e] text-white border border-[#f9bd22]/60 hover:border-[#f9bd22] px-3 py-2 text-xs font-comic font-black uppercase flex items-center gap-1.5 transition-colors ink-btn"
-              >
-                <span>&lt;/&gt; GITHUB</span>
-              </a>
-              <a
-                href="https://www.instagram.com/spideyinthehouse_x?stkn=MXFvZjIxNzFuYXRvYw=="
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => playSound('thwip')}
-                aria-label="Follow Sohom Banerjee on Instagram @spideyinthehouse_x (opens in a new tab)"
-                className="bg-[#1b1b20] hover:bg-[#2b2d3e] text-white border border-[#dc2626]/60 hover:border-[#dc2626] px-3 py-2 text-xs font-comic font-black uppercase flex items-center gap-1.5 transition-colors ink-btn"
-              >
-                <span>◎ INSTAGRAM</span>
-              </a>
-            </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/sohomb52-hue"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playSound('thwip')}
+              className="min-h-[38px] px-3 border border-white/15 hover:border-[#8fc3e6] text-xs text-white/85 hover:text-[#8fc3e6] flex items-center gap-1.5 transition-colors"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://www.instagram.com/spideyinthehouse_x?stkn=MXFvZjIxNzFuYXRvYw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playSound('thwip')}
+              className="min-h-[38px] px-3 border border-white/15 hover:border-[#ffb02e] text-xs text-white/85 hover:text-[#ffb02e] flex items-center gap-1.5 transition-colors"
+            >
+              <span>Instagram</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-3 border-[#1b1b20]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/12">
           {onReplayIntro && (
             <button
               type="button"
@@ -164,21 +148,20 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 onClose();
                 onReplayIntro();
               }}
-              className="bg-[#f9bd22] hover:bg-[#e0a618] text-[#1b1b20] font-comic text-xs font-black px-4 py-2 border-2 border-[#1b1b20] uppercase ink-btn cursor-pointer flex items-center gap-1.5"
+              className="min-h-[42px] px-4 border border-[#ffb02e]/50 hover:border-[#ffb02e] text-xs text-[#ffb02e] cursor-pointer transition-colors"
             >
-              <span>🎬 WATCH CINEMATIC INTRO</span>
+              Watch Particle Opening
             </button>
           )}
-
           <button
             type="button"
             onClick={() => {
               playSound('click');
               onClose();
             }}
-            className="ml-auto bg-[#dc2626] hover:bg-[#b8121d] text-white font-comic text-xs sm:text-sm font-black px-5 py-2 border-2 border-[#1b1b20] uppercase ink-btn ink-shadow-sm cursor-pointer"
+            className="ml-auto min-h-[42px] px-5 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] transition-colors cursor-pointer"
           >
-            EXCELSIOR! CLOSE
+            Close
           </button>
         </div>
       </div>

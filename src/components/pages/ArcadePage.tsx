@@ -17,25 +17,15 @@ import {
 } from '../../utils/aiGameMaster';
 import { PlayerSkillProfile } from '../../types/gameMaster';
 import {
-  Gamepad2,
   Zap,
-  Flame,
-  Trophy,
   Play,
-  Sparkles,
   Calendar,
-  Star,
   ShieldCheck,
-  Radio,
-  SlidersHorizontal,
   RefreshCw,
-  Award,
   Brain,
   Activity,
   Info,
-  X,
-  Target,
-  Gauge
+  X
 } from 'lucide-react';
 
 interface ArcadePageProps {
@@ -63,6 +53,16 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
       setSkillProfile(profile as PlayerSkillProfile);
     });
   }, [userProfile?.id]);
+
+  // Close telemetry modal on Escape
+  useEffect(() => {
+    if (!showTelemetryModal) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowTelemetryModal(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [showTelemetryModal]);
 
   // Compute Personalized Daily Challenge tailored to player skill profile
   const personalizedDaily = useMemo(() => {
@@ -100,23 +100,21 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
     return { 1: { unlocked: true, stars: 0, bestScore: 0 } };
   }, []);
 
-  // Compute total stars
   const swingStars = Object.values(swingProgress).reduce((acc: number, curr: any) => acc + (curr.stars || 0), 0);
   const senseStars = Object.values(senseProgress).reduce((acc: number, curr: any) => acc + (curr.stars || 0), 0);
   const throwerStars = Object.values(throwerProgress).reduce((acc: number, curr: any) => acc + (curr.stars || 0), 0);
   const totalStars = swingStars + senseStars + throwerStars;
 
-  // Procedural / AI Modifier Roll
   const handleRollModifier = () => {
     playSound('thwip');
     setIsRollingModifier(true);
 
     const modifiers = [
-      '⚡ HYPERSONIC GLIDER SPRINT (Obstacle speed +25%, Score Multiplier 2.0x)',
-      '🕸️ LOW GRAVITY WEB FLOAT (Float time +40%, Token Value +50%)',
-      '💥 DOUBLE PUMPKIN BARRAGE (Hazard density doubled, XP Reward +300)',
-      '🎯 SUB-SECOND REFLEX CRISIS (Reaction window halved, Perfect Dodge Bonus 3.0x)',
-      '🌌 MULTIVERSE GLITCH STORM (Randomized sky visual anomaly, Infinite Boost)',
+      'Hypersonic Glider Sprint — Obstacle velocity +25%, score multiplier 2.0x',
+      'Low-Gravity Silk Float — Suspension duration +40%, token value +50%',
+      'Double Pumpkin Barrage — Hazard density doubled, bonus +300 XP',
+      'Sub-Second Reflex Crisis — Reaction window halved, perfect dodge 3.0x',
+      'Multiverse Rift Anomaly — Chromatic sky oscillation, unlimited burst boost',
     ];
 
     setTimeout(() => {
@@ -128,103 +126,114 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
   };
 
   return (
-    <section className="space-y-6" id="arcade-portal">
-      {/* Red Comic Hero Banner */}
-      <div className="border-4 border-[#1b1b20] bg-gradient-to-r from-[#dc2626] via-[#b8121d] to-[#7f1d1d] text-white p-5 sm:p-7 ink-shadow-red-multi relative overflow-hidden">
-        <div className="comic-dots-red absolute inset-0 opacity-30 pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <section className="space-y-6" id="arcade-portal" aria-label="Spider-Verse 3D Arcade Cabinet">
+      {/* Header Hero Strip */}
+      <div className="border border-white/14 bg-[#0a1729]/85 backdrop-blur-md p-6 sm:p-8 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-45"
+          style={{
+            background:
+              'radial-gradient(60% 80% at 88% 20%, rgba(143, 195, 230, 0.12), transparent 70%)'
+          }}
+        />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="bg-[#1b1b20] text-[#f9bd22] font-comic text-xs font-black px-2.5 py-0.5 uppercase border border-white">
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="haplo-mono text-[10px] text-[#ffb02e]">
                 THE SPIDER-ARCADE
               </span>
-              <span className="bg-white text-[#dc2626] font-comic text-xs font-black px-2 py-0.5 uppercase">
-                {arcadeGamesList.length} MULTIVERSE ARCADE GAMES
+              <span className="text-white/25" aria-hidden="true">/</span>
+              <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                {arcadeGamesList.length} INTERACTIVE MODULES
               </span>
-              <span className="bg-[#4338ca] text-white font-comic text-xs font-black px-2 py-0.5 uppercase border border-white flex items-center gap-1">
-                <Brain className="w-3.5 h-3.5 text-[#facc15]" />
+              <span className="text-white/25" aria-hidden="true">/</span>
+              <span className="haplo-mono text-[10px] text-white/70 inline-flex items-center gap-1.5">
+                <Brain className="w-3.5 h-3.5 text-[#8fc3e6]" />
                 AI GAME MASTER ACTIVE
               </span>
             </div>
-            <h1 className="font-comic text-3xl sm:text-4xl md:text-5xl font-black uppercase text-white tracking-wide leading-none">
-              SPIDER-VERSE ARCADE CABINET
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white tracking-tight leading-[1.08]">
+              Spider-Verse Arcade Cabinet
             </h1>
-            <p className="text-white/90 font-comic text-sm sm:text-base font-semibold mt-2 leading-relaxed">
-              Step into the neon ink arcade of Earth-616! Powered by an intelligent AI Game Master that continuously adapts web-swing pendulum anchors and precognitive reaction windows to your personal skill profile.
+            <p className="text-sm sm:text-base font-light text-white/70 mt-3 leading-relaxed">
+              Four real-time Three.js 3D Manhattan environments paired with multiverse lore modules, calibrated continuously to your reaction latency and web-swing consistency.
             </p>
           </div>
 
-          {/* Quick Stats Box */}
-          <div className="bg-[#1b1b20] border-3 border-white p-3.5 ink-shadow-md text-center min-w-[210px] flex-shrink-0">
-            <span className="font-comic text-[10px] font-black uppercase text-[#f9bd22] block mb-1">
-              CURRENT HERO SCORE
+          <div className="border border-white/14 bg-[#060b14]/90 p-4 sm:p-5 min-w-[230px] flex-shrink-0">
+            <span className="haplo-mono text-[10px] text-white/50 block mb-1">
+              CURRENT SCORE
             </span>
-            <span className="font-comic text-3xl font-black text-white">
-              {score.toLocaleString()} PTS
+            <span className="haplo-mono text-3xl text-white font-medium tabular-nums block">
+              {score.toLocaleString()}
+              <span className="text-xs text-[#8fc3e6] ml-1.5">PTS</span>
             </span>
-            <div className="mt-2 pt-2 border-t border-white/20 flex justify-between text-xs font-comic text-white/90">
-              <span>STREAK: <span className="text-[#f9bd22]">🔥 {streak}</span></span>
-              <span>STARS: <span className="text-[#facc15] font-bold">⭐ {totalStars}/54</span></span>
+            <div className="mt-3 pt-3 border-t border-white/10 flex justify-between haplo-mono text-[10px] text-white/65">
+              <span>
+                STREAK <strong className="text-[#ffb02e] ml-1">{streak}</strong>
+              </span>
+              <span>
+                STARS <strong className="text-[#8fc3e6] ml-1">{totalStars}/54</strong>
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ================================================== */}
-      {/* AI GAME MASTER: PLAYER SKILL PROFILE BANNER        */}
-      {/* ================================================== */}
-      <div className="border-4 border-[#1b1b20] bg-gradient-to-r from-[#180b2a] via-[#1e1b4b] to-[#1e293b] text-white p-4 sm:p-5 ink-shadow-md relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-none bg-[#facc15] text-[#1b1b20] border-2 border-[#1b1b20] flex items-center justify-center text-2xl flex-shrink-0 ink-shadow-xs">
-              <Brain className="w-6 h-6 text-[#1b1b20]" />
+      {/* AI Game Master Skill Profile Panel */}
+      <div className="border border-white/14 bg-[#0a1729]/75 backdrop-blur-md p-5 sm:p-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 border border-[#8fc3e6]/40 bg-[#0d1f38] flex items-center justify-center flex-shrink-0">
+              <Brain className="w-5 h-5 text-[#8fc3e6]" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#4338ca] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-white/40 flex items-center gap-1">
-                  <Zap className="w-3 h-3 text-[#facc15]" />
-                  AI GAME MASTER • SKILL PROFILE
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="haplo-mono text-[10px] text-[#8fc3e6] inline-flex items-center gap-1">
+                  <Zap className="w-3 h-3 text-[#ffb02e]" />
+                  AI GAME MASTER TELEMETRY
                 </span>
-                <span className="bg-[#facc15] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                  RANK: {skillProfile.adaptiveRank.toUpperCase()} (LEVEL {skillProfile.skillLevel}/10)
+                <span className="text-white/25" aria-hidden="true">/</span>
+                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                  RANK {skillProfile.adaptiveRank.toUpperCase()} · LVL {skillProfile.skillLevel}/10
                 </span>
                 {skillProfile.recentTrend === 'struggling' && (
-                  <span className="bg-[#f97316] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase animate-pulse">
-                    🕷️ ANTI-FRUSTRATION ASSIST ENGAGED
+                  <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/40 px-2 py-0.5">
+                    SPIDER-SENSE ASSIST ENGAGED
                   </span>
                 )}
                 {skillProfile.recentTrend === 'dominating' && (
-                  <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                    ⚡ ANTI-BOREDOM CHALLENGES ACTIVE
+                  <span className="haplo-mono text-[10px] text-[#ef4444] border border-[#ef4444]/40 px-2 py-0.5">
+                    HIGH-INTENSITY CHALLENGES ACTIVE
                   </span>
                 )}
               </div>
-              <h3 className="font-comic text-base sm:text-lg font-black uppercase text-white mt-1">
-                ADAPTIVE DIFFICULTY TARGET: LEVEL {skillProfile.currentDifficulty}/10 • {Math.round(skillProfile.confidence * 100)}% CONFIDENCE
-              </h3>
-              <p className="text-xs text-white/80 font-comic font-medium mt-0.5">
-                Evaluates reaction time ({skillProfile.averageReactionMs}ms), movement combos ({skillProfile.bestCombo}x), and accuracy ({skillProfile.performanceScore}% rating) to calibrate gameplay.
+              <h2 className="text-base sm:text-lg font-normal text-white mt-1.5">
+                Adaptive Difficulty Target: Level {skillProfile.currentDifficulty}/10 · {Math.round(skillProfile.confidence * 100)}% Confidence
+              </h2>
+              <p className="text-xs font-light text-white/60 mt-1">
+                Evaluates reaction latency ({skillProfile.averageReactionMs}ms), swing momentum combos ({skillProfile.bestCombo}x), and completion accuracy ({skillProfile.performanceScore}%).
               </p>
             </div>
           </div>
 
-          {/* Micro Stats Telemetry Gauges */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="grid grid-cols-3 gap-2 bg-black/40 p-2 border border-white/20 text-center min-w-[240px]">
-              <div className="px-2">
-                <span className="text-[9px] text-white/70 block font-comic font-black uppercase">REACTION</span>
-                <span className="font-mono text-sm font-black text-[#38bdf8]">{skillProfile.reactionSkill}/10</span>
-                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.averageReactionMs}ms</span>
+            <div className="grid grid-cols-3 border border-white/14 bg-[#060b14]/85 divide-x divide-white/10 min-w-[250px]">
+              <div className="px-3 py-2 text-center">
+                <span className="haplo-mono text-[9px] text-white/45 block">REACTION</span>
+                <span className="haplo-mono text-sm text-[#8fc3e6]">{skillProfile.reactionSkill}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">{skillProfile.averageReactionMs}ms</span>
               </div>
-              <div className="px-2 border-x border-white/20">
-                <span className="text-[9px] text-white/70 block font-comic font-black uppercase">MOVEMENT</span>
-                <span className="font-mono text-sm font-black text-[#facc15]">{skillProfile.movementSkill}/10</span>
-                <span className="text-[9px] text-white/50 block font-mono">SWING FIT</span>
+              <div className="px-3 py-2 text-center">
+                <span className="haplo-mono text-[9px] text-white/45 block">MOVEMENT</span>
+                <span className="haplo-mono text-sm text-[#ffb02e]">{skillProfile.movementSkill}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">SWING FIT</span>
               </div>
-              <div className="px-2">
-                <span className="text-[9px] text-white/70 block font-comic font-black uppercase">CONSISTENCY</span>
-                <span className="font-mono text-sm font-black text-green-400">{skillProfile.consistency}/10</span>
-                <span className="text-[9px] text-white/50 block font-mono">{skillProfile.performanceScore}% RATE</span>
+              <div className="px-3 py-2 text-center">
+                <span className="haplo-mono text-[9px] text-white/45 block">CONSISTENCY</span>
+                <span className="haplo-mono text-sm text-[#8fc3e6]">{skillProfile.consistency}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">{skillProfile.performanceScore}%</span>
               </div>
             </div>
 
@@ -234,77 +243,73 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                 playSound('click');
                 setShowTelemetryModal(true);
               }}
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/40 px-3 py-2 font-comic text-[11px] font-black uppercase flex items-center gap-1.5 cursor-pointer ink-btn flex-shrink-0"
+              className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#060b14]/60 hover:bg-[#8fc3e6]/10 text-white px-4 py-2 haplo-mono text-[10px] inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <Info className="w-3.5 h-3.5 text-[#facc15]" />
-              <span>AI TELEMETRY</span>
+              <Info className="w-3.5 h-3.5 text-[#8fc3e6]" />
+              <span>INSPECT ENGINE</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* ================================================== */}
-      {/* PERSONALIZED DAILY CHALLENGE BANNER                */}
-      {/* ================================================== */}
-      <div className="border-4 border-[#1b1b20] bg-[#fffbf0] p-4 sm:p-5 ink-shadow-md relative overflow-hidden">
+      {/* Personalized Daily Challenge Banner */}
+      <div className="border border-white/14 bg-[#0a1729]/70 backdrop-blur-md p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-none bg-[#1b1b20] text-[#facc15] border-2 border-[#1b1b20] flex items-center justify-center text-2xl flex-shrink-0 ink-shadow-xs">
-              <Calendar className="w-6 h-6 text-[#facc15]" />
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 border border-[#ffb02e]/40 bg-[#0d1f38] flex items-center justify-center flex-shrink-0">
+              <Calendar className="w-5 h-5 text-[#ffb02e]" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                  PERSONALIZED BOUNTY • {personalizedDaily.dateKey}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="haplo-mono text-[10px] text-[#ffb02e]">
+                  DAILY BOUNTY · {personalizedDaily.dateKey}
                 </span>
-                <span className="bg-[#16a34a] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                  +{personalizedDaily.xpReward} XP BOUNTY
+                <span className="text-white/25" aria-hidden="true">/</span>
+                <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                  +{personalizedDaily.xpReward} XP
                 </span>
-                <span className="bg-[#4338ca] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase">
-                  TAILORED TO YOUR PROFILE
+                <span className="text-white/25" aria-hidden="true">/</span>
+                <span className="haplo-mono text-[10px] text-white/55">
+                  TAILORED TO PROFILE
                 </span>
               </div>
-              <h3 className="font-comic text-lg sm:text-xl font-black uppercase text-[#1b1b20] mt-1 leading-tight">
+              <h3 className="text-base sm:text-lg font-normal text-white mt-1">
                 {personalizedDaily.title}: {personalizedDaily.objective}
               </h3>
-              <p className="text-xs text-[#5b403d] font-comic font-bold mt-0.5">
-                CONDITION: <span className="text-[#dc2626]">{personalizedDaily.targetMetric.toUpperCase()} ({personalizedDaily.targetValue} {personalizedDaily.targetUnit})</span> • TACTICAL TIP: <span className="text-[#4338ca]">{personalizedDaily.tacticalTip}</span>
+              <p className="text-xs font-light text-white/65 mt-1">
+                Condition: <span className="text-white/90">{personalizedDaily.targetMetric} ({personalizedDaily.targetValue} {personalizedDaily.targetUnit})</span> · Tip: <span className="text-[#8fc3e6]">{personalizedDaily.tacticalTip}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <button
-              type="button"
-              onClick={(e) => {
-                playSound('thwip');
-                onTriggerWeb(e);
-                onLaunchGame(personalizedDaily.gameId === 'web_swing' ? 'web_swing' : 'spider_sense_reaction');
-              }}
-              className="bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] px-4 py-2.5 font-comic text-xs font-black uppercase flex items-center gap-2 ink-btn ink-shadow-sm cursor-pointer"
-            >
-              <Play className="w-4 h-4 fill-white" />
-              <span>LAUNCH DAILY MISSION</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              playSound('thwip');
+              onTriggerWeb(e);
+              onLaunchGame(personalizedDaily.gameId === 'web_swing' ? 'web_swing' : 'spider_sense_reaction');
+            }}
+            className="min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2.5 haplo-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors flex-shrink-0"
+          >
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>LAUNCH DAILY MISSION</span>
+          </button>
         </div>
       </div>
 
-      {/* ================================================== */}
-      {/* PROCEDURAL & AI CUSTOM MODIFIER GENERATOR          */}
-      {/* ================================================== */}
-      <div className="border-3 border-[#1b1b20] bg-white p-3.5 sm:p-4 ink-shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#facc15] border-2 border-[#1b1b20] flex items-center justify-center flex-shrink-0 font-bold">
-            🎲
-          </div>
+      {/* Custom Modifier Generator */}
+      <div className="border border-white/14 bg-[#060b14]/85 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3">
+          <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2 py-1 flex-shrink-0">
+            MOD
+          </span>
           <div>
-            <span className="font-comic text-[10px] font-black text-[#dc2626] uppercase block">
+            <span className="haplo-mono text-[10px] text-white/45 block">
               CUSTOM MULTIVERSE MODIFIER
             </span>
-            <span className="font-comic text-xs sm:text-sm font-black text-[#1b1b20] uppercase">
-              {customModifier || 'Roll a dynamic gameplay modifier to test your spider skills with custom multipliers!'}
-            </span>
+            <p className="text-xs sm:text-sm font-light text-white/85 mt-0.5">
+              {customModifier || 'Roll a dynamic gameplay modifier to apply custom speed and multiplier rules.'}
+            </p>
           </div>
         </div>
 
@@ -312,16 +317,14 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
           type="button"
           onClick={handleRollModifier}
           disabled={isRollingModifier}
-          className="bg-[#1b1b20] hover:bg-[#2b2b32] text-[#facc15] border-2 border-[#1b1b20] px-3.5 py-1.5 font-comic text-xs font-black uppercase flex items-center justify-center gap-1.5 ink-btn cursor-pointer flex-shrink-0 disabled:opacity-50"
+          className="min-h-[44px] border border-white/25 hover:border-[#8fc3e6] bg-[#0a1729] text-white px-4 py-2 haplo-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors flex-shrink-0 disabled:opacity-50"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isRollingModifier ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-[#8fc3e6] ${isRollingModifier ? 'animate-spin' : ''}`} />
           <span>{isRollingModifier ? 'GENERATING...' : 'ROLL MODIFIER'}</span>
         </button>
       </div>
 
-      {/* ================================================== */}
-      {/* THE 8 ARCADE GAMES GRID                            */}
-      {/* ================================================== */}
+      {/* Arcade Games Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {arcadeGamesList.map((game: ArcadeGame) => {
           const isSwing = game.id === 'web_swing';
@@ -332,32 +335,29 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
           return (
             <ComicTiltCard
               key={game.id}
-              maxTilt={12}
-              scaleOnHover={1.03}
+              maxTilt={8}
+              scaleOnHover={1.015}
               className="h-full"
             >
-              <div className="h-full border-4 border-[#1b1b20] bg-white p-4 sm:p-5 ink-shadow-lg hover:ink-shadow-red flex flex-col justify-between relative overflow-hidden group transition-shadow duration-200">
-                {/* Top Red Badge & Game Number */}
+              <div className="h-full border border-white/14 bg-[#0a1729]/80 hover:border-[#8fc3e6]/60 p-5 flex flex-col justify-between transition-colors duration-200">
                 <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-2 py-0.5 uppercase border border-[#1b1b20]">
-                      GAME #{game.number} • {game.category}
+                  <div className="flex justify-between items-center gap-2 mb-3">
+                    <span className="haplo-mono text-[10px] text-[#8fc3e6]">
+                      #{game.number} · {game.category}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       {gameStars !== null && (
-                        <span className="bg-[#fef08a] text-[#1b1b20] font-comic text-[10px] font-black px-2 py-0.5 border border-[#1b1b20] uppercase flex items-center gap-0.5">
-                          ⭐ {gameStars}/18
+                        <span className="haplo-mono text-[10px] text-[#ffb02e] border border-[#ffb02e]/35 px-2 py-0.5">
+                          ★ {gameStars}/18
                         </span>
                       )}
                       <span
-                        className={`font-comic text-[10px] font-black px-2 py-0.5 border border-[#1b1b20] uppercase ${
+                        className={`haplo-mono text-[10px] px-2 py-0.5 border ${
                           game.difficulty === 'EXTREME'
-                            ? 'bg-[#1b1b20] text-[#f9bd22]'
+                            ? 'border-[#ef4444]/50 text-[#ef4444]'
                             : game.difficulty === 'HARD'
-                            ? 'bg-[#dc2626] text-white'
-                            : game.difficulty === 'MEDIUM'
-                            ? 'bg-[#006398] text-white'
-                            : 'bg-[#22c55e] text-white'
+                            ? 'border-[#ffb02e]/50 text-[#ffb02e]'
+                            : 'border-white/25 text-white/75'
                         }`}
                       >
                         {game.difficulty}
@@ -365,74 +365,64 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                     </div>
                   </div>
 
-                  {/* Game Cover Art with 3D Depth */}
-                  <div className="border-3 border-[#1b1b20] overflow-hidden mb-3 bg-black relative h-44 group-hover:scale-[1.01] transition-transform">
+                  {/* Game Artwork Preview */}
+                  <div className="border border-white/14 overflow-hidden mb-4 bg-[#060b14] relative h-44">
                     <img
                       src={game.coverImage}
                       alt={game.title}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover filter contrast-110 saturate-110"
+                      className="w-full h-full object-cover opacity-90 hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <div className="comic-halftone absolute inset-0 pointer-events-none" />
-                    <div className="absolute top-2 right-2 bg-black/80 text-white font-comic text-xl p-1.5 border border-white/50">
+                    <div className="absolute top-2.5 right-2.5 bg-[#060b14]/85 border border-white/20 px-2 py-1 text-base">
                       {game.icon}
                     </div>
 
-                    {/* Upgraded AI Adaptive Engine Badge */}
                     {(isSwing || isSense) && (
-                      <div className="absolute bottom-2 left-2 bg-[#4338ca] text-white font-comic text-[9px] font-black px-2 py-0.5 border border-white uppercase shadow-sm flex items-center gap-1">
-                        <Zap className="w-3 h-3 text-[#facc15]" />
-                        <span>AI ADAPTIVE ENGINE</span>
+                      <div className="absolute bottom-2.5 left-2.5 bg-[#060b14]/90 border border-[#8fc3e6]/45 text-[#8fc3e6] haplo-mono text-[9px] px-2 py-1 inline-flex items-center gap-1">
+                        <Zap className="w-3 h-3 text-[#ffb02e]" />
+                        <span>AI ADAPTIVE</span>
                       </div>
                     )}
                     {isThrower && (
-                      <div className="absolute bottom-2 left-2 bg-[#16a34a] text-white font-comic text-[9px] font-black px-2 py-0.5 border border-white uppercase shadow-sm">
-                        ✓ 6 STAGES & PROGRESSION
+                      <div className="absolute bottom-2.5 left-2.5 bg-[#060b14]/90 border border-[#8fc3e6]/45 text-[#8fc3e6] haplo-mono text-[9px] px-2 py-1">
+                        6 STAGES · 3D
                       </div>
                     )}
                   </div>
 
-                  {/* Interactive Like Button */}
-                  <div className="mb-3 p-1.5 bg-[#f0ecf4] border-2 border-[#1b1b20] flex justify-between items-center">
-                    <span className="text-[10px] font-comic font-black text-[#5b403d] uppercase">
-                      GAME ARTWORK
+                  <div className="mb-4 pb-3 border-b border-white/10 flex justify-between items-center">
+                    <span className="haplo-mono text-[9px] text-white/45">
+                      MODULE ENDORSEMENTS
                     </span>
                     <LikeButton
                       id={`arcade-game-${game.id}`}
                       initialLikes={1800 + parseInt(game.number, 10) * 160}
-                      label="LIKE GAME"
+                      label="LIKE"
                       compact
                     />
                   </div>
 
-                  <h3 className="font-comic text-xl font-black uppercase text-[#1b1b20] leading-tight">
+                  <h3 className="text-lg font-normal text-white leading-snug">
                     {game.title}
                   </h3>
-                  <p className="font-comic text-xs font-black uppercase text-[#dc2626] mt-0.5">
+                  <p className="haplo-mono text-[10px] text-[#8fc3e6] mt-1">
                     {game.tagline}
                   </p>
 
-                  {/* Features Pill Tags */}
-                  <div className="flex flex-wrap gap-1.5 my-3">
+                  <div className="flex flex-wrap gap-1.5 my-4">
                     {game.features.map((feat, idx) => (
                       <span
                         key={idx}
-                        className="bg-[#fff0f0] text-[#991b1b] border border-[#dc2626]/30 text-[10px] font-comic font-black px-2 py-0.5 uppercase"
+                        className="border border-white/14 bg-[#060b14]/70 text-white/70 haplo-mono text-[9px] px-2 py-0.5"
                       >
-                        ✓ {feat}
+                        {feat}
                       </span>
                     ))}
-                    {(isSwing || isSense) && (
-                      <span className="bg-[#e0e7ff] text-[#4338ca] border border-[#4338ca]/30 text-[10px] font-comic font-black px-2 py-0.5 uppercase flex items-center gap-1">
-                        ★ ADAPTIVE DIFFICULTY
-                      </span>
-                    )}
                   </div>
                 </div>
 
-                {/* Launch Action Button */}
-                <div className="pt-3 border-t-2 border-[#1b1b20] mt-2">
+                <div className="pt-3 border-t border-white/10 mt-2">
                   <button
                     type="button"
                     onClick={(e) => {
@@ -440,10 +430,10 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                       onTriggerWeb(e);
                       onLaunchGame(game.page, game.triviaSubMode);
                     }}
-                    className="w-full bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] py-2.5 px-4 font-comic text-sm font-black uppercase flex items-center justify-center gap-2 ink-btn ink-shadow-sm cursor-pointer"
+                    className="w-full min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/10 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] py-2.5 px-4 haplo-mono text-[10px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
-                    <Play className="w-4 h-4 fill-white" />
-                    <span>LAUNCH GAME #{game.number}</span>
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>LAUNCH MODULE #{game.number}</span>
                   </button>
                 </div>
               </div>
@@ -452,87 +442,97 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
         })}
       </div>
 
-      {/* ================================================== */}
-      {/* AI GAME MASTER TELEMETRY MODAL                     */}
-      {/* ================================================== */}
+      {/* AI Game Master Telemetry Modal */}
       {showTelemetryModal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-[#fffbf0] border-4 sm:border-6 border-[#1b1b20] max-w-2xl w-full p-5 sm:p-6 ink-shadow-2xl relative space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-3 border-[#1b1b20] pb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-[#4338ca] text-white flex items-center justify-center border-2 border-[#1b1b20]">
-                  <Brain className="w-4 h-4 text-[#facc15]" />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="telemetry-modal-title"
+          className="fixed inset-0 bg-[#060b14]/85 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowTelemetryModal(false);
+          }}
+        >
+          <div className="bg-[#0a1729] border border-white/18 max-w-2xl w-full p-6 sm:p-8 relative space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-white/12 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 bg-[#0d1f38] border border-[#8fc3e6]/40 flex items-center justify-center">
+                  <Brain className="w-4 h-4 text-[#8fc3e6]" />
                 </div>
-                <h3 className="font-comic text-xl sm:text-2xl font-black uppercase text-[#1b1b20]">
-                  AI GAME MASTER • TELEMETRY ENGINE
-                </h3>
+                <div>
+                  <span className="haplo-mono text-[9px] text-[#8fc3e6] block">
+                    ADAPTIVE TELEMETRY ENGINE
+                  </span>
+                  <h3 id="telemetry-modal-title" className="text-lg sm:text-xl font-light text-white">
+                    AI Game Master Diagnostics
+                  </h3>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowTelemetryModal(false)}
-                className="bg-[#dc2626] text-white p-1.5 border-2 border-[#1b1b20] cursor-pointer hover:bg-[#b8121d]"
+                aria-label="Close telemetry modal"
+                className="min-w-[44px] min-h-[44px] border border-white/20 hover:border-[#8fc3e6] text-white/75 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="font-comic text-xs text-[#5b403d] font-bold">
-              The AI Game Master continuously measures your gameplay performance without interfering with deterministic 60 FPS physics. Challenge configurations are validated with strict bounds and clamped schemas.
+            <p className="text-xs sm:text-sm font-light text-white/70 leading-relaxed">
+              The AI Game Master continuously samples reaction timing and combo precision without interrupting deterministic 60 FPS WebGL rendering. All challenge parameters are schema-clamped.
             </p>
 
-            {/* Profile Matrix */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#1b1b20] p-3 text-white border-2 border-[#1b1b20]">
-              <div className="text-center p-2 bg-white/5 border border-white/10">
-                <span className="text-[10px] text-white/60 block font-comic uppercase">SKILL LEVEL</span>
-                <span className="font-mono text-2xl font-black text-[#facc15]">{skillProfile.skillLevel}/10</span>
-                <span className="text-[9px] text-white/40 block">OVERALL</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 border border-white/14 bg-[#060b14] divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+              <div className="text-center p-3">
+                <span className="haplo-mono text-[9px] text-white/45 block">SKILL LEVEL</span>
+                <span className="haplo-mono text-2xl text-[#ffb02e]">{skillProfile.skillLevel}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">OVERALL</span>
               </div>
-              <div className="text-center p-2 bg-white/5 border border-white/10">
-                <span className="text-[10px] text-white/60 block font-comic uppercase">REACTION SKILL</span>
-                <span className="font-mono text-2xl font-black text-[#38bdf8]">{skillProfile.reactionSkill}/10</span>
-                <span className="text-[9px] text-white/40 block">{skillProfile.averageReactionMs}ms avg</span>
+              <div className="text-center p-3">
+                <span className="haplo-mono text-[9px] text-white/45 block">REACTION</span>
+                <span className="haplo-mono text-2xl text-[#8fc3e6]">{skillProfile.reactionSkill}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">{skillProfile.averageReactionMs}ms avg</span>
               </div>
-              <div className="text-center p-2 bg-white/5 border border-white/10">
-                <span className="text-[10px] text-white/60 block font-comic uppercase">MOVEMENT SKILL</span>
-                <span className="font-mono text-2xl font-black text-green-400">{skillProfile.movementSkill}/10</span>
-                <span className="text-[9px] text-white/40 block">SWING MOMENTUM</span>
+              <div className="text-center p-3">
+                <span className="haplo-mono text-[9px] text-white/45 block">MOVEMENT</span>
+                <span className="haplo-mono text-2xl text-white">{skillProfile.movementSkill}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">MOMENTUM</span>
               </div>
-              <div className="text-center p-2 bg-white/5 border border-white/10">
-                <span className="text-[10px] text-white/60 block font-comic uppercase">CONSISTENCY</span>
-                <span className="font-mono text-2xl font-black text-purple-400">{skillProfile.consistency}/10</span>
-                <span className="text-[9px] text-white/40 block">{skillProfile.performanceScore}% SCORE</span>
+              <div className="text-center p-3">
+                <span className="haplo-mono text-[9px] text-white/45 block">CONSISTENCY</span>
+                <span className="haplo-mono text-2xl text-[#8fc3e6]">{skillProfile.consistency}/10</span>
+                <span className="haplo-mono text-[9px] text-white/40 block">{skillProfile.performanceScore}% RATE</span>
               </div>
             </div>
 
-            {/* Sub-systems details */}
-            <div className="space-y-3 font-comic text-xs text-[#1b1b20]">
-              <div className="border-2 border-[#1b1b20] p-3 bg-white">
-                <h4 className="font-black uppercase text-[#dc2626] flex items-center gap-1.5 mb-1">
-                  <ShieldCheck className="w-4 h-4 text-[#16a34a]" />
+            <div className="space-y-3 text-xs font-light text-white/75">
+              <div className="border border-white/12 p-4 bg-[#060b14]/70">
+                <h4 className="haplo-mono text-[10px] text-[#8fc3e6] flex items-center gap-2 mb-1.5">
+                  <ShieldCheck className="w-4 h-4" />
                   ANTI-FRUSTRATION SUBSYSTEM
                 </h4>
-                <p className="text-gray-700">
-                  When consecutive losses are detected, difficulty scales down gradually. After 4 retries, the thematic <span className="font-bold text-[#dc2626]">🕷️ SPIDER-SENSE BOOST</span> is activated, expanding web anchor radii, slowing projectile velocities, and providing a Second Chance shield.
+                <p className="leading-relaxed">
+                  Consecutive retries smoothly widen anchor lock radii and moderate hazard velocity while activating a Spider-Sense recovery shield.
                 </p>
               </div>
 
-              <div className="border-2 border-[#1b1b20] p-3 bg-white">
-                <h4 className="font-black uppercase text-[#4338ca] flex items-center gap-1.5 mb-1">
-                  <Zap className="w-4 h-4 text-[#facc15]" />
+              <div className="border border-white/12 p-4 bg-[#060b14]/70">
+                <h4 className="haplo-mono text-[10px] text-[#ffb02e] flex items-center gap-2 mb-1.5">
+                  <Zap className="w-4 h-4" />
                   ANTI-BOREDOM DYNAMIC SEQUENCES
                 </h4>
-                <p className="text-gray-700">
-                  When dominating challenges with high accuracy and combos, the AI introduces surprise challenge types including <span className="font-bold">Drone Ambush</span>, <span className="font-bold">Spider-Sense Overload</span>, and <span className="font-bold">Rooftop Precision</span> with tighter timing windows.
+                <p className="leading-relaxed">
+                  High accuracy streaks introduce Drone Ambush, Spider-Sense Overload, and Rooftop Precision bursts with tightened reaction windows.
                 </p>
               </div>
 
-              <div className="border-2 border-[#1b1b20] p-3 bg-white">
-                <h4 className="font-black uppercase text-[#16a34a] flex items-center gap-1.5 mb-1">
-                  <Activity className="w-4 h-4 text-[#16a34a]" />
-                  HYBRID LOCAL + GEMINI SYSTEM
+              <div className="border border-white/12 p-4 bg-[#060b14]/70">
+                <h4 className="haplo-mono text-[10px] text-white flex items-center gap-2 mb-1.5">
+                  <Activity className="w-4 h-4 text-[#8fc3e6]" />
+                  HYBRID LOCAL + GEMINI CALIBRATION
                 </h4>
-                <p className="text-gray-700">
-                  The local engine immediately handles real-time response adjustments, while Gemini evaluates multi-attempt telemetry between stages to produce structured level parameters with zero per-frame network lag.
+                <p className="leading-relaxed">
+                  Local telemetry handles instant between-attempt tuning while Gemini synthesizes multi-session patterns with zero per-frame network blocking.
                 </p>
               </div>
             </div>
@@ -541,9 +541,9 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
               <button
                 type="button"
                 onClick={() => setShowTelemetryModal(false)}
-                className="bg-[#1b1b20] hover:bg-[#2b2b32] text-white border-2 border-[#1b1b20] px-4 py-2 font-comic text-xs font-black uppercase cursor-pointer"
+                className="min-h-[44px] border border-[#8fc3e6] bg-[#8fc3e6]/10 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] px-5 py-2 haplo-mono text-[10px] cursor-pointer transition-colors"
               >
-                CLOSE TELEMETRY
+                CLOSE DIAGNOSTICS
               </button>
             </div>
           </div>

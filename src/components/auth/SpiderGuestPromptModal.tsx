@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { playSound } from '../../utils/audio';
 import { ShieldAlert, ArrowRight, UserPlus, X, Play } from 'lucide-react';
 
@@ -22,6 +22,18 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
   onGoToRegister,
   onContinueAsGuest
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        playSound('click');
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
@@ -29,20 +41,20 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="guest-prompt-title"
-      className="fixed inset-0 z-50 bg-[#1b1b20]/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-[#060b14]/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="bg-[#fffbf0] border-4 border-[#1b1b20] max-w-lg w-full ink-shadow-xl relative overflow-hidden">
-        {/* Halftone Texture Overlay */}
-        <div className="comic-halftone absolute inset-0 opacity-15 pointer-events-none" />
-
-        {/* Top Header */}
-        <div className="bg-[#dc2626] text-white py-2 px-4 border-b-4 border-[#1b1b20] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="bg-white text-[#dc2626] text-[10px] font-comic font-black px-1.5 py-0.5 border border-[#1b1b20] uppercase">
-              SECURITY DISPATCH
+      <div className="bg-[#0a1729] border border-white/18 max-w-lg w-full relative overflow-hidden">
+        <div className="bg-[#060b14] px-5 py-3.5 border-b border-white/12 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="haplo-mono text-[10px] text-[#ffb02e]">
+              IDENTITY CHECK
             </span>
-            <span className="font-comic text-xs font-black uppercase tracking-wider">
-              SPIDER-VERSE ID REQUIRED
+            <span className="text-white/25" aria-hidden="true">/</span>
+            <span className="haplo-mono text-[10px] text-white/60">
+              CLOUD SYNC OPTIONAL
             </span>
           </div>
           <button
@@ -51,41 +63,36 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
               playSound('click');
               onClose();
             }}
-            className="text-white hover:text-[#f9bd22] cursor-pointer"
+            className="min-w-[38px] min-h-[38px] border border-white/16 hover:border-[#8fc3e6] text-white/70 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
             aria-label="Close dialog"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Body Content */}
-        <div className="p-6 relative z-10 text-center">
-          <div className="w-14 h-14 mx-auto mb-3 bg-[#fee2e2] border-3 border-[#1b1b20] rounded-full flex items-center justify-center ink-shadow-sm">
-            <ShieldAlert className="w-7 h-7 text-[#dc2626]" />
+        <div className="p-6 sm:p-7 text-center">
+          <div className="w-12 h-12 mx-auto mb-4 border border-[#8fc3e6]/45 bg-[#060b14] flex items-center justify-center">
+            <ShieldAlert className="w-5 h-5 text-[#8fc3e6]" />
           </div>
 
-          <h2
-            id="guest-prompt-title"
-            className="font-comic text-2xl font-black uppercase text-[#1b1b20] tracking-tight mb-2"
-          >
-            YOUR SPIDER-SENSE NEEDS AN ID.
+          <h2 id="guest-prompt-title" className="text-2xl font-light text-white mb-2">
+            Sync your Spider-Sense progress
           </h2>
 
-          <p className="font-mono text-sm text-[#5b403d] font-bold max-w-md mx-auto mb-6">
-            Log in to save your progress, achievements, discovered comic facts and global score rating to Cloud Firestore!
+          <p className="text-xs sm:text-sm font-light text-white/65 max-w-md mx-auto mb-6 leading-relaxed">
+            Sign in to save your score, achievements, unlocked canon facts, and arcade telemetry to Cloud Firestore across sessions.
           </p>
 
-          {/* Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
             <button
               type="button"
               onClick={() => {
                 playSound('thwip');
                 onGoToLogin();
               }}
-              className="py-3 bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] font-comic text-sm font-black uppercase tracking-wider ink-shadow-sm ink-btn cursor-pointer flex items-center justify-center gap-2"
+              className="min-h-[44px] py-2.5 border border-[#8fc3e6] bg-[#8fc3e6]/12 hover:bg-[#8fc3e6] text-white hover:text-[#060b14] haplo-mono text-[10px] cursor-pointer flex items-center justify-center gap-2 transition-colors"
             >
-              <span>LOG IN</span>
+              <span>SIGN IN</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -95,7 +102,7 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
                 playSound('thwip');
                 onGoToRegister();
               }}
-              className="py-3 bg-[#f9bd22] hover:bg-[#e0a618] text-[#1b1b20] border-2 border-[#1b1b20] font-comic text-sm font-black uppercase tracking-wider ink-shadow-sm ink-btn cursor-pointer flex items-center justify-center gap-2"
+              className="min-h-[44px] py-2.5 border border-[#ffb02e]/50 hover:border-[#ffb02e] text-[#ffb02e] haplo-mono text-[10px] cursor-pointer flex items-center justify-center gap-2 transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               <span>CREATE ACCOUNT</span>
@@ -108,10 +115,10 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
               playSound('click');
               onContinueAsGuest();
             }}
-            className="font-comic text-xs font-black uppercase text-[#5b403d] hover:text-[#1b1b20] hover:underline cursor-pointer flex items-center justify-center gap-1 mx-auto"
+            className="min-h-[38px] haplo-mono text-[10px] text-white/55 hover:text-white cursor-pointer inline-flex items-center justify-center gap-1.5 mx-auto transition-colors"
           >
-            <Play className="w-3.5 h-3.5" />
-            <span>PLAY THIS ROUND AS UNTRACKED GUEST</span>
+            <Play className="w-3.5 h-3.5 text-[#8fc3e6]" />
+            <span>CONTINUE AS GUEST</span>
           </button>
         </div>
       </div>

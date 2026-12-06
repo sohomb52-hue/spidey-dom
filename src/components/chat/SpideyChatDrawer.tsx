@@ -13,15 +13,15 @@ import {
   RefreshCw,
   AlertTriangle,
   ArrowRight,
+  MessageSquare
 } from 'lucide-react';
 import { WebPageId } from '../../types';
 import { playSound } from '../../utils/audio';
-import { SpiderSenseRadarBadge, SpiderBotGuide } from '../icons/SpiderVerseBadges';
 import { useSpiderAuth } from '../../context/AuthContext';
 import {
   GAME_THUMB_WEB_THROWER,
   GAME_THUMB_FACT_ATTACK,
-  GAME_THUMB_SPIDER_SENSE,
+  GAME_THUMB_SPIDER_SENSE
 } from '../../data/spiderArtAssets';
 
 export interface ChatMessage {
@@ -56,107 +56,92 @@ interface SpideyChatDrawerProps {
 
 type TopicCategory = 'all' | 'prompts' | 'games' | 'canon' | 'villains';
 
-// Quick action prompts that send real dynamic queries to Gemini
 const QUICK_ACTIONS = [
   {
-    label: 'GIVE ME A FACT',
-    icon: '🕸️',
-    badge: 'PROMPT',
-    query: 'Give me one surprising but accurate Spider-Man canon fact. Do not repeat a fact from earlier in this conversation.',
-    bg: 'bg-[#fee2e2]',
+    label: 'Canon Fact',
+    badge: 'Prompt',
+    query: 'Give me one surprising but accurate Spider-Man canon fact. Do not repeat a fact from earlier in this conversation.'
   },
   {
-    label: 'QUIZ ME',
-    icon: '🧠',
-    badge: 'TRIVIA',
-    query: 'Create one Spider-Man trivia question appropriate for my current conversation. Wait for my answer.',
-    bg: 'bg-[#fef08a]',
+    label: 'Quiz Me',
+    badge: 'Trivia',
+    query: 'Create one Spider-Man trivia question appropriate for my current conversation. Wait for my answer.'
   },
   {
-    label: 'TELL ME A JOKE',
-    icon: '😄',
-    badge: 'HUMOR',
-    query: 'Tell me a short Spider-Man-style joke.',
-    bg: 'bg-[#ffdf9f]',
+    label: 'Joke',
+    badge: 'Humor',
+    query: 'Tell me a short Spider-Man-style joke.'
   },
   {
-    label: 'WHAT SHOULD I PLAY?',
-    icon: '🎮',
-    badge: 'RECOMMEND',
-    query: 'Based on the available arcade games and my current progress, recommend something I can play.',
-    bg: 'bg-[#dbeafe]',
+    label: 'Recommend Game',
+    badge: 'Arcade',
+    query: 'Based on the available arcade games and my current progress, recommend something I can play.'
   },
   {
-    label: 'PLAY WEB SWING',
-    icon: '🕹️',
-    badge: 'ARCADE',
-    page: 'arcade' as WebPageId,
-    bg: 'bg-[#dcfce7]',
+    label: 'Open Arcade',
+    badge: 'Go',
+    page: 'arcade' as WebPageId
   },
   {
-    label: 'WEB OF HISTORY',
-    icon: '📜',
-    badge: 'CANON',
-    page: 'canon' as WebPageId,
-    bg: 'bg-[#fce7f3]',
+    label: 'Canon Archives',
+    badge: 'Go',
+    page: 'canon' as WebPageId
   },
   {
-    label: 'BADGES VAULT',
-    icon: '🏆',
-    badge: 'TROPHIES',
-    page: 'vault' as WebPageId,
-    bg: 'bg-[#fef3c7]',
-  },
+    label: 'Badges Vault',
+    badge: 'Go',
+    page: 'vault' as WebPageId
+  }
 ];
 
 const TOPIC_CHIPS: Array<{ category: TopicCategory; label: string; query: string }> = [
-  { category: 'prompts', label: '💥 Random Obscure Fact', query: 'Give me one surprising but accurate Spider-Man canon fact. Do not repeat a fact from earlier in this conversation.' },
-  { category: 'prompts', label: '🧠 Trivia Challenge', query: 'Create one Spider-Man trivia question appropriate for my current conversation. Wait for my answer.' },
-  { category: 'prompts', label: '🕷️ Spidey Joke', query: 'Tell me a short Spider-Man-style joke.' },
-  { category: 'games', label: '🎮 Recommend a Game', query: 'Based on the available arcade games and my current progress, recommend something I can play.' },
-  { category: 'games', label: '🕹️ Web Swing Pro Tips', query: 'What is the best technique to survive and score high in Web Swing?' },
-  { category: 'canon', label: '🕸️ Earth-616 vs 1610', query: 'Explain the difference between Earth-616 and the Ultimate Universe (Earth-1610).' },
-  { category: 'canon', label: '💔 The Night Gwen Stacy Died', query: 'What happened to Gwen Stacy in Amazing Spider-Man #121?' },
-  { category: 'canon', label: '⚡ How Spider-Sense Works', query: 'Explain how Spider-Mans spider-sense works in comic canon.' },
-  { category: 'villains', label: '🎃 Green Goblin vs Doc Ock', query: 'Who would win in a fight: Green Goblin or Doctor Octopus?' },
-  { category: 'villains', label: '🖤 Venom & Eddie Brock', query: 'Tell me about Venom and Eddie Brocks comic origin.' },
-  { category: 'all', label: '🥱 Im Bored! Suggest something', query: 'Im bored. What should I explore or play on this website?' },
+  { category: 'prompts', label: 'Random Obscure Fact', query: 'Give me one surprising but accurate Spider-Man canon fact. Do not repeat a fact from earlier in this conversation.' },
+  { category: 'prompts', label: 'Trivia Challenge', query: 'Create one Spider-Man trivia question appropriate for my current conversation. Wait for my answer.' },
+  { category: 'prompts', label: 'Spidey Joke', query: 'Tell me a short Spider-Man-style joke.' },
+  { category: 'games', label: 'Recommend a Game', query: 'Based on the available arcade games and my current progress, recommend something I can play.' },
+  { category: 'games', label: 'Web Swing Tips', query: 'What is the best technique to survive and score high in Web Swing?' },
+  { category: 'canon', label: 'Earth-616 vs 1610', query: 'Explain the difference between Earth-616 and the Ultimate Universe (Earth-1610).' },
+  { category: 'canon', label: 'Night Gwen Stacy Died', query: 'What happened to Gwen Stacy in Amazing Spider-Man #121?' },
+  { category: 'canon', label: 'How Spider-Sense Works', query: 'Explain how Spider-Mans spider-sense works in comic canon.' },
+  { category: 'villains', label: 'Goblin vs Doc Ock', query: 'Who would win in a fight: Green Goblin or Doctor Octopus?' },
+  { category: 'villains', label: 'Venom & Eddie Brock', query: 'Tell me about Venom and Eddie Brocks comic origin.' },
+  { category: 'all', label: 'Suggest Something', query: 'Im bored. What should I explore or play on this website?' }
 ];
 
 const INITIAL_WELCOME: ChatMessage = {
   id: 'msg-welcome',
   sender: 'spidey',
-  timestamp: 'Live Comm',
-  text: `Hey there, True Believer! 🕷️ I'm Spidey, your AI companion on Spider-Verse Fact Attack!
+  timestamp: 'Live Channel',
+  text: `Hey there, True Believer. I'm Spidey, your AI companion on Spider-Verse Fact Attack.
 
-Ask me literally anything—comic canon, multiverse lore, movie vs comic differences, game tips, or general trivia. Every answer is generated live!`,
+Ask me anything — comic canon, multiverse lore, movie vs comic differences, arcade strategy, or general trivia.`,
   richCards: [
     {
       type: 'web_swing',
-      title: 'WEB SWING ARCADE',
-      subtitle: 'Physics swinging arcade simulation',
-      badge: 'ARCADE',
+      title: 'Web Swing Arcade',
+      subtitle: '3D physics swinging simulation',
+      badge: 'Arcade',
       page: 'arcade',
       image: GAME_THUMB_WEB_THROWER,
-      buttonText: 'PLAY WEB SWING 🎮',
+      buttonText: 'Open Arcade'
     },
     {
       type: 'canon_timeline',
-      title: 'WEB OF HISTORY',
+      title: 'Web of History',
       subtitle: '60+ years of comic milestones',
-      badge: 'TIMELINE',
+      badge: 'Timeline',
       page: 'canon',
       image: GAME_THUMB_FACT_ATTACK,
-      buttonText: 'OPEN TIMELINE 🕸️',
-    },
-  ],
+      buttonText: 'Open Archives'
+    }
+  ]
 };
 
 export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
   isOpen,
   onClose,
   onOpen,
-  onNavigatePage,
+  onNavigatePage
 }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_WELCOME]);
   const [inputText, setInputText] = useState('');
@@ -171,7 +156,6 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-scroll to bottom on message update
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -179,10 +163,14 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
   }, [messages, isOpen, isLoading]);
 
   useEffect(() => {
-    if (isOpen) {
-      textareaRef.current?.focus();
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    textareaRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   const playSfx = (name: 'thwip' | 'spider-sense' | 'click' | 'correct' | 'bam') => {
     if (!sfxMuted) {
@@ -190,21 +178,6 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
     }
   };
 
-  // Periodic 'THWIP!' sound effect while Gemini is thinking/loading
-  useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | null = null;
-    if (isLoading && !sfxMuted) {
-      playSfx('thwip');
-      timer = setInterval(() => {
-        playSfx('thwip');
-      }, 1100);
-    }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [isLoading, sfxMuted]);
-
-  // Contextual helper to attach action cards when games/archives are mentioned
   const extractRichCards = (text: string): RichCardPreview[] => {
     const cards: RichCardPreview[] = [];
     const lower = text.toLowerCase();
@@ -212,74 +185,71 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
     if (lower.includes('web swing') || (lower.includes('swing') && lower.includes('arcade'))) {
       cards.push({
         type: 'web_swing',
-        title: 'WEB SWING ARCADE',
-        subtitle: 'Can you stay airborne past 2,000m?',
-        badge: 'ARCADE',
+        title: 'Web Swing Arcade',
+        subtitle: 'Stay airborne across dark Manhattan',
+        badge: 'Arcade',
         page: 'arcade',
         image: GAME_THUMB_WEB_THROWER,
-        buttonText: 'PLAY WEB SWING 🎮',
+        buttonText: 'Launch Arcade'
       });
     }
 
     if (lower.includes('spider-sense reaction') || (lower.includes('reflex') && lower.includes('dodge'))) {
       cards.push({
         type: 'spider_sense',
-        title: 'SPIDER-SENSE REACTION',
-        subtitle: 'Test millisecond reflexes against villains',
-        badge: 'REFLEX TEST',
+        title: 'Spider-Sense Reaction',
+        subtitle: 'Millisecond 3D dodge calibration',
+        badge: 'Reflex',
         page: 'arcade',
         image: GAME_THUMB_SPIDER_SENSE,
-        buttonText: 'TEST REFLEXES ⚡',
+        buttonText: 'Test Reflexes'
       });
     }
 
     if (lower.includes('web of history') || lower.includes('canon archive') || lower.includes('timeline')) {
       cards.push({
         type: 'canon_timeline',
-        title: 'WEB OF HISTORY',
-        subtitle: 'Explore 60+ years of comic chronology',
-        badge: 'CANON ARCHIVE',
+        title: 'Web of History',
+        subtitle: 'Explore verified comic chronology',
+        badge: 'Canon',
         page: 'canon',
         image: GAME_THUMB_FACT_ATTACK,
-        buttonText: 'OPEN TIMELINE 🕸️',
+        buttonText: 'Open Timeline'
       });
     }
 
     if (lower.includes('achievement') || lower.includes('vault') || lower.includes('badge')) {
       cards.push({
         type: 'vault',
-        title: 'BADGES VAULT',
-        subtitle: 'Inspect unlocked Spider-Verse trophies',
-        badge: 'TROPHY ROOM',
+        title: 'Badges Vault',
+        subtitle: 'Inspect unlocked trophies',
+        badge: 'Vault',
         page: 'vault',
-        buttonText: 'VIEW ACHIEVEMENTS 🏆',
+        buttonText: 'View Vault'
       });
     }
 
     return cards.slice(0, 2);
   };
 
-  // Pure open-ended Gemini conversation dispatcher
   const handleSendMessage = async (customPrompt?: string) => {
     const textToSend = (customPrompt || inputText).trim();
     if (!textToSend || isLoading) return;
 
     playSfx('thwip');
 
-    const userMsgId = `usr-${Date.now()}`;
     const userMsg: ChatMessage = {
-      id: userMsgId,
+      id: `usr-${Date.now()}`,
       sender: 'user',
       text: textToSend,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
-    // Prepare full conversation history for context awareness
     const historyPayload = messages
       .filter((m) => !m.isError && m.text.trim())
       .map((m) => ({
         role: m.sender === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }],
+        parts: [{ text: m.text }]
       }));
 
     setMessages((prev) => [...prev, userMsg]);
@@ -289,9 +259,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: textToSend,
           history: historyPayload,
@@ -303,10 +271,10 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                 currentStreak: userProfile.currentStreak,
                 bestStreak: userProfile.bestStreak,
                 factsDiscovered: userProfile.factsDiscovered,
-                achievementsUnlocked: userProfile.achievementsUnlocked,
+                achievementsUnlocked: userProfile.achievementsUnlocked
               }
-            : undefined,
-        }),
+            : undefined
+        })
       });
 
       if (!response.ok) {
@@ -315,7 +283,6 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
       }
 
       const data = await response.json();
-
       if (!data || !data.reply) {
         throw new Error(data?.error || 'Empty reply received from Spidey AI network');
       }
@@ -329,25 +296,23 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         richCards: extractRichCards(data.reply),
         sources: Array.isArray(data.sources) && data.sources.length > 0 ? data.sources : undefined,
-        searchQueries: Array.isArray(data.searchQueries) && data.searchQueries.length > 0 ? data.searchQueries : undefined,
+        searchQueries:
+          Array.isArray(data.searchQueries) && data.searchQueries.length > 0
+            ? data.searchQueries
+            : undefined
       };
 
       setMessages((prev) => [...prev, spideyMsg]);
-    } catch (err: any) {
-      console.error('Spidey chat request error:', err);
+    } catch {
       playSfx('bam');
-
-      const userDisplayError = '⚡ Spider-Sense encountered a temporary network delay. Click TRY AGAIN below!';
-
       const errorMsg: ChatMessage = {
         id: `err-${Date.now()}`,
         sender: 'spidey',
-        text: userDisplayError,
+        text: 'Spider-Sense encountered a temporary network delay. Try sending again.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         isError: true,
-        retryPrompt: textToSend,
+        retryPrompt: textToSend
       };
-
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
       setIsLoading(false);
@@ -380,7 +345,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
   const handleSpiderSenseTingle = () => {
     setTingleBurst(true);
     playSfx('spider-sense');
-    setTimeout(() => setTingleBurst(false), 800);
+    setTimeout(() => setTingleBurst(false), 700);
     handleSendMessage('Tell me what your spider-sense is tingling about right now!');
   };
 
@@ -391,164 +356,117 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
 
   return (
     <>
-      {/* ================================================== */}
-      {/* FLOATING ACTION TRIGGER DOCK                       */}
-      {/* ================================================== */}
-      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+      {/* Clean Bottom-Left Haplo AI Dock */}
+      <div className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-30">
         <button
           type="button"
           onClick={() => {
             playSfx('thwip');
-            if (isOpen) {
-              onClose();
-            } else {
-              onOpen();
-            }
+            if (isOpen) onClose();
+            else onOpen();
           }}
-          className={`group relative p-2 pr-4 bg-gradient-to-r from-[#dc2626] via-[#b8121d] to-[#991b1b] text-white border-3 border-[#1b1b20] rounded-full ink-shadow-lg flex items-center gap-2.5 hover:scale-105 active:scale-95 transition-all cursor-pointer touch-manipulation select-none ${
-            tingleBurst ? 'ring-4 ring-[#facc15] scale-110' : ''
+          className={`min-h-[38px] px-3.5 bg-[#0a1729]/90 hover:bg-[#0d1f38] border text-xs flex items-center gap-2 transition-colors cursor-pointer ${
+            tingleBurst
+              ? 'border-[#ffb02e] text-[#ffb02e]'
+              : 'border-[#8fc3e6]/45 hover:border-[#8fc3e6] text-white'
           }`}
-          title="Chat with Spidey - Open-Ended AI Companion"
-          aria-label="Open Spidey AI Chatbot"
+          title="Chat with Spidey — AI Companion"
+          aria-label="Open Spidey AI Assistant"
         >
-          {/* Spidey Emblem with Radar Waves */}
-          <div className="relative w-9 h-9 rounded-full bg-white border-2 border-[#1b1b20] flex items-center justify-center overflow-hidden flex-shrink-0">
-            <SpiderSenseRadarBadge className="w-8 h-8 group-hover:rotate-6 transition-transform" />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#22c55e] border border-[#1b1b20] rounded-full animate-ping" />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#22c55e] border border-[#1b1b20] rounded-full" />
-          </div>
-
-          <div className="text-left">
-            <div className="flex items-center gap-1.5 leading-none">
-              <span className="font-comic text-xs font-black uppercase text-[#ffdf9f] tracking-wide group-hover:text-white">
-                🕷️ SPIDEY AI
-              </span>
-              <span className="bg-[#22c55e] text-[#1b1b20] font-mono text-[8px] font-black px-1 py-0.2 rounded-xs uppercase">
-                GEMINI
-              </span>
-            </div>
-            <div className="font-comic text-[10px] font-bold text-white/95 uppercase leading-tight mt-0.5">
-              FACT CHECKER & LORE
-            </div>
-          </div>
+          <MessageSquare className="w-3.5 h-3.5 text-[#8fc3e6]" />
+          <span className="font-medium">Ask Spidey</span>
         </button>
       </div>
 
-      {/* ================================================== */}
-      {/* COMIC CHAT WINDOW (PURE GEMINI AI)                 */}
-      {/* ================================================== */}
+      {/* Haplo Abyssal-Navy AI Drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-4 bg-[#1b1b20]/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Spidey AI Companion"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-5 bg-[#04070d]/78 backdrop-blur-md"
+        >
           <div
-            className={`w-full bg-[#fbf9f4] border-4 border-[#1b1b20] ink-shadow-2xl flex flex-col transition-all duration-200 sm:rounded-none relative overflow-hidden ${
+            className={`w-full bg-[#060b14] border border-white/16 shadow-[0_24px_70px_rgba(4,7,13,0.9)] flex flex-col transition-all duration-200 relative overflow-hidden ${
               isMaximized
-                ? 'sm:max-w-4xl h-[94vh] max-h-[94vh]'
-                : 'sm:max-w-md md:max-w-lg h-[90vh] sm:h-[630px] max-h-[90vh]'
+                ? 'sm:max-w-4xl h-[94dvh] max-h-[94dvh]'
+                : 'sm:max-w-md md:max-w-lg h-[90dvh] sm:h-[640px] max-h-[90dvh]'
             }`}
           >
-            {/* 1. TOP COMIC BOOK HEADER */}
-            <div className="bg-gradient-to-r from-[#dc2626] via-[#b8121d] to-[#991b1b] text-white p-2.5 sm:p-3 border-b-3 border-[#1b1b20] flex items-center justify-between select-none relative z-10 flex-shrink-0">
-              <div className="flex items-center gap-2">
-                <div
+            {/* Header */}
+            <div className="bg-[#0a1729] px-4 py-3 border-b border-white/12 flex items-center justify-between flex-shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <button
+                  type="button"
                   onClick={handleSpiderSenseTingle}
-                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border-2 border-[#1b1b20] flex items-center justify-center overflow-hidden flex-shrink-0 ink-shadow-sm cursor-pointer hover:rotate-6 transition-all ${
-                    tingleBurst ? 'ring-4 ring-[#facc15] scale-110' : ''
-                  }`}
-                  title="Click to trigger Spider-Sense pulse!"
+                  className="w-9 h-9 border border-[#8fc3e6]/45 bg-[#060b14] flex items-center justify-center text-[#ffb02e] hover:border-[#ffb02e] transition-colors cursor-pointer shrink-0"
+                  title="Pulse Spider-Sense"
                 >
-                  <SpiderSenseRadarBadge className="w-8 h-8 sm:w-9 sm:h-9" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5 leading-none">
-                    <h3 className="font-comic text-base sm:text-lg font-black uppercase tracking-tight text-white flex items-center gap-1">
-                      <span>🕷️ SPIDEY</span>
-                    </h3>
-                    <span className="bg-[#facc15] text-[#1b1b20] font-comic text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 border border-[#1b1b20] uppercase">
-                      GEMINI AI
+                  <Zap className="w-4 h-4" />
+                </button>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-medium text-white truncate">Spidey AI</h3>
+                    <span className="haplo-mono text-[9px] uppercase tracking-widest text-[#8fc3e6]">
+                      Fact Checker
                     </span>
                   </div>
-                  <div className="font-comic text-[10px] sm:text-[11px] font-black text-[#ffdf9f] uppercase tracking-wide mt-0.5 line-clamp-1">
-                    “YOUR FRIENDLY NEIGHBORHOOD AI”
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] inline-block animate-pulse" />
-                    <span className="font-mono text-[8px] sm:text-[9px] font-bold text-white/90 uppercase tracking-widest">
-                      🟢 SPIDER-SENSE ONLINE
-                    </span>
-                  </div>
+                  <p className="text-[11px] text-white/50 truncate">
+                    Live lore, citations &amp; strategy
+                  </p>
                 </div>
               </div>
 
-              {/* Action Controls */}
-              <div className="flex items-center gap-1">
-                {/* Spider-Sense Tingle Button */}
-                <button
-                  type="button"
-                  onClick={handleSpiderSenseTingle}
-                  className="hidden xs:flex p-1 sm:p-1.5 bg-[#facc15] hover:bg-[#eab308] text-[#1b1b20] border-2 border-[#1b1b20] items-center gap-1 font-comic text-[9px] sm:text-[10px] font-black uppercase transition-all ink-btn cursor-pointer"
-                  title="Trigger Spider-Sense Alert"
-                >
-                  <Zap className="w-3 h-3 fill-current" />
-                  <span>TINGLE!</span>
-                </button>
-
-                {/* SFX Mute/Unmute */}
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setSfxMuted(!sfxMuted)}
-                  className="p-1.5 bg-white/20 hover:bg-white text-white hover:text-[#1b1b20] border border-white/40 transition-colors ink-btn cursor-pointer"
-                  title={sfxMuted ? 'Unmute Audio' : 'Mute Audio'}
+                  className="w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] flex items-center justify-center cursor-pointer"
+                  title={sfxMuted ? 'Unmute audio' : 'Mute audio'}
                 >
                   {sfxMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 </button>
-
-                {/* Clear Chat */}
                 <button
                   type="button"
                   onClick={() => {
                     playSfx('click');
                     setMessages([INITIAL_WELCOME]);
                   }}
-                  className="p-1.5 bg-white/20 hover:bg-white text-white hover:text-[#1b1b20] border border-white/40 transition-colors ink-btn cursor-pointer"
-                  title="Clear Conversation"
+                  className="w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] flex items-center justify-center cursor-pointer"
+                  title="Reset thread"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
-
-                {/* Expand / Minimize Window */}
                 <button
                   type="button"
                   onClick={() => {
                     playSfx('click');
                     setIsMaximized(!isMaximized);
                   }}
-                  className="hidden sm:block p-1.5 bg-white/20 hover:bg-white text-white hover:text-[#1b1b20] border border-white/40 transition-colors ink-btn cursor-pointer"
-                  title={isMaximized ? 'Restore Size' : 'Maximize Window'}
+                  className="hidden sm:flex w-8 h-8 border border-white/14 hover:border-[#8fc3e6] text-white/70 hover:text-[#8fc3e6] items-center justify-center cursor-pointer"
+                  title={isMaximized ? 'Restore size' : 'Expand'}
                 >
                   {isMaximized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
                 </button>
-
-                {/* Close Button */}
                 <button
                   type="button"
                   onClick={() => {
                     playSfx('click');
                     onClose();
                   }}
-                  className="p-1.5 bg-[#facc15] hover:bg-[#ef4444] text-[#1b1b20] hover:text-white border-2 border-[#1b1b20] font-black transition-colors ink-btn cursor-pointer"
-                  title="Close Spidey Chat"
+                  aria-label="Close Spidey Chat"
+                  className="w-8 h-8 border border-white/16 hover:border-[#ffb02e] text-white/80 hover:text-[#ffb02e] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* 2. QUICK ACTIONS HORIZONTAL SCROLL AREA */}
-            <div className="bg-[#fee2e2] border-b-2 border-[#1b1b20] px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none select-none touch-pan-x flex-shrink-0">
-              <div className="flex items-center gap-1 text-[9px] font-comic font-black text-[#991b1b] uppercase whitespace-nowrap mr-0.5 flex-shrink-0">
-                <Zap className="w-3 h-3 fill-[#dc2626] text-[#dc2626]" />
-                <span>QUICK ACTIONS:</span>
-              </div>
+            {/* Quick Actions Strip */}
+            <div className="bg-[#060b14] border-b border-white/10 px-3 py-2 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
               {QUICK_ACTIONS.map((action, idx) => (
                 <button
                   key={idx}
@@ -563,19 +481,16 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     }
                   }}
                   disabled={isLoading}
-                  className={`${action.bg} hover:brightness-95 active:scale-95 disabled:opacity-50 text-[#1b1b20] border-2 border-[#1b1b20] px-2.5 py-1 text-[10px] font-comic font-black uppercase whitespace-nowrap ink-shadow-xs flex items-center gap-1.5 transition-all cursor-pointer flex-shrink-0`}
+                  className="px-2.5 py-1 border border-white/14 hover:border-[#8fc3e6] bg-[#0a1729]/70 text-[11px] text-white/80 hover:text-[#8fc3e6] whitespace-nowrap flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                 >
-                  <span>{action.icon}</span>
                   <span>{action.label}</span>
-                  <span className="bg-[#1b1b20] text-white text-[7px] px-1 py-0.2 rounded-xs font-mono font-bold">
-                    {action.badge}
-                  </span>
+                  <span className="haplo-mono text-[9px] text-[#ffb02e]">{action.badge}</span>
                 </button>
               ))}
             </div>
 
-            {/* 3. TOPIC CATEGORY FILTER TABS */}
-            <div className="bg-[#eae7ee] border-b-2 border-[#1b1b20] px-2.5 py-1 flex items-center gap-1 overflow-x-auto scrollbar-none select-none touch-pan-x flex-shrink-0">
+            {/* Topic Category Tabs */}
+            <div className="bg-[#0a1729]/55 border-b border-white/10 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto touch-scroll-x flex-shrink-0">
               {(['all', 'prompts', 'games', 'canon', 'villains'] as TopicCategory[]).map((cat) => (
                 <button
                   key={cat}
@@ -584,23 +499,19 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     playSfx('click');
                     setActiveCategory(cat);
                   }}
-                  className={`font-comic text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 border-2 transition-all cursor-pointer whitespace-nowrap ink-btn flex-shrink-0 ${
+                  className={`haplo-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     activeCategory === cat
-                      ? 'bg-[#1b1b20] text-white border-[#1b1b20] ink-shadow-xs'
-                      : 'bg-white text-[#1b1b20] border-transparent hover:border-[#1b1b20]'
+                      ? 'border-[#8fc3e6] bg-[#0d1f38] text-[#8fc3e6]'
+                      : 'border-transparent text-white/50 hover:text-white'
                   }`}
                 >
-                  {cat === 'all' && '🔥 ALL TOPICS'}
-                  {cat === 'prompts' && '⚡ QUICK PROMPTS'}
-                  {cat === 'games' && '🎮 ARCADE'}
-                  {cat === 'canon' && '🕸️ CANON'}
-                  {cat === 'villains' && '😈 VILLAINS'}
+                  {cat}
                 </button>
               ))}
             </div>
 
-            {/* 4. CHAT MESSAGES CANVAS */}
-            <div className="flex-1 overflow-y-auto p-2.5 sm:p-3 space-y-2.5 sm:space-y-3 comic-halftone-grid">
+            {/* Messages Thread */}
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -608,126 +519,98 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                     msg.sender === 'user' ? 'items-end' : 'items-start'
                   }`}
                 >
-                  {/* Compact Sender Header */}
-                  <div className="flex items-center gap-1 mb-0.5 px-1 text-[9px] sm:text-[10px] font-comic font-black uppercase text-[#5b403d]">
-                    {msg.sender === 'user' ? (
-                      <>
-                        <span>YOU</span>
-                        <span>•</span>
-                        <span>{msg.timestamp}</span>
-                      </>
-                    ) : (
-                      <>
-                        <SpiderBotGuide className="w-3 h-3" />
-                        <span className="text-[#dc2626]">SPIDEY</span>
-                        <span>•</span>
-                        <span>{msg.timestamp}</span>
-                      </>
-                    )}
+                  <div className="flex items-center gap-1.5 mb-1 haplo-mono text-[10px] text-white/40 uppercase">
+                    <span className={msg.sender === 'spidey' ? 'text-[#ffb02e]' : 'text-[#8fc3e6]'}>
+                      {msg.sender === 'user' ? 'You' : 'Spidey'}
+                    </span>
+                    <span>·</span>
+                    <span>{msg.timestamp}</span>
                   </div>
 
-                  {/* Compact Message Bubble */}
                   <div
-                    className={`max-w-[88%] sm:max-w-[80%] px-3 py-2 sm:px-3.5 sm:py-2.5 border-2 border-[#1b1b20] ink-shadow-sm relative leading-snug ${
+                    className={`max-w-[88%] px-3.5 py-2.5 border text-xs sm:text-[13px] leading-relaxed ${
                       msg.sender === 'user'
-                        ? 'bg-[#dc2626] text-white font-bold rounded-xl rounded-tr-none'
+                        ? 'border-[#8fc3e6]/45 bg-[#0d1f38] text-white'
                         : msg.isError
-                        ? 'bg-[#fee2e2] text-[#991b1b] font-medium rounded-xl rounded-tl-none border-l-4 border-l-[#ef4444]'
-                        : 'bg-[#fffdf0] text-[#1b1b20] font-medium rounded-xl rounded-tl-none border-l-4 border-l-[#b8121d]'
+                        ? 'border-[#ef4444]/60 bg-[#ef4444]/10 text-white'
+                        : 'border-white/12 bg-[#0a1729]/85 text-white/90'
                     }`}
                   >
-                    {/* Error State with Try Again Button */}
                     {msg.isError ? (
                       <div className="space-y-2">
-                        <div className="flex items-center gap-1.5 font-comic text-xs font-black uppercase text-[#dc2626]">
+                        <div className="flex items-center gap-1.5 text-xs text-[#ef4444] font-medium">
                           <AlertTriangle className="w-3.5 h-3.5" />
-                          <span>SPIDER-SENSE INTERRUPTED</span>
+                          <span>Signal Interrupted</span>
                         </div>
-                        <p className="text-xs font-medium text-[#1b1b20] leading-snug">
-                          {msg.text}
-                        </p>
+                        <p className="text-xs text-white/75">{msg.text}</p>
                         {msg.retryPrompt && (
                           <button
                             type="button"
                             onClick={() => handleSendMessage(msg.retryPrompt)}
                             disabled={isLoading}
-                            className="bg-[#dc2626] hover:bg-[#b8121d] text-white border border-[#1b1b20] px-3 py-1 font-comic text-[10px] font-black uppercase flex items-center gap-1.5 ink-shadow-xs transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
+                            className="px-3 py-1 border border-[#8fc3e6] text-xs text-[#8fc3e6] flex items-center gap-1.5 cursor-pointer"
                           >
                             <RefreshCw className="w-3 h-3" />
-                            <span>TRY AGAIN</span>
+                            <span>Try Again</span>
                           </button>
                         )}
                       </div>
                     ) : (
-                      /* Standard Message Text */
-                      <div className="whitespace-pre-line text-xs sm:text-[13px] font-sans space-y-1.5 sm:space-y-2">
+                      <div className="whitespace-pre-line space-y-2">
                         {msg.text.split('\n\n').map((paragraph, idx) => (
-                          <p key={idx} className="leading-snug">
-                            {paragraph}
-                          </p>
+                          <p key={idx}>{paragraph}</p>
                         ))}
                       </div>
                     )}
 
-                    {/* Google Search Grounding Queries & Citations */}
                     {!msg.isError && (msg.searchQueries || msg.sources) && (
-                      <div className="mt-2 pt-2 border-t border-[#1b1b20]/20 space-y-1">
+                      <div className="mt-3 pt-2.5 border-t border-white/10 space-y-1.5">
                         {msg.searchQueries && msg.searchQueries.length > 0 && (
-                          <div className="flex items-center gap-1 text-[9px] font-comic font-black text-[#5b403d] bg-[#fef08a] px-1.5 py-0.5 border border-[#1b1b20]/30">
-                            <span>🔍 SEARCHED:</span>
-                            <span className="italic font-sans text-gray-700">
-                              "{msg.searchQueries.join(', ')}"
-                            </span>
+                          <div className="haplo-mono text-[10px] text-[#ffb02e]">
+                            Query: {msg.searchQueries.join(', ')}
                           </div>
                         )}
-
                         {msg.sources && msg.sources.length > 0 && (
-                          <div className="space-y-1">
-                            <span className="text-[9px] font-comic font-black text-[#0284c7] uppercase block">
-                              🌐 LIVE WEB SOURCES ({msg.sources.length}):
-                            </span>
-                            <div className="flex flex-wrap gap-1">
-                              {msg.sources.map((src, idx) => (
-                                <a
-                                  key={idx}
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="bg-white hover:bg-[#e0f2fe] border border-[#0284c7]/40 text-[#0369a1] text-[9px] font-sans font-bold px-1.5 py-0.5 flex items-center gap-1 transition-colors truncate max-w-[200px]"
-                                >
-                                  <span className="truncate">{src.title || src.url}</span>
-                                </a>
-                              ))}
-                            </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {msg.sources.map((src, idx) => (
+                              <a
+                                key={idx}
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="border border-white/15 hover:border-[#8fc3e6] px-2 py-0.5 text-[10px] text-[#8fc3e6] truncate max-w-[200px]"
+                              >
+                                {src.title || src.url}
+                              </a>
+                            ))}
                           </div>
                         )}
                       </div>
                     )}
 
-                    {/* Compact Embedded Action Cards */}
                     {msg.richCards && msg.richCards.length > 0 && !msg.isError && (
-                      <div className="mt-2 pt-2 border-t border-[#1b1b20]/20 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <div className="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {msg.richCards.map((card, cardIdx) => (
                           <div
                             key={cardIdx}
-                            className="bg-white border border-[#1b1b20] p-2 ink-shadow-xs flex flex-col justify-between hover:bg-[#fffdf0] transition-colors"
+                            className="border border-white/12 bg-[#060b14]/80 p-2.5 flex flex-col justify-between gap-2"
                           >
-                            <div className="flex items-start gap-1.5 mb-1.5">
+                            <div className="flex items-start gap-2">
                               {card.image && (
                                 <img
                                   src={card.image}
                                   alt={card.title}
-                                  className="w-8 h-8 object-cover border border-[#1b1b20] flex-shrink-0"
+                                  className="w-9 h-9 object-cover border border-white/14 shrink-0"
                                 />
                               )}
                               <div className="min-w-0">
-                                <span className="bg-[#dc2626] text-white font-comic text-[7px] font-black px-1 py-0.2 border border-[#1b1b20] uppercase">
+                                <span className="haplo-mono text-[9px] text-[#ffb02e] uppercase">
                                   {card.badge}
                                 </span>
-                                <h4 className="font-comic text-[11px] font-black uppercase text-[#1b1b20] leading-tight truncate mt-0.5">
+                                <h4 className="text-xs font-medium text-white truncate">
                                   {card.title}
                                 </h4>
-                                <p className="text-[9px] text-[#5b403d] leading-tight line-clamp-1">
+                                <p className="text-[10px] text-white/55 line-clamp-1">
                                   {card.subtitle}
                                 </p>
                               </div>
@@ -739,7 +622,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                                 onNavigatePage(card.page);
                                 onClose();
                               }}
-                              className="w-full bg-[#ffdf9f] hover:bg-[#facc15] text-[#1b1b20] border border-[#1b1b20] py-0.5 font-comic text-[9px] sm:text-[10px] font-black uppercase flex items-center justify-center gap-1 ink-btn transition-transform active:scale-95 cursor-pointer"
+                              className="w-full py-1 border border-[#8fc3e6]/45 hover:bg-[#8fc3e6] text-[10px] text-[#8fc3e6] hover:text-[#060b14] flex items-center justify-center gap-1 transition-colors cursor-pointer"
                             >
                               <span>{card.buttonText}</span>
                               <ArrowRight className="w-2.5 h-2.5" />
@@ -749,49 +632,47 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                       </div>
                     )}
 
-                    {/* Compact Footer (Copy & Reactions) */}
                     {msg.sender === 'spidey' && !msg.isError && (
-                      <div className="mt-1.5 pt-1.5 border-t border-[#1b1b20]/15 flex items-center justify-between text-[9px]">
-                        <div className="flex items-center gap-1">
+                      <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between haplo-mono text-[10px]">
+                        <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleAddReaction(msg.id, 'thwip')}
-                            className={`px-1.5 py-0.5 border text-[9px] font-comic font-black uppercase transition-all cursor-pointer ${
+                            className={`px-2 py-0.5 border transition-colors cursor-pointer ${
                               msg.reaction === 'thwip'
-                                ? 'bg-[#22c55e] text-white border-[#1b1b20]'
-                                : 'bg-white hover:bg-gray-100 text-[#1b1b20] border-gray-300'
+                                ? 'border-[#8fc3e6] text-[#8fc3e6] bg-[#8fc3e6]/12'
+                                : 'border-white/12 text-white/50 hover:text-white'
                             }`}
                           >
-                            THWIP! 👍
+                            Thwip
                           </button>
                           <button
                             type="button"
                             onClick={() => handleAddReaction(msg.id, 'bam')}
-                            className={`px-1.5 py-0.5 border text-[9px] font-comic font-black uppercase transition-all cursor-pointer ${
+                            className={`px-2 py-0.5 border transition-colors cursor-pointer ${
                               msg.reaction === 'bam'
-                                ? 'bg-[#dc2626] text-white border-[#1b1b20]'
-                                : 'bg-white hover:bg-gray-100 text-[#1b1b20] border-gray-300'
+                                ? 'border-[#ffb02e] text-[#ffb02e] bg-[#ffb02e]/12'
+                                : 'border-white/12 text-white/50 hover:text-white'
                             }`}
                           >
-                            BAM! 💥
+                            Bam
                           </button>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => handleCopyText(msg.id, msg.text)}
-                          className="flex items-center gap-1 text-[#5b403d] hover:text-[#1b1b20] font-comic font-bold uppercase transition-colors cursor-pointer"
-                          title="Copy quote"
+                          className="flex items-center gap-1 text-white/55 hover:text-[#8fc3e6] cursor-pointer"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-2.5 h-2.5 text-[#16a34a]" />
-                              <span className="text-[#16a34a]">COPIED!</span>
+                              <Check className="w-3 h-3 text-[#8fc3e6]" />
+                              <span className="text-[#8fc3e6]">Copied</span>
                             </>
                           ) : (
                             <>
-                              <Copy className="w-2.5 h-2.5" />
-                              <span>COPY</span>
+                              <Copy className="w-3 h-3" />
+                              <span>Copy</span>
                             </>
                           )}
                         </button>
@@ -801,73 +682,51 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
                 </div>
               ))}
 
-              {/* 5. THINKING / LOADING STATE (As Specified in Prompt Requirement 11) */}
               {isLoading && (
-                <div className="flex flex-col items-start animate-in fade-in duration-200">
-                  <div className="flex items-center gap-1 mb-0.5 px-1 text-[9px] font-comic font-black uppercase text-[#dc2626]">
-                    <Zap className="w-3 h-3 fill-[#facc15] text-[#facc15] animate-bounce" />
-                    <span>🕷️ SPIDEY IS THINKING...</span>
-                  </div>
-
-                  <div className="px-3.5 py-2.5 bg-[#fffdf0] border-2 border-[#1b1b20] border-l-4 border-l-[#b8121d] rounded-xl rounded-tl-none ink-shadow-sm flex flex-col gap-1">
-                    <div className="font-comic text-xs font-black text-[#1b1b20] tracking-wider flex items-center gap-1.5">
-                      <span className="text-[#dc2626] animate-pulse">THWIP...</span>
-                      <span className="text-[#b8121d] animate-pulse [animation-delay:250ms]">THWIP...</span>
-                      <span className="text-[#991b1b] animate-pulse [animation-delay:500ms]">THWIP...</span>
-                    </div>
-                    <div className="flex gap-1 items-center mt-0.5">
-                      <span className="w-2 h-2 bg-[#dc2626] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-2 h-2 bg-[#facc15] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-2 h-2 bg-[#2563eb] rounded-full animate-bounce" />
-                      <span className="font-comic text-[10px] font-bold text-[#5b403d] ml-1">
-                        Webbing up response from Gemini...
-                      </span>
-                    </div>
-                  </div>
+                <div className="border border-white/12 bg-[#0a1729]/70 px-3.5 py-2.5 max-w-[75%] haplo-mono text-xs text-[#8fc3e6]">
+                  Tracing Spider-Sense signal…
                 </div>
               )}
 
               <div ref={messagesEndRef} />
             </div>
 
-            {/* 6. FILTERED TOPIC CHIPS SLIDER */}
-            <div className="bg-[#f0edf5] border-t-2 border-[#1b1b20] p-1.5 sm:p-2 overflow-x-auto scrollbar-none flex gap-1.5 select-none relative z-10 touch-pan-x flex-shrink-0">
+            {/* Topic Chips */}
+            <div className="bg-[#0a1729]/55 border-t border-white/10 px-3 py-2 overflow-x-auto touch-scroll-x flex gap-1.5 flex-shrink-0">
               {filteredChips.map((chip, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSendMessage(chip.query)}
                   disabled={isLoading}
-                  className="bg-white hover:bg-[#ffdf9f] active:scale-95 text-[#1b1b20] border-2 border-[#1b1b20] px-2.5 py-1 text-[10px] font-comic font-black uppercase whitespace-nowrap ink-shadow-xs transition-transform disabled:opacity-50 cursor-pointer flex-shrink-0"
+                  className="border border-white/14 hover:border-[#8fc3e6] bg-[#060b14]/75 px-2.5 py-1 text-[11px] text-white/75 hover:text-[#8fc3e6] whitespace-nowrap cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   {chip.label}
                 </button>
               ))}
             </div>
 
-            {/* 7. OPEN-ENDED INPUT BAR */}
-            <div className="p-2 sm:p-2.5 bg-white border-t-3 border-[#1b1b20] flex gap-1.5 sm:gap-2 items-center relative z-10 flex-shrink-0">
+            {/* Input Bar */}
+            <div className="p-3 bg-[#0a1729] border-t border-white/12 flex gap-2 items-center flex-shrink-0">
               <textarea
                 ref={textareaRef}
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder="Ask Spidey anything: canon lore, powers, game tips, math, jokes..."
+                placeholder="Ask Spidey anything about Spider-Verse lore or games..."
                 disabled={isLoading}
-                className="flex-1 bg-[#fffdf0] border-2 border-[#1b1b20] px-3 py-2 text-xs sm:text-sm font-sans font-medium text-[#1b1b20] focus:outline-hidden focus:border-[#dc2626] focus:bg-white placeholder:text-gray-400 rounded-xs resize-none max-h-24 overflow-y-auto"
+                className="flex-1 bg-[#060b14] border border-white/16 focus:border-[#8fc3e6] px-3 py-2 text-xs sm:text-sm text-white placeholder:text-white/35 outline-none resize-none max-h-24"
               />
-
               <button
                 type="button"
                 onClick={() => handleSendMessage()}
                 disabled={isLoading || !inputText.trim()}
-                className="bg-[#dc2626] hover:bg-[#b8121d] text-white border-2 border-[#1b1b20] px-3.5 sm:px-4 py-2 font-comic text-xs font-black uppercase ink-shadow-sm flex items-center gap-1 transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer rounded-xs flex-shrink-0"
-                title="Send message to Gemini"
+                className="min-h-[38px] px-4 border border-[#8fc3e6] bg-[#0d1f38] hover:bg-[#8fc3e6] text-xs font-medium text-[#8fc3e6] hover:text-[#060b14] flex items-center gap-1.5 transition-colors disabled:opacity-45 cursor-pointer shrink-0"
                 aria-label="Send message"
               >
-                <Send className="w-3 h-3" />
-                <span>THWIP!</span>
+                <Send className="w-3.5 h-3.5" />
+                <span>Send</span>
               </button>
             </div>
           </div>

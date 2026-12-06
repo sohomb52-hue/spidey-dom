@@ -5,7 +5,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { playSound } from '../utils/audio';
-import { Radio, Zap } from 'lucide-react';
 
 interface ComicStartTransitionProps {
   onComplete: () => void;
@@ -16,102 +15,66 @@ export const ComicStartTransition: React.FC<ComicStartTransitionProps> = ({
   onComplete,
   gameTitle = 'TRIVIA CHALLENGE'
 }) => {
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
 
   useEffect(() => {
-    playSound('thwip');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      onComplete();
+      return;
+    }
 
+    playSound('thwip');
     const t1 = setTimeout(() => {
       setStep(2);
-      playSound('click');
-    }, 180);
-
+      playSound('spider-sense');
+    }, 200);
     const t2 = setTimeout(() => {
       setStep(3);
-      playSound('spider-sense');
-    }, 380);
-
-    const t3 = setTimeout(() => {
-      setStep(4);
       playSound('bam');
-    }, 580);
-
-    const t4 = setTimeout(() => {
+    }, 420);
+    const t3 = setTimeout(() => {
       onComplete();
-    }, 780);
+    }, 640);
 
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
-      clearTimeout(t4);
     };
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#1b1b20]/90 backdrop-blur-xs flex items-center justify-center p-4 overflow-hidden">
-      {/* Speed lines backdrop */}
-      <div className="comic-speed-lines absolute inset-0 opacity-40 pointer-events-none" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-50 bg-[#04070d]/92 backdrop-blur-md flex items-center justify-center p-6"
+    >
+      <div className="max-w-md w-full border border-white/16 bg-[#0a1729]/90 p-7 space-y-5 shadow-[0_24px_64px_rgba(4,7,13,0.8)]">
+        <div className="flex items-center justify-between haplo-mono text-[10px] uppercase tracking-[0.18em] text-[#8fc3e6]">
+          <span>Multiverse Handshake</span>
+          <span>0{step} / 03</span>
+        </div>
 
-      <div className="relative max-w-lg w-full">
-        {/* PANEL 01: Top left entrance */}
-        {step >= 1 && (
+        <h3 className="text-2xl sm:text-3xl font-light tracking-tight text-white">
+          {gameTitle}
+        </h3>
+
+        <div className="w-full h-1 bg-white/10 overflow-hidden">
           <div
-            className={`transition-all duration-200 bg-[#fff0f0] border-4 border-[#1b1b20] p-3 mb-2 ink-shadow-md -rotate-1 ${
-              step === 1 ? 'scale-105 translate-y-0' : 'opacity-80'
-            }`}
-          >
-            <span className="bg-[#dc2626] text-white font-comic text-[10px] font-black px-1.5 py-0.5 uppercase">
-              PANEL 01
-            </span>
-            <p className="font-comic text-xs font-black text-[#1b1b20] uppercase mt-1">
-              "THE MULTIVERSE THREAT EMERGES ACROSS THE TIMELINES..."
-            </p>
-          </div>
-        )}
+            className="h-full transition-all duration-200"
+            style={{
+              width: step === 1 ? '35%' : step === 2 ? '72%' : '100%',
+              background: 'linear-gradient(90deg, #8fc3e6 0%, #ffb02e 100%)'
+            }}
+          />
+        </div>
 
-        {/* PANEL 02: Middle right entrance */}
-        {step >= 2 && (
-          <div
-            className={`transition-all duration-200 bg-[#ffdf9f] border-4 border-[#1b1b20] p-3 mb-2 ink-shadow-md rotate-1.5 ${
-              step === 2 ? 'scale-105 translate-x-2' : 'opacity-80'
-            }`}
-          >
-            <span className="bg-[#006398] text-white font-comic text-[10px] font-black px-1.5 py-0.5 uppercase">
-              PANEL 02
-            </span>
-            <p className="font-comic text-xs font-black text-[#261a00] uppercase mt-1">
-              "PETER PARKER READIES HIS WEB-SHOOTERS FOR {gameTitle}!"
-            </p>
-          </div>
-        )}
-
-        {/* PANEL 03: Big slamming center climax */}
-        {step >= 3 && (
-          <div
-            className={`bg-[#dc2626] border-4 sm:border-6 border-[#1b1b20] p-6 text-white ink-shadow-xl text-center transform -rotate-1 transition-all duration-200 ${
-              step === 4 ? 'scale-110 shake-comic' : 'scale-100'
-            }`}
-          >
-            <div className="inline-flex items-center gap-1.5 bg-[#1b1b20] text-[#f9bd22] font-comic text-xs font-black px-3 py-1 uppercase mb-2 border border-white">
-              <Radio className="w-3.5 h-3.5 animate-spin" />
-              PANEL 03: CLIMAX
-            </div>
-
-            <h3 className="font-comic text-2xl sm:text-3xl md:text-4xl font-black uppercase text-white leading-tight drop-shadow-[2px_2px_0_#1b1b20]">
-              YOUR SPIDER-SENSE HAS BEEN ACTIVATED!
-            </h3>
-
-            <div className="mt-3 flex items-center justify-center gap-2">
-              <span className="bg-[#f9bd22] text-[#1b1b20] font-comic text-sm font-black px-3 py-1 border-2 border-[#1b1b20]">
-                ⚡ BAM!
-              </span>
-              <span className="bg-white text-[#dc2626] font-comic text-sm font-black px-3 py-1 border-2 border-[#1b1b20]">
-                🕸️ SLAM INTO ACTION!
-              </span>
-            </div>
-          </div>
-        )}
+        <p className="haplo-mono text-xs text-white/60">
+          {step === 1 && 'Locking web frequency…'}
+          {step === 2 && 'Calibrating Spider-Sense telemetry…'}
+          {step === 3 && 'Entering active sector.'}
+        </p>
       </div>
     </div>
   );
