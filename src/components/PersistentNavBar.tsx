@@ -84,7 +84,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
     <>
       <header
         aria-label="Global Navigation Bar"
-        className="sticky top-0 z-40 w-full bg-[#050507]/72 backdrop-blur-md border-b border-[#dc2626]/30"
+        className="sticky top-0 z-40 w-full bg-transparent border-b border-[#dc2626]/30"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Classic Spider-Man Emblem & Dual-Tone Bangers Brand Wordmark */}
@@ -143,7 +143,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
               <button
                 type="button"
                 onClick={onOpenSpideyChat}
-                className="min-h-[38px] px-3 bg-[#0a0a0d]/55 backdrop-blur-sm border border-[#dc2626]/40 hover:border-[#ff3b2f] hover:bg-[#dc2626]/15 text-xs text-[#f2efe6] transition-colors cursor-pointer hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="spidey-control min-h-[38px] px-3 text-xs text-[#f2efe6] cursor-pointer hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                 title="Open Spidey AI Fact Checker"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-[#ff3b2f]" />
@@ -154,7 +154,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
             <button
               type="button"
               onClick={onToggleSFX}
-              className="min-h-[38px] min-w-[38px] px-2.5 bg-[#0a0a0d]/55 backdrop-blur-sm border border-[#f2efe6]/16 hover:border-[#ff3b2f] text-xs text-[#f2efe6]/80 hover:text-[#f2efe6] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+              className="spidey-control min-h-[38px] min-w-[38px] px-2.5 text-xs text-[#f2efe6]/85 hover:text-[#f2efe6] cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
               title={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             >
@@ -173,7 +173,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNavClick('profile')}
-                  className="min-h-[38px] px-3 border border-[#dc2626]/45 bg-[#dc2626]/15 hover:border-[#ff3b2f] text-xs text-[#f2efe6] flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                  className="spidey-control min-h-[38px] px-3 text-xs text-[#f2efe6] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <User className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span className="max-w-[100px] truncate">
@@ -187,7 +187,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                     await logOut();
                     handleNavClick('cover');
                   }}
-                  className="min-h-[38px] min-w-[38px] border border-[#f2efe6]/16 hover:border-[#ff3b2f] text-[#f2efe6]/60 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer transition-colors"
+                  className="spidey-control min-h-[38px] min-w-[38px] text-[#f2efe6]/65 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
                   title="Sign out"
                   aria-label="Sign out"
                 >
@@ -198,9 +198,9 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavClick('auth')}
-                className="min-h-[38px] px-3 border border-[#dc2626]/55 bg-[#dc2626]/15 hover:bg-[#dc2626] text-xs text-[#f2efe6] transition-colors cursor-pointer hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                className="spidey-control min-h-[38px] px-3 text-xs text-[#f2efe6] cursor-pointer hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
-                <LogIn className="w-3.5 h-3.5" />
+                <LogIn className="w-3.5 h-3.5 text-[#ff3b2f]" />
                 <span>Sign In</span>
               </button>
             )}
@@ -214,7 +214,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               aria-controls="spidey-full-menu"
-              className="min-h-[40px] px-3.5 bg-[#0a0a0d]/60 border border-[#dc2626]/45 hover:border-[#ff3b2f] hover:bg-[#dc2626]/20 spidey-mono text-[11px] tracking-[0.14em] uppercase text-[#f2efe6] flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="spidey-control min-h-[40px] px-3.5 spidey-mono text-[11px] tracking-[0.14em] uppercase text-[#f2efe6] flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{menuOpen ? 'Close' : 'Menu'}</span>
             </button>
@@ -228,7 +228,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Site Directory"
-        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#050507]/95 backdrop-blur-xl flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
+        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#050507]/96 flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
           menuOpen ? 'open' : ''
         }`}
         onClick={(e) => {
@@ -291,7 +291,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                       setMenuOpen(false);
                       onOpenSpideyChat();
                     }}
-                    className="spidey-glass min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                    className="spidey-control min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                   >
                     <span>Ask Spidey AI Assistant</span>
                     <ChevronRight className="w-4 h-4 opacity-50" />
@@ -303,7 +303,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                     setMenuOpen(false);
                     onOpenBotGuide();
                   }}
-                  className="spidey-glass min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                  className="spidey-control min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                 >
                   <span>Field Lore Tips</span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -314,7 +314,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                     setMenuOpen(false);
                     onOpenAbout();
                   }}
-                  className="spidey-glass min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                  className="spidey-control min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                 >
                   <span>About &amp; Creator</span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -325,7 +325,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                     setMenuOpen(false);
                     onOpenContact();
                   }}
-                  className="spidey-glass min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                  className="spidey-control min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                 >
                   <span>Daily Bugle Contact</span>
                   <ChevronRight className="w-4 h-4 opacity-50" />
@@ -336,7 +336,7 @@ export const PersistentNavBar: React.FC<PersistentNavBarProps> = ({
                     setMenuOpen(false);
                     onReplayIntro();
                   }}
-                  className="min-h-[44px] px-4 bg-[#dc2626]/15 border border-[#dc2626]/55 hover:border-[#ff3b2f] text-left text-sm text-[#ff3b2f] flex items-center justify-between cursor-pointer transition-colors"
+                  className="spidey-control min-h-[44px] px-4 text-left text-sm text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                 >
                   <span>Replay Particle Opening</span>
                   <ChevronRight className="w-4 h-4" />

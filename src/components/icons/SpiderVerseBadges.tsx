@@ -248,7 +248,7 @@ export const SpideyWithMic: React.FC<{ className?: string; text?: string }> = ({
       </svg>
 
       {text && (
-        <div className="bg-[#0a0a0d]/85 backdrop-blur-md border border-[#dc2626] px-2.5 py-0.5 -mt-5 z-10">
+        <div className="border-b border-[#dc2626]/65 px-2 py-0.5 -mt-4 z-10">
           <span className="font-comic text-xs text-[#f2efe6] uppercase tracking-wider">
             {text}
           </span>

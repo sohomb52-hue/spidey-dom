@@ -36,9 +36,9 @@ export const AboutModal: React.FC<AboutModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/75"
     >
-      <div className="relative spidey-glass bg-[#0a0a0e]/85 max-w-2xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto space-y-6">
+      <div className="relative spidey-modal max-w-2xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto space-y-6">
         <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div>
             <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
@@ -64,7 +64,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           </button>
         </div>
 
-        <blockquote className="border border-[#dc2626]/40 bg-[#050507]/60 p-4 space-y-1.5">
+        <blockquote className="border-y border-[#dc2626]/35 py-4 space-y-1.5">
           <span className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b2f] block">
             Stan Lee &amp; Steve Ditko Homage
           </span>
@@ -73,39 +73,39 @@ export const AboutModal: React.FC<AboutModalProps> = ({
           </p>
         </blockquote>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="border border-[#dc2626]/25 bg-[#050507]/50 p-4 space-y-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="border-t border-[#dc2626]/25 pt-3 space-y-1.5">
             <div className="flex items-center gap-2 text-[#ff3b2f] text-xs font-medium">
               <Award className="w-4 h-4" />
               <span>Verified Canon</span>
             </div>
-            <p className="text-xs text-[#f2efe6]/65 leading-relaxed">
+            <p className="text-xs text-[#f2efe6]/70 leading-relaxed">
               Sourced directly from Amazing Fantasy #15 through modern multiverse print continuity.
             </p>
           </div>
 
-          <div className="border border-[#dc2626]/25 bg-[#050507]/50 p-4 space-y-1.5">
+          <div className="border-t border-[#dc2626]/25 pt-3 space-y-1.5">
             <div className="flex items-center gap-2 text-[#ff3b2f] text-xs font-medium">
               <Sparkles className="w-4 h-4" />
               <span>8 Interactive Modes</span>
             </div>
-            <p className="text-xs text-[#f2efe6]/65 leading-relaxed">
+            <p className="text-xs text-[#f2efe6]/70 leading-relaxed">
               Three.js 3D rooftop games, rogue detective dossiers, quote challenges, and reflex duels.
             </p>
           </div>
 
-          <div className="border border-[#dc2626]/25 bg-[#050507]/50 p-4 space-y-1.5">
+          <div className="border-t border-[#dc2626]/25 pt-3 space-y-1.5">
             <div className="flex items-center gap-2 text-[#ff3b2f] text-xs font-medium">
               <Shield className="w-4 h-4" />
               <span>Cloud Sync</span>
             </div>
-            <p className="text-xs text-[#f2efe6]/65 leading-relaxed">
+            <p className="text-xs text-[#f2efe6]/70 leading-relaxed">
               Persistent XP, combo records, badges, and canon discoveries stored via Cloud Firestore.
             </p>
           </div>
         </div>
 
-        <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="border-t border-[#dc2626]/25 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b2f] block">
               Creator

@@ -27,7 +27,7 @@ export const ComicImpactBurst: React.FC<ComicImpactProps> = ({
       aria-live="assertive"
     >
       {isSense ? (
-        <div className="spidey-glass bg-[#0a0a0e]/90 border-[#ff3b2f] px-7 py-5 flex items-center gap-4">
+        <div className="border-y border-[#ff3b2f] px-7 py-5 flex items-center gap-4">
           <Radio className="w-6 h-6 text-[#ff3b2f]" />
           <div>
             <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
@@ -40,8 +40,8 @@ export const ComicImpactBurst: React.FC<ComicImpactProps> = ({
         </div>
       ) : (
         <div
-          className={`spidey-glass bg-[#0a0a0e]/90 px-8 py-6 text-center space-y-2 ${
-            isCorrect ? 'border-[#f2efe6]/55' : 'border-[#ff3b2f]'
+          className={`border-y px-8 py-6 text-center space-y-2 ${
+            isCorrect ? 'border-[#f2efe6]/60' : 'border-[#ff3b2f]'
           }`}
         >
           <span
@@ -119,7 +119,7 @@ export const ComicWebPullEffect: React.FC<{ active: boolean }> = ({ active }) =>
       className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center"
       aria-hidden="true"
     >
-      <div className="spidey-glass bg-[#0a0a0e]/85 border-[#ff3b2f] px-5 py-2.5 spidey-mono text-xs uppercase tracking-[0.2em] text-[#ff3b2f]">
+      <div className="border-y border-[#ff3b2f] px-5 py-2.5 spidey-mono text-xs uppercase tracking-[0.2em] text-[#ff3b2f]">
         Sector Shift
       </div>
     </div>

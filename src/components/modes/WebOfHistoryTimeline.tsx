@@ -111,7 +111,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
   return (
     <section className="space-y-8 animate-fadeIn" id="web-of-history-timeline">
       {/* 1. HEADER & ERA RAIL */}
-      <div className="spidey-glass p-6 sm:p-8 space-y-5">
+      <div className="py-4 border-b border-[#dc2626]/30 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="spidey-mono text-[10px] text-[#ff3b2f]">
@@ -122,7 +122,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
               1962 — PRESENT
             </span>
           </div>
-          <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/60 px-3 py-1">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f]">
             MILESTONE {activeIndex + 1} / {chronologicalEvents.length} · {activeEvent?.year}
           </span>
         </div>
@@ -131,7 +131,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
           <h2 className="font-comic text-4xl sm:text-5xl tracking-wide text-[#f2efe6] leading-tight">
             Web of <span className="text-[#ff3b2f]">History</span>
           </h2>
-          <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/75 mt-2 max-w-2xl leading-relaxed">
             Trace the continuous Spider-Man timeline from the 1962 origin bite through Earth-616 and alternate multiverse nodes.
           </p>
         </div>
@@ -154,7 +154,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                   className={`min-h-[38px] px-3 py-1.5 border spidey-mono text-[10px] transition-colors cursor-pointer inline-flex items-center gap-2 ${
                     isSelected
                       ? 'border-[#ff3b2f] bg-[#dc2626] text-[#f2efe6]'
-                      : 'border-[#dc2626]/30 bg-[#050507]/65 text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
+                      : 'border-[#dc2626]/35 bg-transparent text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
                   }`}
                 >
                   <span>{era.label}</span>
@@ -171,7 +171,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
             <span>YEAR SCRUBBER</span>
             <span>1962 — 2022</span>
           </div>
-          <div className="bg-[#050507]/75 border border-[#dc2626]/30 p-2 flex items-center gap-1.5 overflow-x-auto">
+          <div className="py-1.5 flex items-center gap-1.5 overflow-x-auto">
             {chronologicalEvents.map((ev) => {
               const isActive = ev.id === activeEventId;
               return (
@@ -188,7 +188,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                   className={`flex-shrink-0 px-2.5 py-1.5 border spidey-mono text-[10px] transition-colors cursor-pointer ${
                     isActive
                       ? 'border-[#ff3b2f] bg-[#dc2626] text-[#f2efe6]'
-                      : 'border-[#dc2626]/25 bg-[#0a0a0d] text-[#f2efe6]/70 hover:text-[#f2efe6] hover:border-[#ff3b2f]'
+                      : 'border-[#dc2626]/30 bg-transparent text-[#f2efe6]/75 hover:text-[#f2efe6] hover:border-[#ff3b2f]'
                   }`}
                 >
                   {ev.year}
@@ -201,24 +201,24 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
 
       {/* 2. ACTIVE SPOTLIGHT */}
       {activeEvent && (
-        <div className="spidey-glass border-[#ff3b2f]/50 p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row items-stretch gap-6">
+        <div className="py-6 border-b border-[#dc2626]/30">
+          <div className="flex flex-col lg:flex-row items-stretch gap-7">
             <div className="w-full lg:w-72 flex-shrink-0 flex flex-col justify-between">
-              <div className="border border-[#dc2626]/30 bg-[#050507] overflow-hidden relative">
+              <div className="border-b border-[#dc2626]/25 pb-3 overflow-hidden relative">
                 <img
                   src={activeEvent.coverImageUrl}
                   alt={activeEvent.title}
                   className="w-full h-56 sm:h-64 object-cover opacity-90"
                 />
-                <div className="absolute top-2.5 right-2.5 bg-[#050507]/85 border border-[#dc2626]/40 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-0.5">
+                <div className="absolute top-2.5 right-2.5 text-[#ff3b2f] spidey-mono text-[9px]">
                   {activeEvent.soundEffect}
                 </div>
-                <div className="absolute bottom-2.5 left-2.5 bg-[#050507]/85 border border-[#dc2626]/45 text-[#f2efe6] spidey-mono text-[10px] px-2.5 py-0.5">
+                <div className="absolute bottom-5 left-2.5 text-[#f2efe6] spidey-mono text-[10px]">
                   YEAR {activeEvent.year}
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#dc2626]/20 flex items-center justify-between gap-2">
+              <div className="mt-3 flex items-center justify-between gap-2">
                 <LikeButton
                   id={`timeline-active-${activeEvent.id}`}
                   initialLikes={720 + parseInt(activeEvent.eventNumber, 10) * 45}
@@ -232,7 +232,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                     disabled={activeIndex === 0}
                     onClick={handlePrevMilestone}
                     aria-label="Previous milestone"
-                    className="min-w-[38px] min-h-[38px] flex items-center justify-center border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6] disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                    className="spidey-control min-w-[38px] min-h-[38px] flex items-center justify-center text-[#f2efe6] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -241,7 +241,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                     disabled={activeIndex === chronologicalEvents.length - 1}
                     onClick={handleNextMilestone}
                     aria-label="Next milestone"
-                    className="min-w-[38px] min-h-[38px] flex items-center justify-center border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6] disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+                    className="spidey-control min-w-[38px] min-h-[38px] flex items-center justify-center text-[#f2efe6] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -278,31 +278,31 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                   {activeEvent.comicStoryline}
                 </p>
 
-                <div className="mt-4 border border-[#dc2626]/25 bg-[#050507]/60 p-4">
-                  <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block mb-1">
+                <div className="mt-4 pt-3 border-t border-[#dc2626]/20">
+                  <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block mb-1">
                     INCIDENT REPORT
                   </span>
-                  <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/80 leading-relaxed">
+                  <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/85 leading-relaxed">
                     {activeEvent.whatHappened}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4 pt-3 border-t border-[#dc2626]/20">
+                  <div>
                     <div className="flex items-center gap-1.5 spidey-mono text-[9px] text-[#ff3b2f] mb-1">
                       <Sparkles className="w-3 h-3" />
                       <span>CANON FACT</span>
                     </div>
-                    <p className="text-xs font-normal text-[#f2efe6]/75 leading-relaxed line-clamp-3">
+                    <p className="text-xs font-normal text-[#f2efe6]/80 leading-relaxed line-clamp-3">
                       {activeEvent.canonFact}
                     </p>
                   </div>
 
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-3">
+                  <div>
                     <span className="spidey-mono text-[9px] text-[#ff3b2f] block mb-1">
                       WHY IT MATTERS
                     </span>
-                    <p className="text-xs font-normal text-[#f2efe6]/75 leading-relaxed line-clamp-3">
+                    <p className="text-xs font-normal text-[#f2efe6]/80 leading-relaxed line-clamp-3">
                       {activeEvent.whyItMatters}
                     </p>
                   </div>
@@ -310,7 +310,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
               </div>
 
               <div className="pt-3 border-t border-[#dc2626]/20 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs font-normal text-[#f2efe6]/65">
+                <div className="text-xs font-normal text-[#f2efe6]/70">
                   <span className="spidey-mono text-[9px] text-[#f2efe6]/50 mr-2">CHARACTERS:</span>
                   {activeEvent.importantCharacters.slice(0, 3).join(', ')}
                 </div>
@@ -330,7 +330,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
       )}
 
       {/* 3. CHRONOLOGICAL STRAND */}
-      <div className="spidey-glass p-5 sm:p-8">
+      <div className="py-4">
         <div className="text-center max-w-xl mx-auto mb-8">
           <span className="spidey-mono text-[10px] text-[#ff3b2f]">
             CHRONOLOGICAL STRAND
@@ -338,7 +338,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
           <h3 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6] mt-1.5">
             Follow the Webbed Nodes
           </h3>
-          <p className="text-xs font-normal text-[#f2efe6]/65 mt-1">
+          <p className="text-xs font-normal text-[#f2efe6]/70 mt-1">
             Select any milestone below to anchor the dossier inspector above.
           </p>
         </div>
@@ -363,7 +363,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                     className={`px-3.5 py-1.5 border spidey-mono text-[10px] transition-colors cursor-pointer ${
                       isActive
                         ? 'border-[#ff3b2f] bg-[#dc2626] text-[#f2efe6]'
-                        : 'border-[#dc2626]/35 bg-[#050507]/70 text-[#f2efe6]/75 hover:border-[#ff3b2f]'
+                        : 'border-[#dc2626]/35 bg-transparent text-[#f2efe6]/75 hover:border-[#ff3b2f]'
                     }`}
                   >
                     #{event.eventNumber} · {event.year}
@@ -372,15 +372,15 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
 
                 <div
                   onClick={(e) => handleNodeClick(event, e)}
-                  className={`border p-4 sm:p-5 cursor-pointer transition-colors ${
+                  className={`border-t border-b py-4 sm:py-5 cursor-pointer transition-colors ${
                     isActive
-                      ? 'border-[#ff3b2f] bg-[#140507]/75'
-                      : 'border-[#dc2626]/25 bg-[#050507]/60 hover:border-[#ff3b2f]/60'
+                      ? 'border-[#ff3b2f]'
+                      : 'border-[#dc2626]/25 hover:border-[#ff3b2f]/65'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4">
-                      <div className="w-20 h-20 flex-shrink-0 bg-[#050507] border border-[#dc2626]/30 overflow-hidden">
+                      <div className="w-20 h-20 flex-shrink-0 border border-[#dc2626]/30 overflow-hidden">
                         <img
                           src={event.coverImageUrl}
                           alt={event.title}
@@ -400,7 +400,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                         <h4 className="font-comic text-xl tracking-wide text-[#f2efe6] leading-snug">
                           {event.title}
                         </h4>
-                        <p className="text-xs font-normal text-[#f2efe6]/70 line-clamp-2 mt-1">
+                        <p className="text-xs font-normal text-[#f2efe6]/75 line-clamp-2 mt-1">
                           {event.whatHappened}
                         </p>
                       </div>
@@ -412,7 +412,7 @@ export const WebOfHistoryTimeline: React.FC<WebOfHistoryTimelineProps> = ({
                         e.stopPropagation();
                         onSelectEvent(event, e);
                       }}
-                      className="min-h-[38px] px-3.5 py-1.5 border border-[#dc2626]/40 hover:border-[#ff3b2f] text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 flex-shrink-0 self-end sm:self-center transition-colors"
+                      className="spidey-control min-h-[38px] px-3.5 py-1.5 text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 flex-shrink-0 self-end sm:self-center"
                     >
                       <span>READ FILE</span>
                       <ArrowRight className="w-3.5 h-3.5" />

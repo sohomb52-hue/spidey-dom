@@ -22,7 +22,7 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
       aria-label="404 Page Not Found"
       className="max-w-4xl mx-auto my-8 px-4 py-8"
     >
-      <div className="relative spidey-glass p-6 sm:p-10 overflow-hidden">
+      <div className="relative border-t border-[#dc2626]/35 pt-8 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-8 gap-2">
           <div className="flex items-center gap-3">
             <span className="spidey-mono text-[10px] text-[#ff3b2f]">
@@ -33,16 +33,16 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
               OFF-CANON COORDINATE
             </span>
           </div>
-          <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/60 px-2.5 py-1">
+          <span className="spidey-mono text-[10px] text-[#ff3b2f]">
             STATUS: SEVERED STRAND
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-5 flex flex-col items-center justify-center text-center">
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 border border-[#dc2626]/45 bg-[#050507]/75 rounded-full flex items-center justify-center overflow-hidden">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 border border-[#dc2626]/45 bg-transparent rounded-full flex items-center justify-center overflow-hidden">
               <svg
-                className="absolute inset-0 w-full h-full text-[#dc2626]/35"
+                className="absolute inset-0 w-full h-full text-[#dc2626]/40"
                 viewBox="0 0 100 100"
                 fill="none"
                 stroke="currentColor"
@@ -83,11 +83,11 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
               </h1>
             </div>
 
-            <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-5">
+            <div className="border-y border-[#dc2626]/25 py-4">
               <p className="text-sm font-medium text-[#f2efe6]">
                 Looks like this route drifted into an unindexed sector.
               </p>
-              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/75 mt-2 leading-relaxed">
                 Your points, streak multipliers, and unlocked vault medals remain intact on Earth-616. Select a destination below to re-anchor.
               </p>
             </div>
@@ -99,9 +99,9 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
                   playSound('thwip');
                   onReturnHome();
                 }}
-                className="flex-1 min-h-[44px] border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="spidey-control flex-1 min-h-[44px] border-[#ff3b2f] bg-[#dc2626]/20 text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Home className="w-4 h-4" />
+                <Home className="w-4 h-4 text-[#ff3b2f]" />
                 <span>RETURN TO HOME</span>
               </button>
 
@@ -111,7 +111,7 @@ export const NotFoundComicPage: React.FC<NotFoundComicPageProps> = ({
                   playSound('thwip');
                   onReturnToGame('arcade');
                 }}
-                className="flex-1 min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/65 text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="spidey-control flex-1 min-h-[44px] text-[#f2efe6] py-3 px-5 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Gamepad2 className="w-4 h-4 text-[#ff3b2f]" />
                 <span>OPEN 3D ARCADE</span>

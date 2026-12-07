@@ -126,17 +126,9 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
   };
 
   return (
-    <section className="space-y-6" id="arcade-portal" aria-label="Spider-Verse 3D Arcade Cabinet">
+    <section className="space-y-8" id="arcade-portal" aria-label="Spider-Verse 3D Arcade Cabinet">
       {/* Header Hero Strip */}
-      <div className="spidey-glass p-6 sm:p-8 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none opacity-45"
-          style={{
-            background:
-              'radial-gradient(60% 80% at 88% 20%, rgba(220, 38, 38, 0.16), transparent 70%)'
-          }}
-        />
+      <div className="pt-2 pb-6 border-b border-[#dc2626]/30 relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -156,12 +148,12 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
             <h1 className="font-comic text-4xl sm:text-5xl lg:text-6xl text-[#f2efe6] tracking-wide leading-[1.04]">
               Spider-Verse Arcade Cabinet
             </h1>
-            <p className="text-sm sm:text-base font-normal text-[#f2efe6]/75 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base font-normal text-[#f2efe6]/80 mt-3 leading-relaxed">
               Four real-time Three.js 3D Manhattan environments paired with multiverse lore modules, calibrated continuously to your reaction latency and web-swing consistency.
             </p>
           </div>
 
-          <div className="border border-[#dc2626]/35 bg-[#050507]/70 p-4 sm:p-5 min-w-[230px] flex-shrink-0">
+          <div className="border-t lg:border-t-0 lg:border-l border-[#dc2626]/30 pt-4 lg:pt-0 lg:pl-6 min-w-[230px] flex-shrink-0">
             <span className="spidey-mono text-[10px] text-[#f2efe6]/55 block mb-1">
               CURRENT SCORE
             </span>
@@ -169,7 +161,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
               {score.toLocaleString()}
               <span className="text-xs text-[#ff3b2f] ml-1.5">PTS</span>
             </span>
-            <div className="mt-3 pt-3 border-t border-[#dc2626]/20 flex justify-between spidey-mono text-[10px] text-[#f2efe6]/70">
+            <div className="mt-3 pt-3 border-t border-[#dc2626]/20 flex justify-between spidey-mono text-[10px] text-[#f2efe6]/75">
               <span>
                 STREAK <strong className="text-[#ff3b2f] ml-1">{streak}</strong>
               </span>
@@ -182,10 +174,10 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
       </div>
 
       {/* AI Game Master Skill Profile Panel */}
-      <div className="spidey-glass p-5 sm:p-6">
+      <div className="pb-6 border-b border-[#dc2626]/30">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 border border-[#dc2626]/45 bg-[#140507]/75 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 flex items-center justify-center flex-shrink-0 mt-0.5">
               <Brain className="w-5 h-5 text-[#ff3b2f]" />
             </div>
             <div>
@@ -199,41 +191,41 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                   RANK {skillProfile.adaptiveRank.toUpperCase()} · LVL {skillProfile.skillLevel}/10
                 </span>
                 {skillProfile.recentTrend === 'struggling' && (
-                  <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/50 px-2 py-0.5">
-                    SPIDER-SENSE ASSIST ENGAGED
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f]">
+                    · SPIDER-SENSE ASSIST ENGAGED
                   </span>
                 )}
                 {skillProfile.recentTrend === 'dominating' && (
-                  <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#ff3b2f]/60 px-2 py-0.5">
-                    HIGH-INTENSITY CHALLENGES ACTIVE
+                  <span className="spidey-mono text-[10px] text-[#ff3b2f]">
+                    · HIGH-INTENSITY CHALLENGES ACTIVE
                   </span>
                 )}
               </div>
               <h2 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] mt-1.5">
                 Adaptive Difficulty Target: Level {skillProfile.currentDifficulty}/10 · {Math.round(skillProfile.confidence * 100)}% Confidence
               </h2>
-              <p className="text-xs font-normal text-[#f2efe6]/65 mt-1">
+              <p className="text-xs font-normal text-[#f2efe6]/75 mt-1">
                 Evaluates reaction latency ({skillProfile.averageReactionMs}ms), swing momentum combos ({skillProfile.bestCombo}x), and completion accuracy ({skillProfile.performanceScore}%).
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="grid grid-cols-3 border border-[#dc2626]/30 bg-[#050507]/70 divide-x divide-[#dc2626]/20 min-w-[250px]">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="grid grid-cols-3 border-y border-[#dc2626]/25 divide-x divide-[#dc2626]/20 min-w-[250px]">
               <div className="px-3 py-2 text-center">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">REACTION</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">REACTION</span>
                 <span className="spidey-mono text-sm text-[#ff3b2f]">{skillProfile.reactionSkill}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">{skillProfile.averageReactionMs}ms</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">{skillProfile.averageReactionMs}ms</span>
               </div>
               <div className="px-3 py-2 text-center">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">MOVEMENT</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">MOVEMENT</span>
                 <span className="spidey-mono text-sm text-[#f2efe6]">{skillProfile.movementSkill}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">SWING FIT</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">SWING FIT</span>
               </div>
               <div className="px-3 py-2 text-center">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">CONSISTENCY</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">CONSISTENCY</span>
                 <span className="spidey-mono text-sm text-[#ff3b2f]">{skillProfile.consistency}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">{skillProfile.performanceScore}%</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">{skillProfile.performanceScore}%</span>
               </div>
             </div>
 
@@ -243,7 +235,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                 playSound('click');
                 setShowTelemetryModal(true);
               }}
-              className="min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/65 hover:bg-[#dc2626]/20 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="spidey-control min-h-[44px] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] inline-flex items-center gap-2 cursor-pointer"
             >
               <Info className="w-3.5 h-3.5 text-[#ff3b2f]" />
               <span>INSPECT ENGINE</span>
@@ -253,10 +245,10 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
       </div>
 
       {/* Personalized Daily Challenge Banner */}
-      <div className="spidey-glass p-5 sm:p-6">
+      <div className="pb-6 border-b border-[#dc2626]/30">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-11 h-11 border border-[#dc2626]/45 bg-[#140507]/75 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 flex items-center justify-center flex-shrink-0 mt-0.5">
               <Calendar className="w-5 h-5 text-[#ff3b2f]" />
             </div>
             <div>
@@ -276,7 +268,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
               <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6] mt-1">
                 {personalizedDaily.title}: {personalizedDaily.objective}
               </h3>
-              <p className="text-xs font-normal text-[#f2efe6]/70 mt-1">
+              <p className="text-xs font-normal text-[#f2efe6]/75 mt-1">
                 Condition: <span className="text-[#f2efe6]">{personalizedDaily.targetMetric} ({personalizedDaily.targetValue} {personalizedDaily.targetUnit})</span> · Tip: <span className="text-[#ff3b2f]">{personalizedDaily.tacticalTip}</span>
               </p>
             </div>
@@ -298,10 +290,10 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
       </div>
 
       {/* Custom Modifier Generator */}
-      <div className="spidey-glass p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-6 border-b border-[#dc2626]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3">
-          <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/45 bg-[#050507]/65 px-2 py-1 flex-shrink-0">
-            MOD
+          <span className="spidey-mono text-[10px] text-[#ff3b2f] flex-shrink-0">
+            MOD //
           </span>
           <div>
             <span className="spidey-mono text-[10px] text-[#f2efe6]/55 block">
@@ -317,7 +309,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
           type="button"
           onClick={handleRollModifier}
           disabled={isRollingModifier}
-          className="min-h-[44px] border border-[#dc2626]/45 hover:border-[#ff3b2f] bg-[#050507]/70 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors flex-shrink-0 disabled:opacity-50"
+          className="spidey-control min-h-[44px] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] inline-flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 text-[#ff3b2f] ${isRollingModifier ? 'animate-spin' : ''}`} />
           <span>{isRollingModifier ? 'GENERATING...' : 'ROLL MODIFIER'}</span>
@@ -325,7 +317,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
       </div>
 
       {/* Arcade Games Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {arcadeGamesList.map((game: ArcadeGame) => {
           const isSwing = game.id === 'web_swing';
           const isSense = game.id === 'spider_sense_reaction';
@@ -339,25 +331,25 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
               scaleOnHover={1.015}
               className="h-full"
             >
-              <div className="h-full spidey-glass p-5 flex flex-col justify-between transition-colors duration-200">
+              <div className="h-full border-t border-[#dc2626]/35 pt-4 flex flex-col justify-between transition-colors duration-200">
                 <div>
                   <div className="flex justify-between items-center gap-2 mb-3">
                     <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                       #{game.number} · {game.category}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       {gameStars !== null && (
-                        <span className="spidey-mono text-[10px] text-[#ff3b2f] border border-[#dc2626]/40 bg-[#050507]/60 px-2 py-0.5">
+                        <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                           ★ {gameStars}/18
                         </span>
                       )}
                       <span
-                        className={`spidey-mono text-[10px] px-2 py-0.5 border ${
+                        className={`spidey-mono text-[10px] ${
                           game.difficulty === 'EXTREME'
-                            ? 'border-[#ff3b2f]/65 text-[#ff3b2f]'
+                            ? 'text-[#ff3b2f]'
                             : game.difficulty === 'HARD'
-                            ? 'border-[#dc2626]/50 text-[#f2efe6]'
-                            : 'border-[#f2efe6]/25 text-[#f2efe6]/75'
+                            ? 'text-[#f2efe6]'
+                            : 'text-[#f2efe6]/75'
                         }`}
                       >
                         {game.difficulty}
@@ -366,7 +358,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                   </div>
 
                   {/* Game Artwork Preview */}
-                  <div className="border border-[#dc2626]/30 overflow-hidden mb-4 bg-[#050507] relative h-44">
+                  <div className="border-b border-[#dc2626]/25 overflow-hidden mb-4 relative h-44">
                     <img
                       src={game.coverImage}
                       alt={game.title}
@@ -374,25 +366,26 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                       decoding="async"
                       className="w-full h-full object-cover opacity-90 hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <div className="absolute top-2.5 right-2.5 bg-[#050507]/85 border border-[#dc2626]/35 px-2 py-1 text-base">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-transparent to-transparent" />
+                    <div className="absolute top-2.5 right-2.5 text-base">
                       {game.icon}
                     </div>
 
                     {(isSwing || isSense) && (
-                      <div className="absolute bottom-2.5 left-2.5 bg-[#050507]/90 border border-[#dc2626]/45 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-1 inline-flex items-center gap-1">
+                      <div className="absolute bottom-2.5 left-2.5 text-[#ff3b2f] spidey-mono text-[9px] inline-flex items-center gap-1">
                         <Zap className="w-3 h-3" />
                         <span>AI ADAPTIVE</span>
                       </div>
                     )}
                     {isThrower && (
-                      <div className="absolute bottom-2.5 left-2.5 bg-[#050507]/90 border border-[#dc2626]/45 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-1">
+                      <div className="absolute bottom-2.5 left-2.5 text-[#ff3b2f] spidey-mono text-[9px]">
                         6 STAGES · 3D
                       </div>
                     )}
                   </div>
 
                   <div className="mb-4 pb-3 border-b border-[#dc2626]/20 flex justify-between items-center">
-                    <span className="spidey-mono text-[9px] text-[#f2efe6]/50">
+                    <span className="spidey-mono text-[9px] text-[#f2efe6]/55">
                       MODULE ENDORSEMENTS
                     </span>
                     <LikeButton
@@ -410,13 +403,13 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                     {game.tagline}
                   </p>
 
-                  <div className="flex flex-wrap gap-1.5 my-4">
+                  <div className="flex flex-wrap gap-x-2 gap-y-1 my-4">
                     {game.features.map((feat, idx) => (
                       <span
                         key={idx}
-                        className="border border-[#dc2626]/25 bg-[#050507]/60 text-[#f2efe6]/75 spidey-mono text-[9px] px-2 py-0.5"
+                        className="text-[#f2efe6]/75 spidey-mono text-[9px]"
                       >
-                        {feat}
+                        {idx > 0 ? `· ${feat}` : feat}
                       </span>
                     ))}
                   </div>
@@ -430,9 +423,9 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                       onTriggerWeb(e);
                       onLaunchGame(game.page, game.triviaSubMode);
                     }}
-                    className="w-full min-h-[44px] border border-[#ff3b2f] bg-[#dc2626]/20 hover:bg-[#dc2626] text-[#f2efe6] py-2.5 px-4 spidey-mono text-[10px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="spidey-control w-full min-h-[44px] text-[#f2efe6] hover:text-[#ff3b2f] py-2.5 px-4 spidey-mono text-[10px] flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <Play className="w-3.5 h-3.5 fill-current text-[#ff3b2f]" />
                     <span>LAUNCH MODULE #{game.number}</span>
                   </button>
                 </div>
@@ -448,17 +441,15 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="telemetry-modal-title"
-          className="fixed inset-0 bg-[#050507]/85 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#050507]/75 z-50 flex items-center justify-center p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowTelemetryModal(false);
           }}
         >
-          <div className="spidey-glass bg-[#0a0a0d]/85 max-w-2xl w-full p-6 sm:p-8 relative space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="spidey-modal max-w-2xl w-full p-6 sm:p-8 relative space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#dc2626]/25 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-[#140507] border border-[#dc2626]/45 flex items-center justify-center">
-                  <Brain className="w-4 h-4 text-[#ff3b2f]" />
-                </div>
+                <Brain className="w-5 h-5 text-[#ff3b2f]" />
                 <div>
                   <span className="spidey-mono text-[9px] text-[#ff3b2f] block">
                     ADAPTIVE TELEMETRY ENGINE
@@ -472,41 +463,41 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                 type="button"
                 onClick={() => setShowTelemetryModal(false)}
                 aria-label="Close telemetry modal"
-                className="min-w-[44px] min-h-[44px] border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer transition-colors"
+                className="spidey-control min-w-[44px] min-h-[44px] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/75 leading-relaxed">
+            <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/80 leading-relaxed">
               The AI Game Master continuously samples reaction timing and combo precision without interrupting deterministic 60 FPS WebGL rendering. All challenge parameters are schema-clamped.
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#dc2626]/30 bg-[#050507]/75 divide-y sm:divide-y-0 sm:divide-x divide-[#dc2626]/20">
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-[#dc2626]/25 divide-y sm:divide-y-0 sm:divide-x divide-[#dc2626]/20">
               <div className="text-center p-3">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">SKILL LEVEL</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">SKILL LEVEL</span>
                 <span className="spidey-mono text-2xl text-[#ff3b2f]">{skillProfile.skillLevel}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">OVERALL</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">OVERALL</span>
               </div>
               <div className="text-center p-3">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">REACTION</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">REACTION</span>
                 <span className="spidey-mono text-2xl text-[#f2efe6]">{skillProfile.reactionSkill}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">{skillProfile.averageReactionMs}ms avg</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">{skillProfile.averageReactionMs}ms avg</span>
               </div>
               <div className="text-center p-3">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">MOVEMENT</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">MOVEMENT</span>
                 <span className="spidey-mono text-2xl text-[#f2efe6]">{skillProfile.movementSkill}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">MOMENTUM</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">MOMENTUM</span>
               </div>
               <div className="text-center p-3">
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">CONSISTENCY</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/55 block">CONSISTENCY</span>
                 <span className="spidey-mono text-2xl text-[#ff3b2f]">{skillProfile.consistency}/10</span>
-                <span className="spidey-mono text-[9px] text-[#f2efe6]/45 block">{skillProfile.performanceScore}% RATE</span>
+                <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block">{skillProfile.performanceScore}% RATE</span>
               </div>
             </div>
 
-            <div className="space-y-3 text-xs font-normal text-[#f2efe6]/80">
-              <div className="border border-[#dc2626]/25 p-4 bg-[#050507]/60">
+            <div className="space-y-4 text-xs font-normal text-[#f2efe6]/80">
+              <div className="border-b border-[#dc2626]/20 pb-3">
                 <h4 className="spidey-mono text-[10px] text-[#ff3b2f] flex items-center gap-2 mb-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   ANTI-FRUSTRATION SUBSYSTEM
@@ -516,7 +507,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                 </p>
               </div>
 
-              <div className="border border-[#dc2626]/25 p-4 bg-[#050507]/60">
+              <div className="border-b border-[#dc2626]/20 pb-3">
                 <h4 className="spidey-mono text-[10px] text-[#ff3b2f] flex items-center gap-2 mb-1.5">
                   <Zap className="w-4 h-4" />
                   ANTI-BOREDOM DYNAMIC SEQUENCES
@@ -526,7 +517,7 @@ export const ArcadePage: React.FC<ArcadePageProps> = ({
                 </p>
               </div>
 
-              <div className="border border-[#dc2626]/25 p-4 bg-[#050507]/60">
+              <div className="pb-1">
                 <h4 className="spidey-mono text-[10px] text-[#f2efe6] flex items-center gap-2 mb-1.5">
                   <Activity className="w-4 h-4 text-[#ff3b2f]" />
                   HYBRID LOCAL + GEMINI CALIBRATION

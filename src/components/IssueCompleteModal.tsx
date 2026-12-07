@@ -57,9 +57,9 @@ export const IssueCompleteModal: React.FC<IssueCompleteModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/75"
     >
-      <div className="relative spidey-glass bg-[#0a0a0e]/88 max-w-xl w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 space-y-6">
+      <div className="relative spidey-modal max-w-xl w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 space-y-6">
         <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div>
             <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
@@ -83,25 +83,25 @@ export const IssueCompleteModal: React.FC<IssueCompleteModalProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-3 border border-[#dc2626]/25 divide-x divide-[#dc2626]/25 bg-[#050507]/60">
-          <div className="p-4 text-center">
-            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/50 block">
+        <div className="grid grid-cols-3 border-y border-[#dc2626]/30 divide-x divide-[#dc2626]/25">
+          <div className="py-4 px-2 text-center">
+            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/55 block">
               Spider-Sense
             </span>
             <span className="spidey-mono text-xl sm:text-2xl text-[#ff3b2f] mt-1 block">
               {sensePercent}%
             </span>
           </div>
-          <div className="p-4 text-center">
-            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/50 block">
+          <div className="py-4 px-2 text-center">
+            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/55 block">
               Facts Cleared
             </span>
             <span className="spidey-mono text-xl sm:text-2xl text-[#f2efe6] mt-1 block">
               {factsMastered}
             </span>
           </div>
-          <div className="p-4 text-center">
-            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/50 block">
+          <div className="py-4 px-2 text-center">
+            <span className="spidey-mono text-[10px] uppercase text-[#f2efe6]/55 block">
               Peak Combo
             </span>
             <span className="spidey-mono text-xl sm:text-2xl text-[#ff3b2f] mt-1 block">
@@ -114,7 +114,7 @@ export const IssueCompleteModal: React.FC<IssueCompleteModalProps> = ({
           Total Telemetry Score: <strong className="text-[#f2efe6]">{score.toLocaleString()}</strong>
         </div>
 
-        <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-4 space-y-3">
+        <div className="border-t border-[#dc2626]/25 pt-4 space-y-3">
           <div className="flex items-center justify-between spidey-mono text-[10px] uppercase tracking-wider text-[#f2efe6]/55">
             <span>Vault Badges Highlight</span>
             <span className="text-[#ff3b2f]">Synced</span>
@@ -124,7 +124,7 @@ export const IssueCompleteModal: React.FC<IssueCompleteModalProps> = ({
             {unlockedBadges.map((badge, idx) => (
               <div
                 key={badge.id || idx}
-                className="border border-[#dc2626]/25 bg-[#0a0a0d]/60 p-3 text-center"
+                className="border-t border-[#dc2626]/25 pt-3 text-center"
                 title={badge.description}
               >
                 <div className="text-xl mb-1">{badge.emoji || '🕷️'}</div>

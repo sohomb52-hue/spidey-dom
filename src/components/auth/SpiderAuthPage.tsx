@@ -198,13 +198,13 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
       {networkError && (
         <div
           role="alert"
-          className="mb-6 border border-[#ff3b2f]/60 bg-[#140507]/85 backdrop-blur-md p-4 text-[#ff3b2f] flex items-center justify-between gap-4"
+          className="mb-6 border-y border-[#ff3b2f]/60 py-3.5 text-[#ff3b2f] flex items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
             <AlertTriangle className="w-5 h-5 flex-shrink-0" />
             <div>
               <p className="spidey-mono text-[10px]">{networkError}</p>
-              <p className="text-xs font-normal text-[#f2efe6]/70 mt-0.5">
+              <p className="text-xs font-normal text-[#f2efe6]/75 mt-0.5">
                 Cloud synchronization encountered an offline disruption.
               </p>
             </div>
@@ -212,21 +212,21 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
           <button
             type="button"
             onClick={clearNetworkError}
-            className="min-h-[38px] px-3 py-1 border border-[#ff3b2f]/50 spidey-mono text-[10px] text-[#f2efe6] hover:bg-[#dc2626]/30 cursor-pointer"
+            className="spidey-control min-h-[38px] px-3 py-1 spidey-mono text-[10px] text-[#f2efe6] cursor-pointer"
           >
             DISMISS
           </button>
         </div>
       )}
 
-      <div className="spidey-glass overflow-hidden">
+      <div>
         {/* Top Header */}
-        <div className="bg-[#050507]/85 px-6 py-3.5 border-b border-[#dc2626]/25 flex items-center justify-between gap-3">
+        <div className="pb-4 border-b border-[#dc2626]/30 flex items-center justify-between gap-3">
           <div>
             <span className="spidey-mono text-[10px] text-[#ff3b2f] block">
               SPIDER-VERSE IDENTITY GATEWAY
             </span>
-            <span className="text-xs font-normal text-[#f2efe6]/60 hidden sm:block">
+            <span className="text-xs font-normal text-[#f2efe6]/65 hidden sm:block">
               Cloud Firestore persistence & biometric account sync
             </span>
           </div>
@@ -234,7 +234,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             <button
               type="button"
               onClick={onExploreAsGuest}
-              className="min-h-[38px] spidey-mono text-[10px] text-[#ff3b2f] hover:text-[#f2efe6] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+              className="spidey-control min-h-[38px] px-3.5 spidey-mono text-[10px] text-[#ff3b2f] hover:text-[#f2efe6] cursor-pointer inline-flex items-center gap-1.5"
             >
               <span>CONTINUE AS GUEST</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -242,50 +242,50 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 pt-6">
           {/* Left Visual Column */}
-          <div className="md:col-span-5 bg-[#050507]/70 text-[#f2efe6] p-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#dc2626]/25">
+          <div className="md:col-span-5 text-[#f2efe6] pb-6 md:pb-0 md:pr-6 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#dc2626]/25">
             <div>
-              <div className="border border-[#dc2626]/30 bg-[#0a0a0d]/70 p-4 mb-5">
+              <div className="border-b border-[#dc2626]/20 pb-4 mb-5">
                 <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/85 leading-relaxed">
                   “Your Spider-Sense retains every continuity verdict, combo streak, and unlocked achievement across every Earth.”
                 </p>
               </div>
 
-              <div className="border border-[#dc2626]/30 overflow-hidden my-4 relative">
+              <div className="border-b border-[#dc2626]/25 overflow-hidden my-4 relative">
                 <img
                   src={GAME_THUMB_WEB_SWING}
                   alt="Spider-Man swinging above midnight Manhattan"
                   className="w-full h-44 object-cover opacity-90"
                 />
-                <div className="absolute bottom-2 right-2 bg-[#050507]/85 border border-[#dc2626]/40 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-0.5">
+                <div className="absolute bottom-2 right-2 text-[#ff3b2f] spidey-mono text-[9px]">
                   EARTH-616 TELEMETRY
                 </div>
               </div>
 
               <div className="space-y-2.5 mt-5">
-                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/80">
+                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/85">
                   <Sparkles className="w-4 h-4 text-[#ff3b2f] flex-shrink-0" />
                   <span>Cloud persistent XP & vault records</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/80">
+                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/85">
                   <ShieldCheck className="w-4 h-4 text-[#ff3b2f] flex-shrink-0" />
                   <span>Firestore per-user session isolation</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/80">
+                <div className="flex items-center gap-2.5 text-xs font-normal text-[#f2efe6]/85">
                   <Zap className="w-4 h-4 text-[#ff3b2f] flex-shrink-0" />
                   <span>AI Game Master cross-device profile</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-[#dc2626]/20 mt-6 spidey-mono text-[9px] text-[#f2efe6]/45">
+            <div className="pt-5 border-t border-[#dc2626]/20 mt-6 spidey-mono text-[9px] text-[#f2efe6]/50">
               ISSUE #1962 · ENCRYPTED HERO SESSION
             </div>
           </div>
 
           {/* Right Interactive Form */}
-          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+          <div className="md:col-span-7 pt-6 md:pt-0 md:pl-8 flex flex-col justify-center">
             <div className="mb-6">
               <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-1.5">
                 {view === 'login' && 'HERO CHECK-IN'}
@@ -299,7 +299,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                 {view === 'forgot' && 'Reset Secret Key'}
                 {view === 'verify' && 'Verify Your Inbox'}
               </h1>
-              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/65 mt-1">
+              <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 mt-1">
                 {view === 'login' && 'Sign in to restore your synced score, streaks, and arcade telemetry.'}
                 {view === 'register' && 'Register a persistent alias synced with Cloud Firestore.'}
                 {view === 'forgot' && 'Enter your email address to dispatch a password reset link.'}
@@ -310,7 +310,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             {errorMessage && (
               <div
                 role="alert"
-                className="mb-5 border border-[#ff3b2f]/60 bg-[#dc2626]/20 p-3.5 text-[#ff3b2f] flex items-start gap-2.5"
+                className="mb-5 border-y border-[#ff3b2f]/60 py-3 text-[#ff3b2f] flex items-start gap-2.5"
               >
                 <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <div className="text-xs font-normal text-[#f2efe6]">{errorMessage}</div>
@@ -320,7 +320,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             {successNotice && (
               <div
                 role="status"
-                className="mb-5 border border-[#f2efe6]/40 bg-[#f2efe6]/10 p-3.5 text-[#f2efe6] flex items-start gap-2.5"
+                className="mb-5 border-y border-[#f2efe6]/40 py-3 text-[#f2efe6] flex items-start gap-2.5"
               >
                 <CheckCircle2 className="w-4 h-4 text-[#ff3b2f] flex-shrink-0 mt-0.5" />
                 <div className="text-xs font-normal">{successNotice}</div>
@@ -330,7 +330,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             {view === 'login' && (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label htmlFor="auth-login-email" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                  <label htmlFor="auth-login-email" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                     EMAIL ADDRESS
                   </label>
                   <div className="relative">
@@ -342,14 +342,14 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="peter.parker@dailybugle.com"
-                      className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                      className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label htmlFor="auth-login-password" className="block spidey-mono text-[10px] text-[#f2efe6]/70">
+                    <label htmlFor="auth-login-password" className="block spidey-mono text-[10px] text-[#f2efe6]/75">
                       PASSWORD
                     </label>
                     <button
@@ -369,7 +369,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                      className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                     />
                   </div>
                 </div>
@@ -399,7 +399,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                   <button
                     type="button"
                     onClick={() => switchView('register')}
-                    className="min-h-[38px] px-4 py-1.5 border border-[#dc2626]/50 hover:border-[#ff3b2f] text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer transition-colors"
+                    className="spidey-control min-h-[38px] px-4 py-1.5 text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer"
                   >
                     CREATE ACCOUNT
                   </button>
@@ -410,7 +410,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             {view === 'register' && (
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
-                  <label htmlFor="auth-reg-name" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                  <label htmlFor="auth-reg-name" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                     HERO ALIAS
                   </label>
                   <div className="relative">
@@ -422,13 +422,13 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder="Ghost-Spider, Miles, Spider-Punk..."
-                      className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                      className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="auth-reg-email" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                  <label htmlFor="auth-reg-email" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                     EMAIL ADDRESS
                   </label>
                   <div className="relative">
@@ -440,14 +440,14 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="gwen.stacy@earth65.net"
-                      className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                      className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="auth-reg-pass" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                    <label htmlFor="auth-reg-pass" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                       PASSWORD
                     </label>
                     <div className="relative">
@@ -459,13 +459,13 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Min 6 characters"
-                        className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                        className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="auth-reg-confirm" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                    <label htmlFor="auth-reg-confirm" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                       CONFIRM PASSWORD
                     </label>
                     <div className="relative">
@@ -477,7 +477,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Re-enter password"
-                        className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                        className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                       />
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
             {view === 'forgot' && (
               <form onSubmit={handleForgotPassword} className="space-y-4">
                 <div>
-                  <label htmlFor="auth-forgot-email" className="block spidey-mono text-[10px] text-[#f2efe6]/70 mb-1.5">
+                  <label htmlFor="auth-forgot-email" className="block spidey-mono text-[10px] text-[#f2efe6]/75 mb-1.5">
                     REGISTERED EMAIL ADDRESS
                   </label>
                   <div className="relative">
@@ -531,7 +531,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="your.alias@domain.com"
-                      className="w-full min-h-[44px] bg-[#050507]/75 border border-[#dc2626]/35 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/30 focus:outline-none focus:border-[#ff3b2f]"
+                      className="w-full min-h-[44px] bg-transparent border border-[#dc2626]/40 pl-10 pr-3.5 py-2.5 text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
                     />
                   </div>
                 </div>
@@ -554,7 +554,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                 <button
                   type="button"
                   onClick={() => switchView('login')}
-                  className="w-full min-h-[42px] py-2 border border-[#dc2626]/30 hover:border-[#ff3b2f] text-[#f2efe6]/80 spidey-mono text-[10px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="spidey-control w-full min-h-[42px] py-2 text-[#f2efe6]/80 spidey-mono text-[10px] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>BACK TO SIGN IN</span>
@@ -564,12 +564,12 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
 
             {view === 'verify' && (
               <div className="space-y-4">
-                <div className="border border-[#dc2626]/30 bg-[#050507]/65 p-4">
+                <div className="border-y border-[#dc2626]/25 py-3.5">
                   <div className="flex items-center gap-2 text-[#ff3b2f] mb-2 spidey-mono text-[10px]">
                     <Mail className="w-4 h-4 flex-shrink-0" />
                     <span>VERIFICATION DISPATCHED</span>
                   </div>
-                  <p className="text-xs font-normal text-[#f2efe6]/75 leading-relaxed">
+                  <p className="text-xs font-normal text-[#f2efe6]/80 leading-relaxed">
                     Open the confirmation link sent to your inbox to activate full cloud persistence across devices.
                   </p>
                 </div>
@@ -595,7 +595,7 @@ export const SpiderAuthPage: React.FC<SpiderAuthPageProps> = ({
                     type="button"
                     disabled={submitting}
                     onClick={handleResendVerification}
-                    className="min-h-[44px] py-2.5 border border-[#dc2626]/50 hover:border-[#ff3b2f] text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                    className="spidey-control min-h-[44px] py-2.5 text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>RESEND LINK</span>

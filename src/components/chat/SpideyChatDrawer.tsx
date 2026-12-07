@@ -365,7 +365,7 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
             if (isOpen) onClose();
             else onOpen();
           }}
-          className={`spidey-glass min-h-[38px] px-3.5 text-xs flex items-center gap-2 cursor-pointer ${
+          className={`spidey-control min-h-[38px] px-3.5 text-xs flex items-center gap-2 cursor-pointer ${
             tingleBurst ? 'border-[#ff3b2f] text-[#ff3b2f]' : 'text-[#f2efe6]'
           }`}
           title="Chat with Spidey — AI Companion"
@@ -385,10 +385,10 @@ export const SpideyChatDrawer: React.FC<SpideyChatDrawerProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-5 bg-[#050507]/78 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end sm:p-5 bg-[#050507]/70"
         >
           <div
-            className={`w-full spidey-glass bg-[#08080c]/90 flex flex-col transition-all duration-200 relative overflow-hidden ${
+            className={`w-full spidey-modal flex flex-col transition-all duration-200 relative overflow-hidden ${
               isMaximized
                 ? 'sm:max-w-4xl h-[94dvh] max-h-[94dvh]'
                 : 'sm:max-w-md md:max-w-lg h-[90dvh] sm:h-[640px] max-h-[90dvh]'

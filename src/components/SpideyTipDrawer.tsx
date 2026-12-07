@@ -40,7 +40,7 @@ export const SpideyTipDrawer: React.FC<SpideyTipDrawerProps> = ({
             playSound('click');
             onOpen();
           }}
-          className="spidey-glass min-h-[38px] px-3.5 text-xs text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
+          className="spidey-control min-h-[38px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
           title="Open Spidey's Multiverse Lore Tips"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#ff3b2f]" />
@@ -55,9 +55,9 @@ export const SpideyTipDrawer: React.FC<SpideyTipDrawerProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/75"
         >
-          <div className="relative spidey-glass bg-[#0a0a0e]/88 max-w-md w-full p-6 space-y-5">
+          <div className="relative spidey-modal max-w-md w-full p-6 space-y-5">
             <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-3">
               <div className="flex items-center gap-3">
                 <SpiderBotGuide className="w-11 h-11 shrink-0" />
@@ -83,7 +83,7 @@ export const SpideyTipDrawer: React.FC<SpideyTipDrawerProps> = ({
               </button>
             </div>
 
-            <blockquote className="border border-[#dc2626]/35 bg-[#050507]/60 p-4 text-sm sm:text-base text-[#f2efe6]/90 leading-relaxed">
+            <blockquote className="border-y border-[#dc2626]/30 py-4 text-sm sm:text-base text-[#f2efe6]/90 leading-relaxed">
               &ldquo;{spideyQuotes[quoteIndex]}&rdquo;
             </blockquote>
 

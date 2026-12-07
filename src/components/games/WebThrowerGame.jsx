@@ -868,8 +868,8 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
   return (
     <section className="space-y-5" id="web-thrower-arcade-game">
       {/* Header Banner */}
-      <div className="spidey-glass text-[#f2efe6] p-5 sm:p-7 relative overflow-hidden">
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+      <div className="text-[#f2efe6] pt-2 pb-5 border-b border-[#dc2626]/30">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
               <span className="spidey-mono text-[10px] text-[#ff3b2f]">
@@ -891,7 +891,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
           <button
             type="button"
             onClick={onBackToArcade}
-            className="min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/70 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] flex items-center gap-2 cursor-pointer transition-colors"
+            className="min-h-[44px] spidey-control text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] flex items-center gap-2 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#ff3b2f]" />
             <span>EXIT TO ARCADE</span>
@@ -901,7 +901,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
 
       {/* Stage Selector */}
       {inLevelSelect && (
-        <div className="spidey-glass p-5 sm:p-7 space-y-6">
+        <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dc2626]/25 pb-4">
             <div>
               <h2 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6]">
@@ -912,7 +912,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 border border-[#dc2626]/35 bg-[#050507]/75 p-1">
+            <div className="flex flex-wrap items-center gap-1 border border-[#dc2626]/35 p-1">
               {['EASY', 'NORMAL', 'HARD', 'SPIDER_SENSE'].map((d) => (
                 <button
                   key={d}
@@ -933,7 +933,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {WEB_THROWER_LEVELS.map((lvl) => {
               const prog = levelProgress[lvl.id] || {
                 unlocked: lvl.unlockedByDefault || false,
@@ -945,10 +945,10 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
               return (
                 <div
                   key={lvl.id}
-                  className={`border p-5 flex flex-col justify-between transition-colors ${
+                  className={`border-t pt-4 pb-2 flex flex-col justify-between transition-colors ${
                     isLocked
-                      ? 'border-[#f2efe6]/12 bg-[#050507]/45 opacity-55'
-                      : 'border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#050507]/65'
+                      ? 'border-[#f2efe6]/15 opacity-55'
+                      : 'border-[#dc2626]/35 hover:border-[#ff3b2f]'
                   }`}
                 >
                   <div>
@@ -997,7 +997,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                     onClick={() => startLevel(lvl.id)}
                     className={`mt-5 w-full min-h-[44px] py-2.5 px-3 spidey-mono text-[10px] flex items-center justify-center gap-2 transition-colors ${
                       isLocked
-                        ? 'border border-[#f2efe6]/14 text-[#f2efe6]/40 cursor-not-allowed'
+                        ? 'border border-[#f2efe6]/15 text-[#f2efe6]/40 cursor-not-allowed'
                         : 'border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] cursor-pointer'
                     }`}
                   >
@@ -1013,9 +1013,9 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
 
       {/* Playable 3D Viewport */}
       {!inLevelSelect && (
-        <div className="border border-[#dc2626]/35 bg-[#050507] p-3 sm:p-4 space-y-3">
+        <div className="space-y-3">
           {/* Top Telemetry HUD */}
-          <div className="bg-[#0a0a0d] text-[#f2efe6] p-3 border border-[#dc2626]/25 flex flex-wrap items-center justify-between gap-2 spidey-mono text-[10px]">
+          <div className="text-[#f2efe6] py-2.5 border-y border-[#dc2626]/30 flex flex-wrap items-center justify-between gap-2 spidey-mono text-[10px]">
             <div className="flex items-center gap-3">
               <span className="text-[#ff3b2f]">
                 S{currentLevelConfig.id}: {currentLevelConfig.name}
@@ -1030,7 +1030,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
               <span>
                 WEB <strong className="text-[#f2efe6]">{ammo}/{maxAmmo}</strong>
               </span>
-              <span className={`px-2 py-0.5 border ${combo > 1 ? 'border-[#ff3b2f] text-[#ff3b2f]' : 'border-[#f2efe6]/20 text-[#f2efe6]/75'}`}>
+              <span className={`border-b pb-0.5 ${combo > 1 ? 'border-[#ff3b2f] text-[#ff3b2f]' : 'border-[#f2efe6]/20 text-[#f2efe6]/75'}`}>
                 {combo}x
               </span>
               <span className="text-[#f2efe6]/80 hidden sm:inline">
@@ -1045,7 +1045,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPaused((prev) => !prev);
                   playSound('click');
                 }}
-                className="min-h-[36px] border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6] px-3 py-1 spidey-mono text-[10px] cursor-pointer transition-colors"
+                className="min-h-[36px] spidey-control text-[#f2efe6] px-3 py-1 spidey-mono text-[10px] cursor-pointer"
               >
                 {isPaused ? 'RESUME' : 'PAUSE'}
               </button>
@@ -1055,7 +1055,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                   setIsPlaying(false);
                   setInLevelSelect(true);
                 }}
-                className="min-h-[36px] border border-[#ff3b2f]/60 hover:border-[#ff3b2f] text-[#ff3b2f] px-3 py-1 spidey-mono text-[10px] cursor-pointer transition-colors"
+                className="min-h-[36px] spidey-control text-[#ff3b2f] px-3 py-1 spidey-mono text-[10px] cursor-pointer"
               >
                 STAGES
               </button>
@@ -1096,14 +1096,14 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             </div>
 
             {lockedTargetName && (
-              <div className="absolute top-3 left-3 bg-[#050507]/85 border border-[#ff3b2f]/70 px-2.5 py-1 spidey-mono text-[10px] text-[#ff3b2f] pointer-events-none">
+              <div className="absolute top-3 left-3 spidey-mono text-[10px] text-[#ff3b2f] pointer-events-none">
                 LOCK: {lockedTargetName}
               </div>
             )}
 
             {hitBanner && (
               <div
-                className="absolute top-3 right-3 bg-[#050507]/90 border border-[#dc2626]/50 px-3 py-1 spidey-mono text-[10px] pointer-events-none"
+                className="absolute top-3 right-3 spidey-mono text-[10px] pointer-events-none"
                 style={{ color: hitBanner.color }}
               >
                 {hitBanner.text}
@@ -1111,7 +1111,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {countdown !== null && (
-              <div className="absolute inset-0 bg-[#050507]/80 flex items-center justify-center pointer-events-none z-30">
+              <div className="absolute inset-0 bg-[#050507]/75 flex items-center justify-center pointer-events-none z-30">
                 <div className="text-center">
                   <div className="font-comic text-7xl sm:text-9xl text-[#ff3b2f] tabular-nums">{countdown}</div>
                   <div className="spidey-mono text-xs sm:text-sm tracking-[0.2em] text-[#f2efe6] mt-2">
@@ -1122,8 +1122,8 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {isPaused && (
-              <div className="absolute inset-0 bg-[#050507]/85 flex items-center justify-center z-30 p-4">
-                <div className="bg-[#0a0a0d]/95 border border-[#dc2626]/45 p-6 text-center max-w-sm w-full space-y-4">
+              <div className="absolute inset-0 bg-[#050507]/80 flex items-center justify-center z-30 p-4">
+                <div className="spidey-modal p-6 text-center max-w-sm w-full space-y-4">
                   <h3 className="font-comic text-3xl tracking-wide text-[#f2efe6]">
                     Paused
                   </h3>
@@ -1141,7 +1141,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="min-h-[42px] border border-[#f2efe6]/25 hover:border-[#ff3b2f] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer transition-colors"
+                      className="min-h-[42px] spidey-control text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
                     >
                       RESTART
                     </button>
@@ -1151,8 +1151,8 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {levelVictory && (
-              <div className="absolute inset-0 bg-[#050507]/88 flex items-center justify-center z-40 p-4">
-                <div className="bg-[#0a0a0d]/95 border border-[#ff3b2f]/55 p-6 max-w-md w-full text-center space-y-4">
+              <div className="absolute inset-0 bg-[#050507]/80 flex items-center justify-center z-40 p-4">
+                <div className="spidey-modal p-6 max-w-md w-full text-center space-y-4">
                   <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                     ROOFTOP SECTOR SECURED
                   </span>
@@ -1169,7 +1169,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                       />
                     ))}
                   </div>
-                  <div className="bg-[#050507] border border-[#dc2626]/30 p-3.5 text-left spidey-mono text-[11px] text-[#f2efe6]/85 space-y-1.5">
+                  <div className="border-y border-[#dc2626]/30 py-3 text-left spidey-mono text-[11px] text-[#f2efe6]/85 space-y-1.5">
                     <div className="flex justify-between">
                       <span>SCORE</span>
                       <span className="text-[#ff3b2f]">{score.toLocaleString()} PTS</span>
@@ -1189,7 +1189,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => startLevel(selectedLevelId)}
-                      className="min-h-[42px] border border-[#f2efe6]/25 hover:border-[#ff3b2f] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
+                      className="min-h-[42px] spidey-control text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
                     >
                       RETRY
                     </button>
@@ -1217,8 +1217,8 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
             )}
 
             {gameOver && (
-              <div className="absolute inset-0 bg-[#050507]/90 flex items-center justify-center z-40 p-4">
-                <div className="bg-[#0a0a0d]/95 border border-[#ff3b2f]/60 p-6 text-center max-w-sm w-full space-y-4">
+              <div className="absolute inset-0 bg-[#050507]/82 flex items-center justify-center z-40 p-4">
+                <div className="spidey-modal p-6 text-center max-w-sm w-full space-y-4">
                   <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                     TIME EXPIRED
                   </span>
@@ -1240,7 +1240,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                     <button
                       type="button"
                       onClick={() => setInLevelSelect(true)}
-                      className="min-h-[42px] border border-[#f2efe6]/25 hover:border-[#ff3b2f] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
+                      className="min-h-[42px] spidey-control text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer"
                     >
                       STAGES
                     </button>
@@ -1251,14 +1251,14 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
           </div>
 
           {/* Mobile & Desktop Tactile Action Dock */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#0a0a0d] border border-[#dc2626]/25 p-3 spidey-mono text-[10px] text-[#f2efe6]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-[#dc2626]/30 pt-3 spidey-mono text-[10px] text-[#f2efe6]">
             <div className="flex items-center gap-3">
               <div className="flex-1">
                 <div className="flex justify-between text-[9px] text-[#f2efe6]/60 mb-1">
                   <span>SPIDER-SENSE</span>
                   <span>{spiderSenseEnergy}%</span>
                 </div>
-                <div className="w-full bg-[#050507] h-2 overflow-hidden border border-[#dc2626]/25">
+                <div className="w-full bg-[#f2efe6]/10 h-1.5 overflow-hidden">
                   <div
                     className="h-full bg-[#ff3b2f] transition-all"
                     style={{ width: `${spiderSenseEnergy}%` }}
@@ -1269,7 +1269,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                 type="button"
                 onClick={triggerSpiderSenseSlowMo}
                 disabled={spiderSenseEnergy < 40 || isSlowMoActive}
-                className="min-h-[44px] border border-[#dc2626]/60 hover:border-[#ff3b2f] disabled:opacity-40 text-[#ff3b2f] px-3 py-2 flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] spidey-control disabled:opacity-40 text-[#ff3b2f] px-3 py-2 flex items-center gap-1.5 cursor-pointer"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>SLOW-MO [E]</span>
@@ -1284,7 +1284,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                     {ammo}/{maxAmmo}
                   </span>
                 </div>
-                <div className="w-full bg-[#050507] h-2 overflow-hidden border border-[#dc2626]/25">
+                <div className="w-full bg-[#f2efe6]/10 h-1.5 overflow-hidden">
                   <div
                     className="h-full bg-[#f2efe6] transition-all"
                     style={{ width: `${(ammo / maxAmmo) * 100}%` }}
@@ -1295,7 +1295,7 @@ export const WebThrowerGame = ({ onBackToArcade, onAddScore }) => {
                 type="button"
                 onClick={reloadWeb}
                 disabled={ammo === maxAmmo}
-                className="min-h-[44px] border border-[#f2efe6]/35 hover:border-[#ff3b2f] disabled:opacity-40 text-[#f2efe6] px-3 py-2 flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] spidey-control disabled:opacity-40 text-[#f2efe6] px-3 py-2 flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>RELOAD [R]</span>

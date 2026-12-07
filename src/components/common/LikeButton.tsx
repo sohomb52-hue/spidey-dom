@@ -66,8 +66,8 @@ export const LikeButton: React.FC<LikeButtonProps> = ({
           compact ? 'px-3 py-1.5 text-xs min-h-[34px]' : 'px-3.5 py-2 text-xs min-h-[40px]'
         } ${
           liked
-            ? 'border-[#ff3b2f] bg-[#dc2626]/22 text-[#ff3b2f]'
-            : 'border-[#dc2626]/30 bg-[#050507]/55 text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
+            ? 'border-[#ff3b2f] bg-[#dc2626]/20 text-[#ff3b2f]'
+            : 'border-[#dc2626]/35 bg-transparent text-[#f2efe6]/80 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
         }`}
       >
         <Heart

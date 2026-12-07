@@ -36,11 +36,11 @@ export const ComicHUD: React.FC<ComicHUDProps> = ({
   return (
     <section
       aria-label="Mission Telemetry HUD"
-      className="bg-[#08080b]/60 backdrop-blur-md border-b border-[#dc2626]/25 py-2 px-4 sm:px-8 relative z-30"
+      className="bg-transparent border-b border-[#dc2626]/25 py-2 px-4 sm:px-8 relative z-30"
     >
       {latestPoints && latestPoints > 0 && (
-        <div className="absolute left-6 sm:left-12 -bottom-9 z-40 pointer-events-none">
-          <div className="spidey-glass px-2.5 py-1 spidey-mono text-xs font-bold text-[#ff3b2f]">
+        <div className="absolute left-6 sm:left-12 -bottom-7 z-40 pointer-events-none">
+          <div className="spidey-mono text-xs font-bold text-[#ff3b2f]">
             +{latestPoints} pts
           </div>
         </div>

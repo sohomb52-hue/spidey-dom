@@ -45,9 +45,9 @@ export const RealStoryModal: React.FC<RealStoryModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/75"
     >
-      <div className="relative spidey-glass bg-[#0a0a0e]/88 max-w-xl w-full p-6 sm:p-8 space-y-5">
+      <div className="relative spidey-modal max-w-xl w-full p-6 sm:p-8 space-y-5">
         <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <span
@@ -76,7 +76,7 @@ export const RealStoryModal: React.FC<RealStoryModalProps> = ({
           </button>
         </div>
 
-        <div className="border border-[#dc2626]/35 bg-[#050507]/60 p-4 space-y-1">
+        <div className="border-b border-[#dc2626]/30 pb-4 space-y-1">
           <span className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b2f] block">
             Canon Verification
           </span>

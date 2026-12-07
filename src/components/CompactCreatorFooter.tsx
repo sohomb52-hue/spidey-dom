@@ -12,7 +12,7 @@ export const CompactCreatorFooter: React.FC = () => {
   return (
     <footer
       aria-label="Creator and Project Credits"
-      className="w-full bg-[#050507]/72 backdrop-blur-md text-[#f2efe6] border-t border-[#dc2626]/30 py-10 sm:py-12 px-4 sm:px-8 select-none"
+      className="w-full bg-transparent text-[#f2efe6] border-t border-[#dc2626]/30 py-10 sm:py-12 px-4 sm:px-8 select-none"
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
         {/* Left: Brand & Creator Identity */}
@@ -29,12 +29,12 @@ export const CompactCreatorFooter: React.FC = () => {
               SOHOM BANERJEE
             </span>
           </div>
-          <p className="text-xs text-[#f2efe6]/60 max-w-md leading-relaxed">
+          <p className="text-xs text-[#f2efe6]/65 max-w-md leading-relaxed">
             Built with curiosity and powered by the Spider-Sense. Real-time WebGL telemetry synced with Cloud Firestore.
           </p>
         </div>
 
-        {/* Right: Translucent Crimson Hairline Links */}
+        {/* Right: Minimal Crimson Hairline Links */}
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="https://github.com/sohomb52-hue"
@@ -42,9 +42,9 @@ export const CompactCreatorFooter: React.FC = () => {
             rel="noopener noreferrer"
             onClick={() => playSound('thwip')}
             aria-label="Visit Sohom Banerjee's GitHub profile (opens in a new tab)"
-            className="spidey-glass min-h-[44px] px-4 py-2.5 text-xs text-[#f2efe6] hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
+            className="spidey-control min-h-[44px] px-4 py-2.5 text-xs text-[#f2efe6] hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
           >
-            <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#f2efe6]/50">GitHub</span>
+            <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#f2efe6]/55">GitHub</span>
             <span>sohomb52-hue</span>
             <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
           </a>
@@ -55,9 +55,9 @@ export const CompactCreatorFooter: React.FC = () => {
             rel="noopener noreferrer"
             onClick={() => playSound('thwip')}
             aria-label="Follow Sohom Banerjee on Instagram @spideyinthehouse_x (opens in a new tab)"
-            className="spidey-glass min-h-[44px] px-4 py-2.5 text-xs text-[#f2efe6] hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
+            className="spidey-control min-h-[44px] px-4 py-2.5 text-xs text-[#f2efe6] hover:text-[#ff3b2f] flex items-center gap-2 cursor-pointer"
           >
-            <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#f2efe6]/50">Instagram</span>
+            <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#f2efe6]/55">Instagram</span>
             <span>@spideyinthehouse_x</span>
             <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
           </a>

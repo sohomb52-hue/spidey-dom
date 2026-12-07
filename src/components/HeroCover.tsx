@@ -391,7 +391,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
          ========================================================================= */}
       <header
         aria-label="Spider-Verse Top Navigation"
-        className="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-gradient-to-b from-[#050507]/90 via-[#050507]/65 to-transparent backdrop-blur-sm border-b border-[#dc2626]/20 pointer-events-auto"
+        className="fixed top-0 left-0 right-0 z-40 h-16 px-4 sm:px-8 flex items-center justify-between gap-8 bg-transparent border-b border-[#dc2626]/25 pointer-events-auto"
       >
         {/* Zone 1: Classic Seal + Dual-Tone Bangers Brand Wordmark */}
         <a
@@ -410,7 +410,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
         </a>
 
         {/* Zone 2: Clean Single-Line Nav Links */}
-        <nav aria-label="Landing quick links" className="hidden lg:flex items-center gap-6 text-[13px] text-[#f2efe6]/75">
+        <nav aria-label="Landing quick links" className="hidden lg:flex items-center gap-6 text-[13px] text-[#f2efe6]/80">
           <button
             type="button"
             onClick={() => goPage('arcade')}
@@ -450,7 +450,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 playSound('click');
                 onOpenAuth();
               }}
-              className="hidden sm:inline-flex min-h-[38px] items-center px-3.5 bg-[#0a0a0d]/55 border border-[#f2efe6]/18 hover:border-[#ff3b2f] text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] transition-colors cursor-pointer whitespace-nowrap"
+              className="spidey-control hidden sm:inline-flex min-h-[38px] items-center px-3.5 text-xs text-[#f2efe6]/90 hover:text-[#ff3b2f] cursor-pointer whitespace-nowrap"
             >
               {isAuthenticated ? 'Hero Dossier' : 'Sign In'}
             </button>
@@ -458,10 +458,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
           <button
             type="button"
             onClick={(e) => onStartAdventure(e)}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-4 border border-[#dc2626] bg-[#dc2626]/20 hover:bg-[#dc2626] text-[#f2efe6] text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+            className="spidey-control hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-4 border-[#ff3b2f] text-[#f2efe6] text-xs font-medium tracking-wide cursor-pointer whitespace-nowrap"
           >
             <span>Enter Arcade</span>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#ff3b2f]" />
           </button>
 
           <button
@@ -472,7 +472,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
             }}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="min-h-[40px] px-3.5 border border-[#dc2626]/45 hover:border-[#ff3b2f] bg-[#0a0a0d]/65 spidey-mono text-[11px] tracking-[0.14em] uppercase text-[#f2efe6] hover:text-[#ff3b2f] transition-colors cursor-pointer whitespace-nowrap"
+            className="spidey-control min-h-[40px] px-3.5 spidey-mono text-[11px] tracking-[0.14em] uppercase text-[#f2efe6] hover:text-[#ff3b2f] cursor-pointer whitespace-nowrap"
           >
             {menuOpen ? 'Close' : 'Menu'}
           </button>
@@ -484,7 +484,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Multiverse Navigation Overlay"
-        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#050507]/96 backdrop-blur-xl flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
+        className={`haplo-menu-overlay fixed inset-0 z-50 bg-[#050507]/96 flex flex-col justify-between p-6 sm:p-12 overflow-y-auto ${
           menuOpen ? 'open' : ''
         }`}
         onClick={(e) => {
@@ -537,7 +537,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               <span className="spidey-mono text-[11px] uppercase tracking-[0.16em] text-[#ff3b2f] block">
                 Live Dossier &amp; Controls
               </span>
-              <div className="spidey-glass grid grid-cols-3 gap-3 p-4 spidey-mono">
+              <div className="border-y border-[#dc2626]/30 grid grid-cols-3 gap-3 py-4 spidey-mono">
                 <div>
                   <div className="text-[10px] text-[#f2efe6]/50">Score</div>
                   <div className="text-base text-[#f2efe6] mt-0.5">{score.toLocaleString()}</div>
@@ -560,7 +560,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       setMenuOpen(false);
                       onOpenSpideyChat();
                     }}
-                    className="spidey-glass w-full min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                    className="spidey-control w-full min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                   >
                     <span>Ask Spidey AI Assistant</span>
                     <ChevronRight className="w-4 h-4 opacity-55" />
@@ -573,7 +573,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       setMenuOpen(false);
                       onOpenScorecard();
                     }}
-                    className="spidey-glass w-full min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
+                    className="spidey-control w-full min-h-[44px] px-4 text-left text-sm text-[#f2efe6] hover:text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                   >
                     <span>Open Session Scorecard</span>
                     <ChevronRight className="w-4 h-4 opacity-55" />
@@ -586,7 +586,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       setMenuOpen(false);
                       onOpenIntro();
                     }}
-                    className="w-full min-h-[44px] px-4 bg-[#dc2626]/15 border border-[#dc2626]/55 hover:border-[#ff3b2f] text-left text-sm text-[#ff3b2f] flex items-center justify-between cursor-pointer transition-colors"
+                    className="spidey-control w-full min-h-[44px] px-4 text-left text-sm text-[#ff3b2f] flex items-center justify-between cursor-pointer"
                   >
                     <span>Replay Particle Opening</span>
                     <ChevronRight className="w-4 h-4" />
@@ -636,7 +636,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
       </aside>
 
       {/* =========================================================================
-          4 SCROLL-CHOREOGRAPHED FROSTED TRANSPARENT TEXT BOXES OVER 3D EMBLEM WIREFRAME
+          4 SCROLL-CHOREOGRAPHED UNBOXED TYPOGRAPHY BEATS OVER 3D EMBLEM WIREFRAME
          ========================================================================= */}
       <div className="relative z-10">
         {HERO_BEATS.map((beat, idx) => {
@@ -655,7 +655,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               }`}
             >
               <div
-                className={`spidey-glass p-6 sm:p-9 max-w-xl ${
+                className={`border-t border-[#dc2626]/40 pt-6 max-w-xl ${
                   isRight ? 'md:ml-auto md:text-right' : 'mr-auto text-left'
                 }`}
               >
@@ -671,7 +671,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                   ))}
                 </h1>
 
-                <p className="mt-5 text-sm sm:text-base text-[#f2efe6]/75 leading-relaxed font-normal max-w-md inline-block">
+                <p className="mt-5 text-sm sm:text-base text-[#f2efe6]/85 leading-relaxed font-normal max-w-md inline-block">
                   {beat.sub}
                 </p>
 
@@ -681,10 +681,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                     <button
                       type="button"
                       onClick={(e) => onStartAdventure(e)}
-                      className="min-h-[46px] px-6 py-3 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-[#f2efe6] text-sm font-semibold tracking-wide flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="spidey-control min-h-[46px] px-6 py-3 border-[#ff3b2f] bg-[#dc2626]/20 text-[#f2efe6] text-sm font-semibold tracking-wide flex items-center gap-2.5 cursor-pointer"
                     >
                       <span>Enter Full Arcade</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-[#ff3b2f]" />
                     </button>
 
                     {onOpenIntro && (
@@ -694,7 +694,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                           playSound('click');
                           onOpenIntro();
                         }}
-                        className="group min-h-[46px] inline-flex items-center gap-3 text-sm text-[#f2efe6]/85 hover:text-[#ff3b2f] transition-colors cursor-pointer"
+                        className="group min-h-[46px] inline-flex items-center gap-3 text-sm text-[#f2efe6]/90 hover:text-[#ff3b2f] transition-colors cursor-pointer"
                       >
                         <span className="w-11 h-11 rounded-full border border-[#dc2626]/55 group-hover:border-[#ff3b2f] flex items-center justify-center transition-colors">
                           <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
@@ -705,7 +705,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
 
                     <a
                       href="#gauntlet-builder"
-                      className="min-h-[46px] inline-flex items-center gap-1.5 px-3 text-xs text-[#f2efe6]/65 hover:text-[#ff3b2f] transition-colors"
+                      className="min-h-[46px] inline-flex items-center gap-1.5 px-3 text-xs text-[#f2efe6]/75 hover:text-[#ff3b2f] transition-colors"
                     >
                       <span>Configure Gauntlet</span>
                       <ArrowDown className="w-3.5 h-3.5" />
@@ -723,15 +723,15 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                     <button
                       type="button"
                       onClick={() => goPage('web_swing')}
-                      className="min-h-[44px] px-5 py-2.5 border border-[#ff3b2f] bg-[#dc2626]/25 hover:bg-[#dc2626] text-xs tracking-wide text-[#f2efe6] flex items-center gap-2 transition-colors cursor-pointer"
+                      className="spidey-control min-h-[44px] px-5 py-2.5 border-[#ff3b2f] text-xs tracking-wide text-[#f2efe6] flex items-center gap-2 cursor-pointer"
                     >
                       <span>Launch Web Swing 3D</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#ff3b2f]" />
                     </button>
                     <button
                       type="button"
                       onClick={() => goPage('canon')}
-                      className="min-h-[44px] px-5 py-2.5 border border-[#f2efe6]/18 bg-[#0a0a0d]/55 hover:border-[#ff3b2f] text-xs tracking-wide text-[#f2efe6]/85 hover:text-[#ff3b2f] transition-colors cursor-pointer"
+                      className="spidey-control min-h-[44px] px-5 py-2.5 text-xs tracking-wide text-[#f2efe6]/90 hover:text-[#ff3b2f] cursor-pointer"
                     >
                       Explore Canon Archives
                     </button>
@@ -744,41 +744,41 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
       </div>
 
       {/* =========================================================================
-          SECTION: FROSTED TELEMETRY STRIP & ADAPTIVE ENGINE ARCHITECTURE
+          SECTION: UNBOXED TELEMETRY STRIP & ADAPTIVE ENGINE ARCHITECTURE
          ========================================================================= */}
       <section
         aria-labelledby="how-heading"
-        className="relative z-10 border-t border-[#dc2626]/25 bg-[#050507]/58 backdrop-blur-md py-16 sm:py-24 px-4 sm:px-8"
+        className="relative z-10 border-t border-[#dc2626]/25 bg-transparent py-16 sm:py-24 px-4 sm:px-8"
       >
         <div className="max-w-6xl mx-auto space-y-14">
           {/* Live Telemetry Hairline Summary Grid */}
-          <div className="spidey-glass grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#dc2626]/25">
-            <div className="p-5">
-              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/50">
+          <div className="border-y border-[#dc2626]/30 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#dc2626]/25">
+            <div className="py-5 sm:px-5">
+              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/55">
                 Live Score
               </div>
               <div className="spidey-mono text-2xl sm:text-3xl text-[#f2efe6] mt-1.5">
                 {score.toLocaleString()}
               </div>
             </div>
-            <div className="p-5">
-              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/50">
+            <div className="py-5 sm:px-5">
+              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/55">
                 Canon Cleared
               </div>
               <div className="spidey-mono text-2xl sm:text-3xl text-[#ff3b2f] mt-1.5">
                 {triviaCleared}/50
               </div>
             </div>
-            <div className="p-5">
-              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/50">
+            <div className="py-5 sm:px-5">
+              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/55">
                 Reflex Window
               </div>
               <div className="spidey-mono text-2xl sm:text-3xl text-[#f2efe6] mt-1.5">
                 {telemetry.reflexMs}ms
               </div>
             </div>
-            <div className="p-5">
-              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/50">
+            <div className="py-5 sm:px-5">
+              <div className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#f2efe6]/55">
                 Swing Pace / Bpm
               </div>
               <div className="spidey-mono text-2xl sm:text-3xl text-[#ff3b2f] mt-1.5">
@@ -802,7 +802,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               </h2>
             </div>
 
-            <div className="spidey-glass divide-y divide-[#dc2626]/20 px-5 sm:px-8">
+            <div className="border-y border-[#dc2626]/30 divide-y divide-[#dc2626]/20">
               {[
                 {
                   step: '01',
@@ -840,11 +840,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                     <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6]">
                       {row.title}
                     </h3>
-                    <span className="spidey-mono text-[11px] uppercase tracking-[0.14em] text-[#f2efe6]/50">
+                    <span className="spidey-mono text-[11px] uppercase tracking-[0.14em] text-[#f2efe6]/55">
                       {row.cadence}
                     </span>
                   </div>
-                  <p className="md:col-span-6 text-sm text-[#f2efe6]/75 leading-relaxed">
+                  <p className="md:col-span-6 text-sm text-[#f2efe6]/85 leading-relaxed">
                     {row.body}
                   </p>
                 </div>
@@ -860,7 +860,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
       <section
         id="gauntlet-builder"
         aria-labelledby="builder-heading"
-        className="relative z-10 border-t border-[#dc2626]/25 bg-[#050507]/45 backdrop-blur-sm py-16 sm:py-24 px-4 sm:px-8"
+        className="relative z-10 border-t border-[#dc2626]/25 bg-transparent py-16 sm:py-24 px-4 sm:px-8"
       >
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-12">
@@ -876,11 +876,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Controls */}
-            <div className="lg:col-span-5 spidey-glass p-5 sm:p-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Unboxed Controls */}
+            <div className="lg:col-span-5 border-t border-[#dc2626]/30 pt-6 space-y-6">
               <div className="space-y-2.5">
-                <span className="spidey-mono text-[11px] uppercase tracking-[0.14em] text-[#f2efe6]/60 block">
+                <span className="spidey-mono text-[11px] uppercase tracking-[0.14em] text-[#f2efe6]/65 block">
                   01 · Select Mission Mode
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -894,10 +894,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                           playSound('click');
                           setSelectedMode(m.id);
                         }}
-                        className={`p-3 border text-left transition-colors cursor-pointer ${
+                        className={`p-3 border bg-transparent text-left transition-colors cursor-pointer ${
                           active
-                            ? 'border-[#ff3b2f] bg-[#dc2626]/22 text-[#f2efe6]'
-                            : 'border-[#f2efe6]/14 bg-[#050507]/45 text-[#f2efe6]/70 hover:border-[#dc2626]/65 hover:text-[#f2efe6]'
+                            ? 'border-[#ff3b2f] bg-[#dc2626]/18 text-[#f2efe6]'
+                            : 'border-[#dc2626]/30 text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
                         }`}
                       >
                         <div className="spidey-mono text-[10px] text-[#ff3b2f] uppercase">
@@ -988,7 +988,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
             </div>
 
             {/* Right Visualization & Dispatch Form */}
-            <div className="lg:col-span-7 spidey-glass p-5 sm:p-7 space-y-6">
+            <div className="lg:col-span-7 border-t border-[#dc2626]/30 pt-6 space-y-6">
               <div className="flex flex-wrap items-baseline justify-between gap-4 pb-4 border-b border-[#dc2626]/20">
                 <div>
                   <span className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b2f]">
@@ -1000,11 +1000,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 </div>
                 <div className="flex items-center gap-5 spidey-mono text-xs">
                   <div>
-                    <span className="text-[#f2efe6]/45 block text-[10px]">Reflex</span>
+                    <span className="text-[#f2efe6]/50 block text-[10px]">Reflex</span>
                     <span className="text-[#f2efe6]">{estimatedReactionMs}ms</span>
                   </div>
                   <div>
-                    <span className="text-[#f2efe6]/45 block text-[10px]">Reward</span>
+                    <span className="text-[#f2efe6]/50 block text-[10px]">Reward</span>
                     <span className="text-[#ff3b2f]">+{totalProjectedXp} XP</span>
                   </div>
                 </div>
@@ -1025,7 +1025,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                         }}
                         className="h-full flex flex-col justify-end items-center gap-2 group cursor-pointer"
                       >
-                        <div className="w-full flex-1 flex items-end bg-[#050507]/50 border border-[#f2efe6]/12 p-1">
+                        <div className="w-full flex-1 flex items-end bg-transparent border border-[#dc2626]/25 p-1">
                           <div
                             className={`w-full transition-all duration-300 ${
                               selected
@@ -1096,11 +1096,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                       }}
                       placeholder="peter.parker@dailybugle.nyc"
                       aria-invalid={Boolean(dispatchError)}
-                      className="flex-1 min-h-[44px] px-4 bg-[#050507]/70 border border-[#f2efe6]/18 focus:border-[#ff3b2f] text-[#f2efe6] placeholder:text-[#f2efe6]/30 text-sm outline-none"
+                      className="flex-1 min-h-[44px] px-4 bg-transparent border border-[#dc2626]/40 focus:border-[#ff3b2f] text-[#f2efe6] placeholder:text-[#f2efe6]/35 text-sm outline-none"
                     />
                     <button
                       type="submit"
-                      className="min-h-[44px] px-5 border border-[#dc2626]/65 hover:border-[#ff3b2f] hover:bg-[#dc2626]/20 bg-[#050507]/50 text-xs font-medium tracking-wide text-[#f2efe6] transition-colors cursor-pointer whitespace-nowrap"
+                      className="spidey-control min-h-[44px] px-5 text-xs font-medium tracking-wide text-[#f2efe6] cursor-pointer whitespace-nowrap"
                     >
                       Arm Briefing
                     </button>
@@ -1128,11 +1128,11 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
       </section>
 
       {/* =========================================================================
-          SECTION: INTERACTIVE HUD PREVIEW & QUICK-LAUNCH CARDS
+          SECTION: INTERACTIVE HUD PREVIEW & QUICK-LAUNCH SHOWCASE
          ========================================================================= */}
       <section
         aria-labelledby="hud-preview-heading"
-        className="relative z-10 border-t border-[#dc2626]/25 bg-[#050507]/62 backdrop-blur-md py-16 sm:py-24 px-4 sm:px-8"
+        className="relative z-10 border-t border-[#dc2626]/25 bg-transparent py-16 sm:py-24 px-4 sm:px-8"
       >
         <div className="max-w-6xl mx-auto space-y-20">
           {/* Interactive HUD Inspector */}
@@ -1149,10 +1149,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               {/* Feature List & Stage Matrix */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="spidey-glass divide-y divide-[#dc2626]/20">
+                <div className="border-y border-[#dc2626]/30 divide-y divide-[#dc2626]/20">
                   {HUD_FEATURES.map((feat) => {
                     const active = feat.id === activeFeatureId;
                     return (
@@ -1163,8 +1163,8 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                           playSound('click');
                           setActiveFeatureId(feat.id);
                         }}
-                        className={`w-full text-left py-4 px-4 flex items-start justify-between gap-4 transition-colors cursor-pointer ${
-                          active ? 'bg-[#dc2626]/20' : 'hover:bg-[#dc2626]/8'
+                        className={`w-full text-left py-4 px-2 flex items-start justify-between gap-4 transition-colors cursor-pointer ${
+                          active ? 'bg-[#dc2626]/12' : 'hover:bg-[#dc2626]/6'
                         }`}
                       >
                         <div className="flex items-start gap-4">
@@ -1209,10 +1209,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                             playSound('click');
                             setActiveStageIdx(idx);
                           }}
-                          className={`p-3.5 border backdrop-blur-md text-left transition-colors cursor-pointer ${
+                          className={`p-3.5 border bg-transparent text-left transition-colors cursor-pointer ${
                             selected
-                              ? 'border-[#ff3b2f] bg-[#dc2626]/22'
-                              : 'border-[#f2efe6]/14 bg-[#0a0a0d]/48 hover:border-[#dc2626]/65'
+                              ? 'border-[#ff3b2f] bg-[#dc2626]/16'
+                              : 'border-[#dc2626]/30 hover:border-[#ff3b2f]'
                           }`}
                         >
                           <div className="flex justify-between items-center spidey-mono text-[10px]">
@@ -1224,7 +1224,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                           <div className="text-sm font-medium text-[#f2efe6] mt-1">
                             {stg.name}
                           </div>
-                          <div className="text-xs text-[#f2efe6]/60 mt-0.5">
+                          <div className="text-xs text-[#f2efe6]/65 mt-0.5">
                             {stg.mode} · {stg.intensity}
                           </div>
                         </button>
@@ -1234,8 +1234,8 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 </div>
               </div>
 
-              {/* Right Frosted Telemetry Panel */}
-              <div className="lg:col-span-6 spidey-glass p-5 sm:p-7 space-y-6">
+              {/* Right Unboxed Telemetry Readout */}
+              <div className="lg:col-span-6 border-t border-[#dc2626]/30 pt-6 space-y-6">
                 <div className="flex items-center justify-between pb-4 border-b border-[#dc2626]/20">
                   <div>
                     <span className="spidey-mono text-[10px] uppercase tracking-[0.16em] text-[#ff3b2f] block">
@@ -1248,7 +1248,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                   <Crosshair className="w-5 h-5 text-[#ff3b2f]" />
                 </div>
 
-                <div className="border border-[#dc2626]/25 bg-[#050507]/50 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="border-b border-[#dc2626]/20 pb-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="spidey-mono text-[10px] text-[#ff3b2f] uppercase block">
                       {activeStage.stage} · {activeStage.mode}
@@ -1256,24 +1256,24 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                     <div className="text-base font-medium text-[#f2efe6] mt-0.5">
                       {activeStage.name}
                     </div>
-                    <span className="spidey-mono text-xs text-[#f2efe6]/55">
+                    <span className="spidey-mono text-xs text-[#f2efe6]/60">
                       {activeStage.intensity} · {activeStage.duration}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => goPage(activeStage.page)}
-                    className="min-h-[40px] px-4 border border-[#ff3b2f] bg-[#dc2626]/25 hover:bg-[#dc2626] text-[#f2efe6] text-xs font-medium tracking-wide transition-colors cursor-pointer"
+                    className="spidey-control min-h-[40px] px-4 border-[#ff3b2f] text-[#f2efe6] text-xs font-medium tracking-wide cursor-pointer"
                   >
                     Start Stage →
                   </button>
                 </div>
 
-                <div className="border border-[#dc2626]/35 bg-[#050507]/55 p-4 space-y-1.5">
+                <div className="border-b border-[#dc2626]/20 pb-4 space-y-1.5">
                   <div className="spidey-mono text-[10px] uppercase tracking-[0.14em] text-[#ff3b2f]">
                     {activeFeature.noteFrom}
                   </div>
-                  <p className="text-sm text-[#f2efe6]/85 leading-relaxed">
+                  <p className="text-sm text-[#f2efe6]/90 leading-relaxed">
                     &ldquo;{activeFeature.note}&rdquo;
                   </p>
                 </div>
@@ -1282,10 +1282,10 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                   {activeFeature.stats.map((stat) => (
                     <div key={stat.label}>
                       <div className="flex justify-between text-xs mb-1.5">
-                        <span className="text-[#f2efe6]/75">{stat.label}</span>
+                        <span className="text-[#f2efe6]/80">{stat.label}</span>
                         <span className="spidey-mono text-[#f2efe6]">{stat.value}/100</span>
                       </div>
-                      <div className="w-full h-1 bg-[#f2efe6]/12">
+                      <div className="w-full h-1 bg-[#f2efe6]/15">
                         <div
                           className="h-full bg-[#ff3b2f] transition-all duration-300"
                           style={{ width: `${stat.value}%` }}
@@ -1296,13 +1296,13 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 </div>
 
                 <div className="pt-3 border-t border-[#dc2626]/20 flex items-center justify-between gap-3">
-                  <span className="spidey-mono text-[11px] text-[#f2efe6]/50">
+                  <span className="spidey-mono text-[11px] text-[#f2efe6]/55">
                     Cloud Dossier Sync Ready
                   </span>
                   <button
                     type="button"
                     onClick={() => goPage(activeFeature.page)}
-                    className="min-h-[40px] px-4 border border-[#f2efe6]/20 hover:border-[#ff3b2f] text-xs text-[#f2efe6] hover:text-[#ff3b2f] transition-colors cursor-pointer"
+                    className="spidey-control min-h-[40px] px-4 text-xs text-[#f2efe6] hover:text-[#ff3b2f] cursor-pointer"
                   >
                     {activeFeature.ctaLabel} →
                   </button>
@@ -1311,7 +1311,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
             </div>
           </div>
 
-          {/* Field Reports + Direct Launch Cards */}
+          {/* Field Reports + Direct Launch Columns */}
           <div className="pt-14 border-t border-[#dc2626]/25 space-y-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
@@ -1326,7 +1326,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 <button
                   type="button"
                   onClick={() => goPage('web_swing')}
-                  className="spidey-glass min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
+                  className="spidey-control min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
                 >
                   <Zap className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span>Web Swing</span>
@@ -1334,7 +1334,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 <button
                   type="button"
                   onClick={() => goPage('spider_sense_reaction')}
-                  className="spidey-glass min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
+                  className="spidey-control min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span>Spider-Sense</span>
@@ -1342,7 +1342,7 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 <button
                   type="button"
                   onClick={() => goPage('canon')}
-                  className="spidey-glass min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
+                  className="spidey-control min-h-[40px] px-3.5 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span>Canon Archives</span>
@@ -1350,15 +1350,15 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                 <button
                   type="button"
                   onClick={() => goPage('arcade')}
-                  className="min-h-[40px] px-4 border border-[#ff3b2f] bg-[#dc2626] hover:bg-[#ff3b2f] text-xs text-[#f2efe6] flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="spidey-control min-h-[40px] px-4 border-[#ff3b2f] bg-[#dc2626]/20 text-xs text-[#f2efe6] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <Gamepad2 className="w-3.5 h-3.5 text-[#ff3b2f]" />
                   <span>Full 8-Game Arcade</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 {
                   id: 'cover-web-thrower',
@@ -1396,14 +1396,14 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
               ].map((card) => (
                 <article
                   key={card.id}
-                  className="spidey-glass flex flex-col justify-between group"
+                  className="border-t border-[#dc2626]/35 pt-4 flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="px-4 py-2.5 border-b border-[#dc2626]/20 flex items-center justify-between spidey-mono text-[10px] text-[#f2efe6]/55">
+                    <div className="pb-2.5 flex items-center justify-between spidey-mono text-[10px] text-[#f2efe6]/60">
                       <span className="text-[#ff3b2f]">{card.tag}</span>
                       <span>{card.diff}</span>
                     </div>
-                    <div className="h-44 overflow-hidden bg-[#050507] border-b border-[#dc2626]/20">
+                    <div className="h-44 overflow-hidden bg-transparent border-y border-[#dc2626]/20">
                       <img
                         src={card.img}
                         alt={card.title}
@@ -1412,19 +1412,19 @@ export const HeroCover: React.FC<HeroCoverProps> = ({
                         className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div className="p-5">
+                    <div className="py-4">
                       <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6]">{card.title}</h3>
-                      <p className="text-xs sm:text-sm text-[#f2efe6]/70 mt-1.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#f2efe6]/80 mt-1.5 leading-relaxed">
                         {card.desc}
                       </p>
                     </div>
                   </div>
-                  <div className="px-4 py-3 border-t border-[#dc2626]/20 flex items-center justify-between">
+                  <div className="pt-3 border-t border-[#dc2626]/20 flex items-center justify-between">
                     <LikeButton id={card.id} initialLikes={card.likes} label="Endorse" compact />
                     <button
                       type="button"
                       onClick={card.action}
-                      className="min-h-[38px] px-4 border border-[#dc2626] bg-[#dc2626]/20 hover:bg-[#dc2626] text-xs text-[#f2efe6] transition-colors cursor-pointer"
+                      className="spidey-control min-h-[38px] px-4 border-[#dc2626] text-xs text-[#f2efe6] cursor-pointer"
                     >
                       {card.cta} →
                     </button>

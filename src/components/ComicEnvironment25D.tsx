@@ -116,14 +116,14 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
         </footer>
       )}
 
-      {/* Minimalist Frosted Obsidian Companion Quip Bubble & Toggle */}
+      {/* Unboxed Companion Quip Floating Over 3D Stage */}
       <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex flex-col items-end gap-2">
         {showSpiderCompanion && spideyWhisper && (
           <div
             role="status"
-            className="spidey-glass max-w-[260px] p-3 text-xs text-[#f2efe6]/90 leading-relaxed"
+            className="max-w-[260px] py-2 border-y border-[#dc2626]/40 text-xs text-[#f2efe6]/95 leading-relaxed text-right"
           >
-            <span className="spidey-mono text-[10px] uppercase tracking-widest text-[#ff3b2f] block mb-1">
+            <span className="spidey-mono text-[10px] uppercase tracking-widest text-[#ff3b2f] block mb-0.5">
               Spidey · Signal
             </span>
             {spideyWhisper}
@@ -135,7 +135,7 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
             <button
               type="button"
               onClick={handleCompanionPulse}
-              className="spidey-glass min-h-[34px] px-3 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
+              className="spidey-control min-h-[34px] px-3 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
               title="Request Spider-Signal transmission"
             >
               <MessageSquareQuote className="w-3.5 h-3.5 text-[#ff3b2f]" />
@@ -149,7 +149,7 @@ export const ComicEnvironment25D: React.FC<ComicEnvironment25DProps> = ({
               setShowSpiderCompanion(next);
               if (next) handleCompanionPulse();
             }}
-            className="spidey-glass min-h-[34px] px-2.5 text-[11px] spidey-mono uppercase tracking-wider text-[#f2efe6]/70 hover:text-[#f2efe6] flex items-center gap-1.5 cursor-pointer"
+            className="spidey-control min-h-[34px] px-2.5 text-[11px] spidey-mono uppercase tracking-wider text-[#f2efe6]/75 hover:text-[#f2efe6] flex items-center gap-1.5 cursor-pointer"
             title={showSpiderCompanion ? 'Hide Spider Signal' : 'Show Spider Signal'}
           >
             {showSpiderCompanion ? (

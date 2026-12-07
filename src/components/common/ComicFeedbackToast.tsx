@@ -35,7 +35,7 @@ export const ComicFeedbackToast: React.FC<ComicFeedbackToastProps> = ({
       className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-md w-[calc(100%-2rem)] pointer-events-auto"
     >
       <div
-        className={`spidey-glass bg-[#0a0a0e]/90 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all ${
+        className={`spidey-modal p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-all ${
           isSuccess
             ? 'border-[#f2efe6]/45 text-[#f2efe6]'
             : isError

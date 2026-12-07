@@ -71,7 +71,7 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
 
       <div
         key={question.id}
-        className="spidey-glass p-6 sm:p-8 animate-panel-enter"
+        className="border-t border-[#dc2626]/35 pt-6 animate-panel-enter"
       >
         <div className="flex flex-wrap justify-between items-center pb-4 border-b border-[#dc2626]/25 gap-2">
           <span className="spidey-mono text-[10px] text-[#ff3b2f]">
@@ -82,11 +82,11 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
           </span>
         </div>
 
-        <div className="my-6 border border-[#dc2626]/30 bg-[#050507]/60 p-5 sm:p-7">
-          <span className="spidey-mono text-[10px] text-[#f2efe6]/50 block mb-2">
+        <div className="my-6 py-4 border-b border-[#dc2626]/25">
+          <span className="spidey-mono text-[10px] text-[#f2efe6]/55 block mb-2">
             DAILY BUGLE ARCHIVE INQUIRY
           </span>
-          <h3 className="font-comic text-2xl sm:text-3xl lg:text-4xl tracking-wide text-[#f2efe6] leading-snug">
+          <h3 className="font-comic text-3xl sm:text-4xl lg:text-5xl tracking-wide text-[#f2efe6] leading-snug">
             {question.question}
           </h3>
         </div>
@@ -100,12 +100,12 @@ export const WebOfKnowledgeMode: React.FC<WebOfKnowledgeModeProps> = ({
                 key={idx}
                 type="button"
                 onClick={(e) => handleClick(idx, e)}
-                className={`min-h-[56px] border p-4 text-left flex items-center gap-3.5 cursor-pointer transition-colors ${
+                className={`min-h-[56px] border bg-transparent p-4 text-left flex items-center gap-3.5 cursor-pointer transition-colors ${
                   isChosen
                     ? isCorrect
-                      ? 'border-[#f2efe6] bg-[#f2efe6]/18 text-[#f2efe6]'
-                      : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
-                    : 'border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#050507]/65 hover:bg-[#dc2626]/15 text-[#f2efe6]'
+                      ? 'border-[#f2efe6] bg-[#f2efe6]/16 text-[#f2efe6]'
+                      : 'border-[#ff3b2f] bg-[#dc2626]/22 text-[#f2efe6]'
+                    : 'border-[#dc2626]/40 hover:border-[#ff3b2f] hover:bg-[#dc2626]/12 text-[#f2efe6]'
                 }`}
               >
                 <span

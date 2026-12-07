@@ -45,12 +45,12 @@ export const ComicPageNav: React.FC<ComicPageNavProps> = ({
   return (
     <nav
       aria-label="Challenge Module Navigation"
-      className="spidey-glass my-4 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      className="border-y border-[#dc2626]/30 my-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
     >
       <button
         type="button"
         onClick={handlePrev}
-        className="min-h-[38px] px-3 border border-[#f2efe6]/16 hover:border-[#ff3b2f] text-xs text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center gap-1.5 transition-colors cursor-pointer"
+        className="spidey-control min-h-[38px] px-3 text-xs text-[#f2efe6]/85 hover:text-[#ff3b2f] flex items-center gap-1.5 cursor-pointer"
       >
         <ChevronLeft className="w-4 h-4" />
         <span>Previous</span>
@@ -68,7 +68,7 @@ export const ComicPageNav: React.FC<ComicPageNavProps> = ({
       <button
         type="button"
         onClick={handleNext}
-        className="min-h-[38px] px-3.5 border border-[#dc2626] bg-[#dc2626]/20 hover:bg-[#dc2626] text-xs text-[#f2efe6] flex items-center gap-1.5 transition-colors cursor-pointer"
+        className="spidey-control min-h-[38px] px-3.5 border-[#dc2626] text-xs text-[#f2efe6] flex items-center gap-1.5 cursor-pointer"
       >
         <span>Next</span>
         <ChevronRight className="w-4 h-4" />

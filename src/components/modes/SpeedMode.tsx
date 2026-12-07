@@ -104,7 +104,7 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
 
       <div
         key={question.id}
-        className="spidey-glass p-6 sm:p-8 animate-panel-enter"
+        className="border-t border-[#dc2626]/35 pt-6 animate-panel-enter"
       >
         <div className="flex flex-wrap items-center justify-between border-b border-[#dc2626]/25 pb-4 mb-5 gap-2">
           <div className="flex items-center gap-2.5">
@@ -113,13 +113,13 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
               Spider-Sense Timed Challenge #{currentIndex + 1}
             </h3>
           </div>
-          <div className="border border-[#dc2626]/55 bg-[#050507]/75 px-3 py-1 spidey-mono text-base text-[#ff3b2f] tabular-nums">
+          <div className="spidey-mono text-lg text-[#ff3b2f] tabular-nums">
             {timeLeft.toFixed(1)}s
           </div>
         </div>
 
         {/* Hairline Timer Meter */}
-        <div className="w-full bg-[#050507]/75 border border-[#dc2626]/30 h-2.5 mb-6 overflow-hidden">
+        <div className="w-full bg-[#f2efe6]/10 h-1.5 mb-6 overflow-hidden">
           <div
             className="h-full transition-all duration-100"
             style={{
@@ -132,11 +132,11 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
           />
         </div>
 
-        <div className="border border-[#dc2626]/30 bg-[#050507]/60 p-6 text-center mb-6">
+        <div className="py-6 border-b border-[#dc2626]/25 text-center mb-6">
           <span className="spidey-mono text-[10px] text-[#ff3b2f] block mb-2">
             RAPID-FIRE REFLEX TEST
           </span>
-          <h4 className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] leading-snug">
+          <h4 className="font-comic text-3xl sm:text-4xl tracking-wide text-[#f2efe6] leading-snug">
             {question.prompt}
           </h4>
         </div>
@@ -150,12 +150,12 @@ export const SpeedMode: React.FC<SpeedModeProps> = ({
                 key={idx}
                 type="button"
                 onClick={(e) => handleChoose(idx, e)}
-                className={`min-h-[56px] border py-4 px-4 text-sm sm:text-base font-medium text-center cursor-pointer transition-colors ${
+                className={`min-h-[56px] border bg-transparent py-4 px-4 text-sm sm:text-base font-medium text-center cursor-pointer transition-colors ${
                   isSelected
                     ? isCorrect
-                      ? 'border-[#f2efe6] bg-[#f2efe6]/18 text-[#f2efe6]'
-                      : 'border-[#ff3b2f] bg-[#dc2626]/30 text-[#f2efe6]'
-                    : 'border-[#dc2626]/35 hover:border-[#ff3b2f] bg-[#050507]/65 hover:bg-[#dc2626]/18 text-[#f2efe6]'
+                      ? 'border-[#f2efe6] bg-[#f2efe6]/16 text-[#f2efe6]'
+                      : 'border-[#ff3b2f] bg-[#dc2626]/22 text-[#f2efe6]'
+                    : 'border-[#dc2626]/45 hover:border-[#ff3b2f] hover:bg-[#dc2626]/14 text-[#f2efe6]'
                 }`}
               >
                 {opt}

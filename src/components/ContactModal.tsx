@@ -89,9 +89,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       onClick={(e) => {
         if (e.target === e.currentTarget) handleReset();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/82 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050507]/75"
     >
-      <div className="relative spidey-glass bg-[#0a0a0e]/85 max-w-xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto space-y-5">
+      <div className="relative spidey-modal max-w-xl w-full p-6 sm:p-8 max-h-[90dvh] overflow-y-auto space-y-5">
         <div className="flex items-start justify-between border-b border-[#dc2626]/25 pb-4">
           <div>
             <span className="spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f] block">
@@ -122,7 +122,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <div className="w-14 h-14 border border-[#ff3b2f] bg-[#dc2626]/20 text-[#ff3b2f] mx-auto flex items-center justify-center rounded-full">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <div className="border border-[#dc2626]/30 bg-[#050507]/65 p-4 max-w-md mx-auto">
+            <div className="border-y border-[#dc2626]/30 py-4 max-w-md mx-auto">
               <span className="spidey-mono text-[10px] uppercase tracking-wider text-[#ff3b2f] block">
                 J. Jonah Jameson · News Wire
               </span>

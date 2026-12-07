@@ -41,13 +41,13 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="guest-prompt-title"
-      className="fixed inset-0 z-50 bg-[#050507]/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-[#050507]/75 flex items-center justify-center p-4 animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="spidey-glass bg-[#0a0a0d]/85 max-w-lg w-full relative overflow-hidden">
-        <div className="bg-[#050507]/85 px-5 py-3.5 border-b border-[#dc2626]/25 flex items-center justify-between">
+      <div className="spidey-modal max-w-lg w-full relative overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#dc2626]/25 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="spidey-mono text-[10px] text-[#ff3b2f]">
               IDENTITY CHECK
@@ -63,7 +63,7 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
               playSound('click');
               onClose();
             }}
-            className="min-w-[38px] min-h-[38px] border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/75 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer transition-colors"
+            className="spidey-control min-w-[38px] min-h-[38px] text-[#f2efe6]/75 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -71,15 +71,15 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
         </div>
 
         <div className="p-6 sm:p-7 text-center">
-          <div className="w-12 h-12 mx-auto mb-4 border border-[#dc2626]/50 bg-[#050507]/70 flex items-center justify-center">
-            <ShieldAlert className="w-5 h-5 text-[#ff3b2f]" />
+          <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center">
+            <ShieldAlert className="w-6 h-6 text-[#ff3b2f]" />
           </div>
 
           <h2 id="guest-prompt-title" className="font-comic text-3xl tracking-wide text-[#f2efe6] mb-2">
             Sync your Spider-Sense progress
           </h2>
 
-          <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/70 max-w-md mx-auto mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm font-normal text-[#f2efe6]/75 max-w-md mx-auto mb-6 leading-relaxed">
             Sign in to save your score, achievements, unlocked canon facts, and arcade telemetry to Cloud Firestore across sessions.
           </p>
 
@@ -102,7 +102,7 @@ export const SpiderGuestPromptModal: React.FC<SpiderGuestPromptModalProps> = ({
                 playSound('thwip');
                 onGoToRegister();
               }}
-              className="min-h-[44px] py-2.5 border border-[#dc2626]/50 hover:border-[#ff3b2f] text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer flex items-center justify-center gap-2 transition-colors"
+              className="spidey-control min-h-[44px] py-2.5 text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer flex items-center justify-center gap-2"
             >
               <UserPlus className="w-4 h-4" />
               <span>CREATE ACCOUNT</span>

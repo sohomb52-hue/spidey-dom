@@ -154,10 +154,10 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
   return (
     <section className="space-y-8 animate-fadeIn pb-12" aria-label="Spider-Verse Canon Archives">
       {/* 1. HERO SECTION */}
-      <div className="relative spidey-glass p-6 sm:p-10 overflow-hidden">
+      <div className="relative pt-2 pb-6 border-b border-[#dc2626]/30 overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute -top-12 -right-12 w-80 h-80 sm:w-96 sm:h-96 opacity-15 pointer-events-none select-none text-[#dc2626]"
+          className="absolute -top-12 -right-12 w-80 h-80 sm:w-96 sm:h-96 opacity-10 pointer-events-none select-none text-[#dc2626]"
         >
           <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
             <path d="M100 0 L100 200 M0 100 L200 100 M29 29 L171 171 M171 29 L29 171" strokeDasharray="3 3" />
@@ -180,7 +180,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
               </span>
             </div>
 
-            <div className="border border-[#dc2626]/35 bg-[#050507]/65 px-3 py-1.5 flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-[#ff3b2f]" aria-hidden="true" />
               <span className="spidey-mono text-[10px] text-[#f2efe6]/85">
                 CANON DATABASE · {CANON_EVENTS.length} VERIFIED FILES
@@ -196,7 +196,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
             “The defining continuity milestones across Earth-616 and the Spider-Verse.”
           </p>
 
-          <p className="text-sm sm:text-base font-normal text-[#f2efe6]/75 mt-3 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base font-normal text-[#f2efe6]/80 mt-3 max-w-2xl leading-relaxed">
             From the radioactive bite of 1962 to the modern Spider-Verse nexus, inspect every watershed case file with verified issue citations and behind-the-scenes editorial notes.
           </p>
 
@@ -214,7 +214,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
             <button
               type="button"
               onClick={handleRandomEventClick}
-              className="min-h-[44px] px-5 py-2.5 border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/60 text-[#f2efe6] spidey-mono text-[10px] transition-colors cursor-pointer inline-flex items-center gap-2"
+              className="spidey-control min-h-[44px] px-5 py-2.5 text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-2"
             >
               <Shuffle className="w-4 h-4 text-[#ff3b2f]" />
               <span>RANDOM CASE FILE</span>
@@ -229,7 +229,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                   timelineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 50);
               }}
-              className="min-h-[44px] px-5 py-2.5 border border-[#f2efe6]/25 hover:border-[#ff3b2f] bg-[#050507]/60 text-[#f2efe6] hover:text-[#ff3b2f] spidey-mono text-[10px] transition-colors cursor-pointer inline-flex items-center gap-2"
+              className="spidey-control min-h-[44px] px-5 py-2.5 text-[#f2efe6] hover:text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-2"
             >
               <span>WEB OF HISTORY TIMELINE</span>
             </button>
@@ -238,7 +238,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
       </div>
 
       {/* 2. TRAINING SIMULATIONS */}
-      <div className="spidey-glass p-6 sm:p-8">
+      <div className="py-4 border-b border-[#dc2626]/30">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#dc2626]/25 pb-5 mb-6">
           <div>
             <div className="flex items-center gap-2.5 mb-1.5">
@@ -261,14 +261,14 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
               playSound('click');
               setShowAllGames(!showAllGames);
             }}
-            className="min-h-[44px] border border-[#dc2626]/40 hover:border-[#ff3b2f] bg-[#050507]/65 text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-2 transition-colors self-start sm:self-auto"
+            className="spidey-control min-h-[44px] text-[#f2efe6] px-4 py-2 spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-2 self-start sm:self-auto"
           >
             <Gamepad2 className="w-4 h-4 text-[#ff3b2f]" />
             <span>{showAllGames ? 'SHOW TOP 3 MODULES' : 'VIEW ALL 6 MODULES'}</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {(showAllGames ? arcadeGamesList : arcadeGamesList.slice(0, 3)).map((game) => (
             <ComicTiltCard key={game.id} maxTilt={8} scaleOnHover={1.015} className="h-full">
               <div
@@ -279,43 +279,44 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                     onNavigatePage(game.page, game.triviaSubMode);
                   }
                 }}
-                className="h-full border border-[#dc2626]/30 hover:border-[#ff3b2f] bg-[#050507]/65 flex flex-col justify-between group cursor-pointer overflow-hidden transition-colors"
+                className="h-full border-t border-[#dc2626]/35 pt-4 flex flex-col justify-between group cursor-pointer transition-colors"
               >
                 <div>
-                  <div className="bg-[#0a0a0d]/85 px-3.5 py-2 flex items-center justify-between border-b border-[#dc2626]/20">
+                  <div className="pb-2.5 flex items-center justify-between border-b border-[#dc2626]/20 mb-3">
                     <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                       #{game.number} · {game.category}
                     </span>
                     <span
-                      className={`spidey-mono text-[9px] px-1.5 py-0.5 border ${
+                      className={`spidey-mono text-[9px] ${
                         game.difficulty === 'EXTREME'
-                          ? 'border-[#ff3b2f]/60 text-[#ff3b2f]'
+                          ? 'text-[#ff3b2f]'
                           : game.difficulty === 'HARD'
-                          ? 'border-[#dc2626]/50 text-[#f2efe6]'
-                          : 'border-[#f2efe6]/20 text-[#f2efe6]/75'
+                          ? 'text-[#f2efe6]'
+                          : 'text-[#f2efe6]/75'
                       }`}
                     >
                       {game.difficulty}
                     </span>
                   </div>
 
-                  <div className="relative h-40 overflow-hidden border-b border-[#dc2626]/20 bg-[#050507]">
+                  <div className="relative h-40 overflow-hidden border-b border-[#dc2626]/25">
                     <img
                       src={game.coverImage}
                       alt={game.title}
                       loading="lazy"
                       className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <div className="absolute bottom-2.5 left-2.5 bg-[#050507]/85 border border-[#dc2626]/40 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-0.5">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-transparent to-transparent" />
+                    <div className="absolute bottom-2.5 left-2.5 text-[#ff3b2f] spidey-mono text-[9px]">
                       {game.tagline}
                     </div>
                   </div>
 
-                  <div className="p-4">
+                  <div className="py-3.5">
                     <h3 className="font-comic text-xl tracking-wide text-[#f2efe6] group-hover:text-[#ff3b2f] leading-snug transition-colors">
                       {game.title}
                     </h3>
-                    <p className="text-xs font-normal text-[#f2efe6]/65 mt-1.5 line-clamp-2">
+                    <p className="text-xs font-normal text-[#f2efe6]/75 mt-1.5 line-clamp-2">
                       {game.features.join(' · ')}
                     </p>
                   </div>
@@ -323,7 +324,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
 
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="p-3 bg-[#0a0a0d]/70 border-t border-[#dc2626]/20 flex items-center justify-between"
+                  className="pt-3 border-t border-[#dc2626]/20 flex items-center justify-between"
                 >
                   <LikeButton
                     id={`canon-game-${game.id}`}
@@ -340,7 +341,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                         onNavigatePage(game.page, game.triviaSubMode);
                       }
                     }}
-                    className="spidey-mono text-[10px] text-[#ff3b2f] hover:text-[#f2efe6] inline-flex items-center gap-1 cursor-pointer min-h-[36px] px-2"
+                    className="spidey-control spidey-mono text-[10px] text-[#ff3b2f] hover:text-[#f2efe6] inline-flex items-center gap-1 cursor-pointer min-h-[36px] px-3"
                   >
                     <span>PLAY MODULE</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -355,7 +356,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
       {/* 3. INTERACTIVE FILTER & SEARCH SYSTEM */}
       <div
         ref={archiveRef}
-        className="spidey-glass p-5 sm:p-6 space-y-4"
+        className="py-4 space-y-4 border-b border-[#dc2626]/30"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#dc2626]/25">
           <div className="relative flex-1 max-w-xl">
@@ -371,7 +372,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search character, villain, issue, universe, or keyword..."
-              className="w-full min-h-[44px] pl-10 pr-16 py-2.5 bg-[#050507]/75 border border-[#dc2626]/35 text-xs sm:text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/35 focus:outline-none focus:border-[#ff3b2f]"
+              className="w-full min-h-[44px] pl-10 pr-16 py-2.5 bg-transparent border border-[#dc2626]/40 text-xs sm:text-sm font-normal text-[#f2efe6] placeholder-[#f2efe6]/40 focus:outline-none focus:border-[#ff3b2f]"
             />
             {searchQuery && (
               <button
@@ -386,7 +387,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
 
           <div className="flex flex-wrap items-center gap-3">
             {/* View Mode Toggle */}
-            <div className="flex items-center border border-[#dc2626]/35 bg-[#050507]/75 p-0.5">
+            <div className="flex items-center border border-[#dc2626]/40 p-0.5">
               <button
                 type="button"
                 onClick={() => {
@@ -434,7 +435,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                 className={`min-h-[38px] px-2.5 py-1.5 spidey-mono text-[10px] border cursor-pointer transition-colors ${
                   sortBy === 'CHRONOLOGICAL'
                     ? 'border-[#ff3b2f] text-[#ff3b2f] bg-[#dc2626]/15'
-                    : 'border-[#dc2626]/25 text-[#f2efe6]/65 hover:text-[#f2efe6]'
+                    : 'border-[#dc2626]/30 text-[#f2efe6]/65 hover:text-[#f2efe6]'
                 }`}
               >
                 CHRONO
@@ -449,7 +450,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                 className={`min-h-[38px] px-2.5 py-1.5 spidey-mono text-[10px] border cursor-pointer transition-colors ${
                   sortBy === 'MOST_IMPORTANT'
                     ? 'border-[#ff3b2f] text-[#ff3b2f] bg-[#dc2626]/15'
-                    : 'border-[#dc2626]/25 text-[#f2efe6]/65 hover:text-[#f2efe6]'
+                    : 'border-[#dc2626]/30 text-[#f2efe6]/65 hover:text-[#f2efe6]'
                 }`}
               >
                 KEY
@@ -465,7 +466,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                 className={`min-h-[38px] px-2.5 py-1.5 spidey-mono text-[10px] border cursor-pointer transition-colors ${
                   sortBy === 'RANDOM'
                     ? 'border-[#f2efe6] text-[#f2efe6] bg-[#f2efe6]/12'
-                    : 'border-[#dc2626]/25 text-[#f2efe6]/65 hover:text-[#f2efe6]'
+                    : 'border-[#dc2626]/30 text-[#f2efe6]/65 hover:text-[#f2efe6]'
                 }`}
               >
                 SHUFFLE
@@ -490,7 +491,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                 className={`min-h-[38px] px-3.5 py-1.5 spidey-mono text-[10px] border cursor-pointer transition-colors ${
                   isActive
                     ? 'border-[#ff3b2f] bg-[#dc2626] text-[#f2efe6]'
-                    : 'border-[#dc2626]/25 bg-[#050507]/60 text-[#f2efe6]/75 hover:border-[#ff3b2f]/60 hover:text-[#f2efe6]'
+                    : 'border-[#dc2626]/35 bg-transparent text-[#f2efe6]/75 hover:border-[#ff3b2f]/65 hover:text-[#f2efe6]'
                 }`}
               >
                 {cat.label}
@@ -523,11 +524,11 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
             onTriggerWeb={onTriggerWeb}
           />
         ) : filteredEvents.length === 0 ? (
-          <div className="spidey-glass p-10 text-center space-y-4">
+          <div className="py-12 border-t border-[#dc2626]/30 text-center space-y-4">
             <h3 className="font-comic text-3xl tracking-wide text-[#f2efe6]">
               No canon files match your search
             </h3>
-            <p className="text-xs font-normal text-[#f2efe6]/65 max-w-md mx-auto">
+            <p className="text-xs font-normal text-[#f2efe6]/70 max-w-md mx-auto">
               No archived continuity records matched “{searchQuery}”. Reset the category or search filters to restore all dossiers.
             </p>
             <button
@@ -542,14 +543,14 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredEvents.map((event) => (
               <article
                 key={event.id}
-                className="spidey-glass flex flex-col justify-between transition-colors"
+                className="border-t border-[#dc2626]/35 pt-4 flex flex-col justify-between transition-colors"
               >
                 <div>
-                  <div className="bg-[#050507]/75 px-4 py-2.5 flex items-center justify-between border-b border-[#dc2626]/25">
+                  <div className="pb-2.5 flex items-center justify-between border-b border-[#dc2626]/25 mb-3">
                     <div className="flex items-center gap-2">
                       <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                         #{event.eventNumber}
@@ -572,20 +573,20 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                     )}
                   </div>
 
-                  <div className="relative border-b border-[#dc2626]/25 bg-[#050507] h-44 overflow-hidden group">
+                  <div className="relative border-b border-[#dc2626]/25 h-44 overflow-hidden group">
                     <img
                       src={event.coverImageUrl}
                       alt={event.title}
                       loading="lazy"
                       className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/25 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/90 via-[#050507]/25 to-transparent" />
 
-                    <div className="absolute top-2.5 left-2.5 bg-[#050507]/85 border border-[#dc2626]/40 text-[#ff3b2f] spidey-mono text-[9px] px-2 py-0.5">
+                    <div className="absolute top-2.5 left-2.5 text-[#ff3b2f] spidey-mono text-[9px]">
                       {event.soundEffect}
                     </div>
 
-                    <div className="absolute top-2.5 right-2.5 bg-[#050507]/85 border border-[#f2efe6]/20 text-[#f2efe6]/85 spidey-mono text-[9px] px-2 py-0.5">
+                    <div className="absolute top-2.5 right-2.5 text-[#f2efe6]/85 spidey-mono text-[9px]">
                       {event.publicationEra}
                     </div>
 
@@ -599,38 +600,38 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                     </div>
                   </div>
 
-                  <div className="p-4 space-y-3.5">
+                  <div className="py-4 space-y-3.5">
                     <h3 className="font-comic text-2xl tracking-wide text-[#f2efe6] leading-snug">
                       {event.title}
                     </h3>
 
-                    <div className="border-l-2 border-[#ff3b2f]/75 pl-3">
+                    <div className="border-t border-[#dc2626]/20 pt-2.5">
                       <span className="spidey-mono text-[9px] text-[#ff3b2f] block">
                         INCIDENT SUMMARY
                       </span>
-                      <p className="text-xs font-normal text-[#f2efe6]/75 leading-relaxed line-clamp-3 mt-1">
+                      <p className="text-xs font-normal text-[#f2efe6]/80 leading-relaxed line-clamp-3 mt-1">
                         {event.whatHappened}
                       </p>
                     </div>
 
-                    <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-3">
+                    <div className="border-t border-[#dc2626]/20 pt-2.5">
                       <div className="flex items-center gap-1.5 spidey-mono text-[9px] text-[#ff3b2f]">
                         <Sparkles className="w-3 h-3" />
                         <span>VERIFIED CANON FACT</span>
                       </div>
-                      <p className="text-xs font-normal text-[#f2efe6]/75 leading-relaxed mt-1 line-clamp-3">
+                      <p className="text-xs font-normal text-[#f2efe6]/80 leading-relaxed mt-1 line-clamp-3">
                         {event.canonFact}
                       </p>
                     </div>
 
-                    <div className="space-y-2 pt-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="space-y-2 pt-2 border-t border-[#dc2626]/15">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         {event.importantCharacters.slice(0, 3).map((char, i) => (
                           <span
                             key={i}
-                            className="border border-[#dc2626]/25 bg-[#050507]/65 text-[#f2efe6]/80 spidey-mono text-[9px] px-1.5 py-0.5"
+                            className="text-[#f2efe6]/75 spidey-mono text-[9px]"
                           >
-                            {char}
+                            {i > 0 ? `· ${char}` : char}
                           </span>
                         ))}
                       </div>
@@ -647,7 +648,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                   </div>
                 </div>
 
-                <div className="p-3 bg-[#050507]/65 border-t border-[#dc2626]/25 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#dc2626]/25 flex items-center justify-between gap-2">
                   <LikeButton
                     id={`canon-card-${event.id}`}
                     initialLikes={450 + parseInt(event.eventNumber, 10) * 35}
@@ -658,7 +659,7 @@ export const ComicCanonMode: React.FC<ComicCanonModeProps> = ({ onTriggerWeb, on
                   <button
                     type="button"
                     onClick={(e) => handleOpenEvent(event, e)}
-                    className="min-h-[38px] px-3.5 py-1.5 border border-[#ff3b2f] bg-[#dc2626]/20 hover:bg-[#dc2626] text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                    className="spidey-control min-h-[38px] px-3.5 py-1.5 text-[#f2efe6] hover:text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <span>OPEN FILE</span>
                     <ArrowRight className="w-3.5 h-3.5" />

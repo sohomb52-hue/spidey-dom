@@ -3,17 +3,17 @@
 :root {
   --spidey-bg: #050507;
   --spidey-bg-deep: #020203;
-  --spidey-surface: rgba(10, 10, 14, 0.48);
-  --spidey-surface-elevated: rgba(20, 8, 10, 0.64);
-  --spidey-surface-solid: rgba(8, 8, 11, 0.9);
+  --spidey-surface: transparent;
+  --spidey-surface-elevated: rgba(220, 38, 38, 0.1);
+  --spidey-surface-solid: rgba(5, 5, 7, 0.94);
   --spidey-bone: #f2efe6;
-  --spidey-bone-muted: rgba(242, 239, 230, 0.72);
-  --spidey-bone-dim: rgba(242, 239, 230, 0.46);
+  --spidey-bone-muted: rgba(242, 239, 230, 0.78);
+  --spidey-bone-dim: rgba(242, 239, 230, 0.52);
   --spidey-crimson: #dc2626;
   --spidey-scarlet: #ff3b2f;
-  --spidey-hairline: rgba(220, 38, 38, 0.34);
-  --spidey-hairline-subtle: rgba(242, 239, 230, 0.14);
-  --spidey-stage-grad: radial-gradient(115% 88% at 50% 44%, #1f0608 0%, #100305 38%, #050507 72%, #020203 100%);
+  --spidey-hairline: rgba(220, 38, 38, 0.4);
+  --spidey-hairline-subtle: rgba(220, 38, 38, 0.24);
+  --spidey-stage-grad: radial-gradient(115% 88% at 50% 44%, #240609 0%, #120305 38%, #050507 74%, #020203 100%);
   --spidey-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Token aliases mapped cleanly to Spider-Man Obsidian & Crimson */
@@ -53,6 +53,7 @@
     color: var(--spidey-bone);
     font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
     font-weight: 400;
+    text-shadow: 0 2px 14px rgba(2, 2, 4, 0.94), 0 1px 3px rgba(0, 0, 0, 0.92);
   }
   body.modal-open {
     overflow: hidden !important;
@@ -62,6 +63,7 @@
     font-family: 'Bangers', Impact, 'Arial Black', sans-serif;
     letter-spacing: 0.04em;
     font-weight: 400;
+    text-shadow: 0 3px 18px rgba(2, 2, 4, 0.96), 0 1px 4px rgba(0, 0, 0, 0.95);
   }
   h4, h5, h6, button {
     font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -92,39 +94,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Frosted Transparent Obsidian Text Boxes with Crimson Hairlines */
-.spidey-glass {
-  background: var(--spidey-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--spidey-hairline);
-  transition: border-color 200ms var(--spidey-ease), background-color 200ms var(--spidey-ease), transform 200ms var(--spidey-ease);
-}
-
-.spidey-glass:hover {
-  border-color: rgba(255, 59, 47, 0.7);
-  background: var(--spidey-surface-elevated);
-}
-
-.spidey-glass-subtle {
-  background: rgba(8, 8, 12, 0.36);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--spidey-hairline-subtle);
-}
-
-/* Preserve utility class name for any internal panels */
+/* Unboxed Transparent Typography Helpers (Zero Frosted Blur, Zero Text Boxes) */
+.spidey-glass,
+.spidey-glass-subtle,
 .haplo-card {
-  background: var(--spidey-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--spidey-hairline);
-  transition: border-color 200ms var(--spidey-ease), background-color 200ms var(--spidey-ease), transform 200ms var(--spidey-ease);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--spidey-hairline);
+  transition: border-color 180ms var(--spidey-ease), color 180ms var(--spidey-ease), background-color 180ms var(--spidey-ease), transform 180ms var(--spidey-ease);
 }
 
-.haplo-card:hover {
-  border-color: rgba(255, 59, 47, 0.7);
-  background: var(--spidey-surface-elevated);
+/* Minimal Crimson Outline Reserved for Interactive Buttons & Selectable Options */
+.spidey-control {
+  background: transparent;
+  border: 1px solid var(--spidey-hairline);
+  transition: border-color 180ms var(--spidey-ease), background-color 180ms var(--spidey-ease), color 180ms var(--spidey-ease), transform 180ms var(--spidey-ease);
+}
+
+.spidey-control:hover {
+  border-color: var(--spidey-scarlet);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+/* Focused Modal Frame with Minimal Crimson Border (No Page-Wide Frosted Blur) */
+.spidey-modal {
+  background: var(--spidey-surface-solid);
+  border: 1px solid rgba(220, 38, 38, 0.55);
 }
 
 /* Masked Line Reveal */
@@ -156,11 +152,9 @@
   transition-delay: 0.16s;
 }
 
-/* Stage Vignette Overlay over Pinned 3D Crimson Wireframe */
+/* Subtle Outer Edge Vignette Leaving Center 3D Wireframe Completely Clear */
 .haplo-stage-vignette {
-  background:
-    radial-gradient(65% 65% at 50% 50%, transparent 45%, rgba(2, 2, 4, 0.72) 100%),
-    linear-gradient(180deg, rgba(2, 2, 4, 0.58) 0%, transparent 18%, transparent 82%, rgba(2, 2, 4, 0.78) 100%);
+  background: radial-gradient(80% 80% at 50% 50%, transparent 62%, rgba(2, 2, 4, 0.44) 100%);
   pointer-events: none;
 }
 
@@ -250,7 +244,7 @@
   cursor: pointer;
 }
 
-/* Subtle Translucent Elevation Shadows */
+/* Flat Zero-Box Elevation (No Rectangular Drop Shadows) */
 .ink-shadow-xs,
 .ink-shadow-sm,
 .ink-shadow-md,
@@ -261,7 +255,7 @@
 .ink-shadow-red-lg,
 .ink-shadow-red-multi,
 .depth-shadow-comic {
-  box-shadow: 0 12px 32px rgba(2, 2, 4, 0.58);
+  box-shadow: none;
 }
 
 .ink-btn {

@@ -91,15 +91,15 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-file-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#050507]/85 backdrop-blur-md overflow-hidden animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#050507]/75 overflow-hidden animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] flex flex-col my-auto spidey-glass bg-[#0a0a0d]/85 text-[#f2efe6] overflow-hidden"
+        className="spidey-modal relative w-full max-w-4xl max-h-[92vh] flex flex-col my-auto text-[#f2efe6] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="bg-[#050507]/85 px-4 sm:px-6 py-3 flex items-center justify-between border-b border-[#dc2626]/30">
+        <div className="px-4 sm:px-6 py-3 flex items-center justify-between border-b border-[#dc2626]/30">
           <div className="flex items-center gap-3">
             <span className="spidey-mono text-[10px] text-[#ff3b2f]">
               CLASSIFIED ARCHIVE
@@ -118,7 +118,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                 onPrev();
               }}
               title="Previous Case File (Left Arrow)"
-              className="min-h-[38px] px-2.5 border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+              className="spidey-control min-h-[38px] px-2.5 text-[#f2efe6]/80 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">PREV</span>
@@ -130,7 +130,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                 onNext();
               }}
               title="Next Case File (Right Arrow)"
-              className="min-h-[38px] px-2.5 border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1 transition-colors"
+              className="spidey-control min-h-[38px] px-2.5 text-[#f2efe6]/80 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1"
             >
               <span className="hidden sm:inline">NEXT</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -142,7 +142,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                 playSound('click');
                 onClose();
               }}
-              className="min-w-[38px] min-h-[38px] border border-[#dc2626]/40 hover:border-[#ff3b2f] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer transition-colors"
+              className="spidey-control min-w-[38px] min-h-[38px] text-[#f2efe6]/80 hover:text-[#ff3b2f] flex items-center justify-center cursor-pointer"
               aria-label="Close Case File"
             >
               <X className="w-4 h-4" />
@@ -151,9 +151,9 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
         </div>
 
         {/* Citation Sub-Bar */}
-        <div className="bg-[#140507]/70 px-4 sm:px-6 py-2.5 border-b border-[#dc2626]/20 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 sm:px-6 py-2.5 border-b border-[#dc2626]/20 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="spidey-mono text-[10px] text-[#f2efe6]/80 bg-[#050507]/75 px-2 py-0.5 border border-[#dc2626]/30">
+            <span className="spidey-mono text-[10px] text-[#ff3b2f]">
               #{event.id.toUpperCase()}
             </span>
             <span className="spidey-mono text-[10px] text-[#f2efe6]/60 hidden sm:inline">
@@ -178,20 +178,20 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
         <div className="p-5 sm:p-6 overflow-y-auto flex-1">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Left Column: Art & Specs */}
-            <div className="md:col-span-5 flex flex-col space-y-4">
-              <div className="border border-[#dc2626]/30 bg-[#050507]/70 overflow-hidden">
-                <div className="relative h-56 sm:h-64 overflow-hidden">
+            <div className="md:col-span-5 flex flex-col space-y-5">
+              <div className="border-b border-[#dc2626]/25 pb-4">
+                <div className="relative h-56 sm:h-64 overflow-hidden border-b border-[#dc2626]/25">
                   <img
                     src={event.coverImageUrl}
                     alt={event.title}
                     className="w-full h-full object-cover opacity-90 hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/90 via-transparent to-transparent" />
 
-                  <div className="absolute top-3 left-3 bg-[#050507]/85 border border-[#dc2626]/40 text-[#ff3b2f] spidey-mono text-[10px] px-2 py-0.5">
+                  <div className="absolute top-3 left-3 text-[#ff3b2f] spidey-mono text-[10px]">
                     {event.soundEffect}
                   </div>
-                  <div className="absolute top-3 right-3 bg-[#050507]/85 border border-[#f2efe6]/25 text-[#f2efe6] spidey-mono text-[10px] px-2 py-0.5">
+                  <div className="absolute top-3 right-3 text-[#f2efe6] spidey-mono text-[10px]">
                     #{event.eventNumber}
                   </div>
 
@@ -205,7 +205,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                   </div>
                 </div>
 
-                <div className="p-3 bg-[#0a0a0d]/85 border-t border-[#dc2626]/25 flex items-center justify-between gap-2">
+                <div className="pt-3 flex items-center justify-between gap-2">
                   <LikeButton
                     id={`modal-canon-${event.id}`}
                     initialLikes={840 + parseInt(event.eventNumber, 10) * 45}
@@ -229,7 +229,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
               </div>
 
               {/* Specifications */}
-              <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4 space-y-3 text-xs">
+              <div className="space-y-3 text-xs">
                 <div className="flex items-center gap-2 spidey-mono text-[10px] text-[#ff3b2f] pb-2 border-b border-[#dc2626]/20">
                   <FileText className="w-3.5 h-3.5" />
                   <span>SPECIFICATIONS</span>
@@ -250,13 +250,13 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                   <span className="spidey-mono text-[9px] text-[#f2efe6]/50 block mb-1.5">
                     PRIMARY CHARACTERS
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-x-2 gap-y-1">
                     {event.importantCharacters.map((char, i) => (
                       <span
                         key={i}
-                        className="border border-[#dc2626]/25 bg-[#0a0a0d]/80 text-[#f2efe6]/85 px-2 py-0.5 spidey-mono text-[9px]"
+                        className="text-[#f2efe6]/85 spidey-mono text-[9px]"
                       >
-                        {char}
+                        {i > 0 ? `· ${char}` : char}
                       </span>
                     ))}
                   </div>
@@ -346,7 +346,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
 
               {activeTab === 'dossier' && (
                 <div className="space-y-4 animate-fadeIn">
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4 sm:p-5">
+                  <div className="border-b border-[#dc2626]/25 pb-4">
                     <div className="flex items-center gap-2 spidey-mono text-[10px] text-[#ff3b2f] mb-2">
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>WHAT HAPPENED</span>
@@ -356,7 +356,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4 sm:p-5">
+                  <div className="pb-2">
                     <div className="flex items-center gap-2 spidey-mono text-[10px] text-[#ff3b2f] mb-2">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>WHY IT MATTERS</span>
@@ -370,7 +370,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
 
               {activeTab === 'evidence' && (
                 <div className="space-y-4 animate-fadeIn">
-                  <div className="border border-[#dc2626]/40 bg-[#050507]/65 p-4 sm:p-5">
+                  <div className="border-b border-[#dc2626]/25 pb-4">
                     <div className="flex items-center gap-2 spidey-mono text-[10px] text-[#ff3b2f] mb-2">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>VERIFIED CANON FACT</span>
@@ -380,7 +380,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/60 p-4 sm:p-5">
+                  <div className="pb-2">
                     <div className="flex items-center gap-2 spidey-mono text-[10px] text-[#ff3b2f] mb-2">
                       <Users className="w-3.5 h-3.5" />
                       <span>CREATOR ARCHIVE NOTES</span>
@@ -398,7 +398,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
 
               {activeTab === 'quote' && (
                 <div className="space-y-4 animate-fadeIn">
-                  <div className="border border-[#dc2626]/35 bg-[#050507]/65 p-5 sm:p-6">
+                  <div className="border-b border-[#dc2626]/25 pb-4">
                     <div className="flex justify-between items-center mb-3">
                       <span className="spidey-mono text-[10px] text-[#ff3b2f]">
                         SPEAKER: {event.speechQuote.speaker.toUpperCase()}
@@ -408,7 +408,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                       </span>
                     </div>
 
-                    <div className="my-2 pl-4 border-l-2 border-[#ff3b2f]">
+                    <div className="my-2">
                       <p className="font-comic text-2xl sm:text-3xl tracking-wide text-[#f2efe6] leading-relaxed">
                         “{event.speechQuote.text}”
                       </p>
@@ -421,7 +421,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                       <button
                         type="button"
                         onClick={() => playSound('spider-sense')}
-                        className="inline-flex items-center gap-1.5 spidey-mono text-[10px] text-[#f2efe6]/80 hover:text-[#ff3b2f] cursor-pointer min-h-[36px]"
+                        className="spidey-control px-3 inline-flex items-center gap-1.5 spidey-mono text-[10px] text-[#f2efe6]/80 hover:text-[#ff3b2f] cursor-pointer min-h-[36px]"
                       >
                         <Volume2 className="w-3.5 h-3.5 text-[#ff3b2f]" />
                         <span>REPLAY SFX</span>
@@ -429,7 +429,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="border border-[#dc2626]/25 bg-[#050507]/55 p-3 spidey-mono text-[10px] text-[#f2efe6]/65 flex items-center justify-between">
+                  <div className="spidey-mono text-[10px] text-[#f2efe6]/65 flex items-center justify-between">
                     <span>{event.isMainCanon ? 'Earth-616 Anchor' : 'Multiverse Branch'}</span>
                     <span className="text-[#f2efe6]/90">{event.universeTag}</span>
                   </div>
@@ -437,12 +437,12 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
               )}
 
               {/* Bottom Footer Actions */}
-              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#dc2626]/20">
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#dc2626]/20">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleShareCitation}
-                    className="min-h-[40px] px-3.5 py-2 border border-[#dc2626]/35 hover:border-[#ff3b2f] text-[#f2efe6]/85 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                    className="spidey-control min-h-[40px] px-3.5 py-2 text-[#f2efe6]/85 hover:text-[#f2efe6] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Share2 className="w-3.5 h-3.5 text-[#ff3b2f]" />
                     <span>{copiedLink ? 'COPIED' : 'COPY CITATION'}</span>
@@ -451,7 +451,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
                   <button
                     type="button"
                     onClick={handleWebStamp}
-                    className="min-h-[40px] px-3.5 py-2 border border-[#dc2626]/50 hover:border-[#ff3b2f] text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                    className="spidey-control min-h-[40px] px-3.5 py-2 text-[#ff3b2f] spidey-mono text-[10px] cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Bookmark className="w-3.5 h-3.5" />
                     <span>LOG ENTRY</span>
@@ -475,7 +475,7 @@ export const CanonCaseFileModal: React.FC<CanonCaseFileModalProps> = ({
         </div>
 
         {/* Bottom Status Bar */}
-        <div className="bg-[#050507]/90 text-[#f2efe6]/60 px-4 sm:px-6 py-2.5 border-t border-[#dc2626]/25 flex items-center justify-between spidey-mono text-[10px]">
+        <div className="text-[#f2efe6]/60 px-4 sm:px-6 py-2.5 border-t border-[#dc2626]/25 flex items-center justify-between spidey-mono text-[10px]">
           <span>SPIDER-VERSE CONTINUITY ARCHIVE</span>
           <button
             type="button"

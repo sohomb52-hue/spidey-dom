@@ -30,12 +30,12 @@ export const ModeNavigation: React.FC<ModeNavigationProps> = ({ currentMode, onS
             key={tab.id}
             type="button"
             onClick={() => onSelectMode(tab.id)}
-            className={`min-h-[38px] px-3 py-1.5 text-xs tracking-wide border backdrop-blur-md transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`min-h-[38px] px-3 py-1.5 text-xs tracking-wide border bg-transparent transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               tab.isVault && tab.id === 'badges' ? 'lg:ml-auto' : ''
             } ${
               isActive
-                ? 'border-[#ff3b2f] bg-[#dc2626]/25 text-[#f2efe6]'
-                : 'border-[#f2efe6]/14 bg-[#0a0a0d]/45 text-[#f2efe6]/70 hover:border-[#dc2626]/65 hover:text-[#f2efe6]'
+                ? 'border-[#ff3b2f] bg-[#dc2626]/18 text-[#f2efe6]'
+                : 'border-[#dc2626]/30 text-[#f2efe6]/75 hover:border-[#ff3b2f] hover:text-[#f2efe6]'
             }`}
           >
             <span className={`spidey-mono text-[10px] ${isActive ? 'text-[#ff3b2f]' : 'text-[#f2efe6]/40'}`}>

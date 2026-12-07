@@ -48,9 +48,9 @@ export const ComicStartTransition: React.FC<ComicStartTransitionProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-50 bg-[#050507]/88 backdrop-blur-md flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 bg-[#050507]/75 flex items-center justify-center p-6"
     >
-      <div className="spidey-glass max-w-md w-full p-7 space-y-5 bg-[#0a0a0e]/85">
+      <div className="max-w-md w-full py-6 border-y border-[#dc2626]/40 space-y-5">
         <div className="flex items-center justify-between spidey-mono text-[10px] uppercase tracking-[0.18em] text-[#ff3b2f]">
           <span>Multiverse Handshake</span>
           <span>0{step} / 03</span>
